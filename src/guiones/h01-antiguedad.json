@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #1 (PUA Unidad I: 1.1 y 1.2). Cuentas verificadas con SymPy: 13 × 12 = 156 por duplicación (13 = 8 + 4 + 1 = 1101 en binario); YBC 7289: 1;24,51,10 = 1.41421296… (√2 = 1.41421356…, error 6 × 10⁻⁷); 2027 = 5·400 + 1·20 + 7 (maya: barra · punto · barra y dos puntos); 2027 = 11111101011 en binario. 3D solo en DOS momentos: el mecanismo de Anticitera (engranajes, ~30 s) y el tablero de cálculo romano con piedritas (~15 s). Marcas en 'pantalla': [3D], [FOTO DUEÑO] (material del dueño), [ARCHIVO DP] (dominio público verificado, con fuente y licencia en pantalla; si no se verifica, reconstrucción 2D).",
   "id": "h01-antiguedad",
   "titulo": "Computación en la antigüedad | Historia de la Computación #1",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",

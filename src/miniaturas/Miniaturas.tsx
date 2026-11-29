@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
+import { Lienzo } from "../kit/three/Lienzo";
+import { Anticitera } from "../kit/three/Historia3D";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -1864,3 +1866,52 @@ export const MiniCalculo12: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Historia de la Computación #1: los engranajes de Anticitera (3D) y la pregunta que da curiosidad. */
+export const MiniHistoria01: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#120d08" }}>
+    <Lienzo cam={{ pos: [3.6, 0.9, 5.4], mira: [1.4, 0.0, 0], fov: 30 }} fondo="#0b0805" ambiente={0.55} luz={{ pos: [6, 4, 6], intensidad: 3.4, color: "#ffd9a0" }}>
+      <Anticitera s={2.3} caja="#1d140c" />
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d0 34%, #070b1800 56%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 78% 45%, #ffb02033, transparent 45%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 70, display: "flex", flexDirection: "column" }}>
+      <Nombre color="#ffffff" size={84}>
+        ¿UNA
+      </Nombre>
+      <Nombre color="#ffffff" size={84}>
+        COMPUTADORA
+      </Nombre>
+      <Nombre color="#d9a45b" size={84}>
+        DE 2,000
+      </Nombre>
+      <Nombre color="#d9a45b" size={84}>
+        AÑOS?
+      </Nombre>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        right: 46,
+        top: 40,
+        rotate: "5deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 44,
+        color: "#070b18",
+        background: "#ffd166",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 20px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+      }}
+    >
+      ¡EXISTE!
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #1
+      </div>
+    </div>
+  </AbsoluteFill>
+);

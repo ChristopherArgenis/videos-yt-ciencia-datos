@@ -313,3 +313,17 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **Pantalla final:** lista del curso + episodio 1.
 
 **Fuente de respaldo (desde el #7):** `public/fonts/InterSimbolos-*.woff2` (subconjunto de Inter, OFL) cubre ⁴ ⁿ ˣ √ ≈ ≠ que Poppins no trae; `FONT` = "Poppins, 'Inter Simbolos'".
+
+
+## Historia de la Computación (`series/historia.md`)
+
+### H01 · Computación en la antigüedad (6:01)
+**Título:** Computación en la antigüedad | Historia de la Computación #1 (60)
+**Alternativas:** Del ábaco al binario | Historia de la Computación #1 (52)
+**Miniatura:** `Mini-H01-Antiguedad` → engranajes de Anticitera en 3D + "¿UNA COMPUTADORA DE 2,000 AÑOS?" + "¡EXISTE!"
+**Voz:** alex_nicola · 3D solo en Anticitera y el tablero romano · Archivo: todo reconstruido (sin fotos).
+**Descripción:** `videos/h01-antiguedad/descripcion.txt`.
+**#:** #historiadelacomputacion #computacion #matematicas #historia #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: ¿cómo multiplicaría un escriba egipcio 11 × 7? ¿Qué filas escogería? 👇 (la respuesta, en el episodio 2)
+**Respuesta del quiz (para el #2):** 11 = 8 + 2 + 1 → filas 1, 2 y 8: 7 + 14 + 56 = 77.
+**Pantalla final:** lista de la serie + Short relacionado.

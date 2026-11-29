@@ -64,6 +64,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 ## Episodios en detalle
 
 ### 1 · Computación en la antigüedad | Historia de la Computación #1 (Unidad I: 1.1–1.2)
+- **Estado:** ✅ hecho (6:01, `out/H01-Antiguedad.mp4`). Guion: `src/guiones/h01-antiguedad.json`. Sin fotos de archivo: todo reconstruido.
 - **Gancho:** "Los egipcios multiplicaban usando solo el 2… y sin saberlo estaban usando binario."
 - **1.1 Introducción:** qué estudian las ciencias de la computación: información, algoritmos y máquinas. Computar = seguir reglas para transformar símbolos.
 - **1.2 Babilonios:** base 60 en tablillas de arcilla (por eso la hora tiene 60 minutos). **Egipcios:** multiplicar por duplicación: 13 × 12 = 156 (demostración: es binario). **Griegos:** números con letras y el problema de los números muy grandes (Arquímedes). **Romanos:** sin cero ni posición: el ábaco romano para calcular. **Mayas:** base 20, puntos y barras, y uno de los primeros ceros de la historia (la concha).

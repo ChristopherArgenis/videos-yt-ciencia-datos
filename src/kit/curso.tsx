@@ -324,8 +324,9 @@ export const Cuidado: React.FC<{ at: number; children: React.ReactNode }> = ({ a
 );
 
 /** Reto para comentarios + resumen en tarjetas. */
-export const RetoResumen: React.FC<{ reto: React.ReactNode; ideas: string[]; atReto: number; atResumen: number; durResumen: number }> = ({
+export const RetoResumen: React.FC<{ reto: React.ReactNode; ideas: string[]; atReto: number; atResumen: number; durResumen: number; etiqueta?: string }> = ({
   reto,
+  etiqueta = "RETO",
   ideas,
   atReto,
   atResumen,
@@ -337,7 +338,7 @@ export const RetoResumen: React.FC<{ reto: React.ReactNode; ideas: string[]; atR
       <Stage gap={34}>
         <Aparece at={atReto}>
           <Chip bg={C.yellow} size={34}>
-            RETO
+            {etiqueta}
           </Chip>
         </Aparece>
         <Aparece at={atReto + 10}>{reto}</Aparece>

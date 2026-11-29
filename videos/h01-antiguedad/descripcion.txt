@@ -1,0 +1,27 @@
+Historia de la computación desde la antigüedad: cómo babilonios, egipcios, griegos, romanos y mayas escribían números y calculaban, miles de años antes de las computadoras.
+Episodio 1 de Historia de la Computación: qué es computar, la base 60, la multiplicación egipcia (que es binario), el mecanismo de Anticitera, el ábaco romano y el cero maya.
+
+Episodio 1 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad I, temas 1.1 y 1.2). Empezamos por la pregunta de fondo: ¿qué es computar? Después recorremos cinco civilizaciones: los babilonios y su base 60 (por eso la hora tiene 60 minutos), los egipcios que multiplicaban solo duplicando, los griegos y el mecanismo de Anticitera, los romanos y sus piedritas (de ahí viene la palabra cálculo), y los mayas con su base 20 y uno de los primeros ceros de la historia. Y como plus, por qué el tipo de dato importa en ciencia de datos.
+
+Capítulos:
+00:00 Multiplicar solo con el 2
+00:30 ¿Qué es computar?
+01:02 Babilonios: la base 60
+01:39 Egipcios: multiplicar duplicando
+02:21 Griegos: letras y la primera máquina
+03:04 Romanos: el ábaco y las piedritas
+03:35 Mayas: la base 20 y el cero
+04:16 Mito vs. realidad
+04:39 ¿Qué queda hoy?
+04:53 Plus: en Ciencia de Datos
+05:17 Quiz y resumen
+05:41 Cierre
+
+🧩 Quiz: ¿cómo multiplicaría un escriba egipcio 11 × 7? Deja tu respuesta en los comentarios. La solución, en el episodio 2.
+
+Fuentes: tablilla YBC 7289 (Yale Babylonian Collection); papiro matemático Rhind (Museo Británico); Antikythera Mechanism Research Project. Las tablillas, el papiro, el mecanismo de Anticitera y el tablero romano aparecen como reconstrucciones animadas, no como fotos.
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #computacion #matematicas #historia #cienciadedatos

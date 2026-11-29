@@ -26,6 +26,7 @@ import {
   MiniCalculo10,
   MiniCalculo11,
   MiniCalculo12,
+  MiniHistoria01,
   MiniEntropia,
   MiniPlantilla,
 } from "./miniaturas/Miniaturas";
@@ -52,6 +53,7 @@ import { C10, C10Segunda } from "./videos/C10Segunda";
 import { C11, C11Gradiente } from "./videos/C11Gradiente";
 import { C12, C12Descenso } from "./videos/C12Descenso";
 import { PruebaKit } from "./kit/three/PruebaKit";
+import { H01, H01Antiguedad } from "./videos/H01Antiguedad";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -247,6 +249,9 @@ export const RemotionRoot: React.FC = () => (
         height={H}
       />
     </Folder>
+    <Folder name="Historia">
+      <Composition id="H01-Antiguedad" component={H01Antiguedad} durationInFrames={planificar(H01).total} fps={FPS} width={W} height={H} />
+    </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
     </Folder>
@@ -402,6 +407,12 @@ export const RemotionRoot: React.FC = () => (
       <Still
         id="Mini-C12-Descenso"
         component={MiniCalculo12}
+        width={MINI_W}
+        height={MINI_H}
+      />
+      <Still
+        id="Mini-H01-Antiguedad"
+        component={MiniHistoria01}
         width={MINI_W}
         height={MINI_H}
       />
