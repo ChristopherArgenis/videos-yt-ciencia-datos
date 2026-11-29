@@ -47,6 +47,9 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
   No usar: ElevenLabs, HeyGen, Remotion Lambda, servicios en la nube de pago.
 - Sin cara. Datos reales con fuente en pantalla; ejemplos marcados como "Ejemplo simplificado".
 - Nada con derechos de autor ni imágenes/audio de internet.
+  **Excepción aprobada (Historia de la Computación):** documentos de archivo de **dominio público verificado**
+  (p. ej. fotos del gobierno de EE. UU., obras de hace más de 100 años, colecciones de acceso abierto con licencia
+  de dominio público), siempre con fuente y licencia en pantalla. CC BY-SA y similares NO cuentan como dominio público.
 
 ## Formato del video largo
 - 1920×1080, 30 fps. **Duración media: ~5 min** (rango permitido 3–10). Subtítulos en pantalla. Capítulos claros.

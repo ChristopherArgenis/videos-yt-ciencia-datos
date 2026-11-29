@@ -1,0 +1,187 @@
+{
+  "_nota": "Historia de la Computación #1 (PUA Unidad I: 1.1 y 1.2). Cuentas verificadas con SymPy: 13 × 12 = 156 por duplicación (13 = 8 + 4 + 1 = 1101 en binario); YBC 7289: 1;24,51,10 = 1.41421296… (√2 = 1.41421356…, error 6 × 10⁻⁷); 2027 = 5·400 + 1·20 + 7 (maya: barra · punto · barra y dos puntos); 2027 = 11111101011 en binario. 3D solo en DOS momentos: el mecanismo de Anticitera (engranajes, ~30 s) y el tablero de cálculo romano con piedritas (~15 s). Marcas en 'pantalla': [3D], [FOTO DUEÑO] (material del dueño), [ARCHIVO DP] (dominio público verificado, con fuente y licencia en pantalla; si no se verifica, reconstrucción 2D).",
+  "id": "h01-antiguedad",
+  "titulo": "Computación en la antigüedad | Historia de la Computación #1",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Multiplicar solo con el 2",
+      "pantalla": "Hoja de papiro dibujada (2D, tono sepia). Dos columnas que se llenan: 1 → 12, 2 → 24, 4 → 48, 8 → 96. Se marcan con ✓ las filas 1, 4 y 8; abajo: 12 + 48 + 96 = 156. Al final, las marcas se convierten en 1 1 0 1 brillando en azul: 'binario, hace 3,500 años'.",
+      "voz": {
+        "g1": "Hace tres mil quinientos años, un escriba egipcio tenía que multiplicar trece por doce. No se sabía las tablas. Solo sabía duplicar.",
+        "g2": "Doce, veinticuatro, cuarenta y ocho, noventa y seis. Escogió algunas filas, las sumó, y obtuvo ciento cincuenta y seis. Correcto.",
+        "g3": "Lo que no sabía es que estaba usando el mismo sistema con el que calcula tu celular: el binario."
+      },
+      "sub": {
+        "g1": "Hace 3,500 años, un escriba egipcio tenía que multiplicar 13 × 12. No se sabía las tablas. Solo sabía duplicar.",
+        "g2": "12, 24, 48, 96. Escogió algunas filas, las sumó, y obtuvo 156. Correcto.",
+        "g3": "Sin saberlo, usaba el mismo sistema con el que calcula tu celular: el binario."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #1' con los 8 episodios; se ilumina 'Antigüedad'. Chip pequeño: 'Unidad I · temas 1.1 y 1.2'. Línea del tiempo abajo, que irá del 3000 a.C. al año 1.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio uno: la antigüedad."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "que_es",
+      "capitulo": "¿Qué es computar?",
+      "pantalla": "Definición en 3 piezas que aparecen: SÍMBOLOS (marcas, números) → REGLAS (pasos fijos) → RESULTADO. Ejemplo: '13 × 12' → reglas de duplicar → '156'. Luego 3 tarjetas: INFORMACIÓN · ALGORITMOS · MÁQUINAS = 'Ciencias de la computación'. [FOTO DUEÑO] opcional: tus manos contando con un ábaco.",
+      "voz": {
+        "i1": "Antes de seguir: ¿qué es computar? No necesita electricidad. Computar es tomar símbolos y transformarlos siguiendo reglas fijas, hasta llegar a un resultado.",
+        "i2": "Las ciencias de la computación estudian justo eso: cómo representar la información, qué reglas usar, que hoy llamamos algoritmos, y qué máquinas pueden seguirlas.",
+        "i3": "Y la primera pieza, la más antigua, es la forma de escribir los números. Vamos a ver cinco civilizaciones que la resolvieron de maneras muy distintas."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "babilonia",
+      "capitulo": "Babilonios: la base 60",
+      "pantalla": "Mapa simple de Mesopotamia (2D). Tablilla de arcilla dibujada con cuñas: 1 = clavo, 10 = esquina. Explicación de la base 60 POSICIONAL: 1;24,51,10. [FOTO DUEÑO] tu reloj de manecillas: '60 minutos, 60 segundos'. Después la tablilla YBC 7289 (~1800–1600 a.C.) [ARCHIVO DP: Yale Babylonian Collection, acceso abierto; si no, reconstrucción]: un cuadrado con su diagonal y el número 1;24,51,10. Cuenta en KaTeX: 1 + 24/60 + 51/60² + 10/60³ = 1.41421296… frente a √2 = 1.41421356…",
+      "voz": {
+        "b1": "Primero, Mesopotamia. Los babilonios escribían con una caña sobre arcilla blanda, y contaban en base sesenta.",
+        "b2": "Por eso tu reloj tiene sesenta minutos y sesenta segundos, y un círculo tiene trescientos sesenta grados. Es herencia babilónica.",
+        "b3": "Y lo más importante: su sistema era posicional. El mismo símbolo vale distinto según el lugar donde está, como en nuestros números.",
+        "b4": "Con eso hicieron cálculos asombrosos. En esta tablilla de hace casi cuatro mil años aparece la raíz cuadrada de dos, con un error menor a una millonésima."
+      },
+      "sub": {
+        "b1": "Primero, Mesopotamia. Los babilonios escribían con una caña sobre arcilla, y contaban en base 60.",
+        "b2": "Por eso tu reloj tiene 60 minutos y 60 segundos, y un círculo 360 grados. Herencia babilónica.",
+        "b4": "En esta tablilla de hace casi 4,000 años aparece √2 = 1.414212…, con un error menor a una millonésima."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "egipto",
+      "capitulo": "Egipcios: multiplicar duplicando",
+      "pantalla": "Jeroglíficos numéricos dibujados: palo = 1, asa = 10, cuerda enrollada = 100, flor de loto = 1000. Escribir 1,325 con símbolos repetidos (no posicional). Luego el papiro Rhind (~1550 a.C., escriba Ahmes) [ARCHIVO DP si se verifica; si no, papiro dibujado]. Se repite la multiplicación del gancho paso a paso y aparece la equivalencia: 13 = 8 + 4 + 1 = 1101 en binario.",
+      "voz": {
+        "e1": "En Egipto los números se escribían con dibujos: un palito para el uno, un asa para el diez, una cuerda enrollada para el cien. No era posicional: para escribir un número, repetías símbolos.",
+        "e2": "Lo que sabemos de su matemática viene, sobre todo, de papiros como el de Rhind, copiado por el escriba Ahmes hace unos tres mil quinientos años.",
+        "e3": "Ahí está el método del inicio. Para multiplicar trece por doce, duplicas el doce, y escoges las filas que suman trece: ocho, cuatro y uno.",
+        "e4": "Ocho más cuatro más uno es trece escrito en binario: uno, uno, cero, uno. Las computadoras multiplican así: duplicar, que es mover un lugar, y sumar."
+      },
+      "sub": {
+        "e1": "En Egipto los números eran dibujos: un palito para el 1, un asa para el 10, una cuerda enrollada para el 100. No era posicional: se repetían símbolos.",
+        "e2": "Lo que sabemos viene de papiros como el de Rhind, copiado por el escriba Ahmes hace unos 3,500 años.",
+        "e3": "El método del inicio: para 13 × 12, duplicas el 12 y escoges las filas que suman 13: 8, 4 y 1.",
+        "e4": "8 + 4 + 1 es 13 en binario: 1101. Las computadoras multiplican así: duplicar (mover un lugar) y sumar."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "grecia",
+      "capitulo": "Griegos: letras y la primera máquina",
+      "pantalla": "Alfabeto griego como números: α = 1, β = 2, ι = 10, κ = 20, ρ = 100 (2D). Tarjeta 'Arquímedes · El contador de arena (s. III a.C.)'. Luego [3D] el mecanismo de Anticitera (~150–100 a.C.) reconstruido: caja de madera, la cámara entra y muestra varios engranajes de bronce girando a ritmos distintos; una manecilla marca la posición de la Luna. Etiqueta 'Reconstrucción animada'. Datos con fuente: hallado en un naufragio en 1901, más de 30 engranajes conservados.",
+      "voz": {
+        "k1": "Los griegos usaban las letras de su alfabeto como números: alfa era uno, beta dos, iota diez. Funcionaba, pero era incómodo para cuentas grandes.",
+        "k2": "Arquímedes se propuso contar cuántos granos de arena cabrían en todo el universo, y para lograrlo tuvo que inventar una forma de nombrar números gigantes.",
+        "k3": "Pero la gran sorpresa griega apareció en un naufragio, en mil novecientos uno: el mecanismo de Anticitera. Más de treinta engranajes de bronce, dentro de una caja de madera.",
+        "k4": "Al girar una manivela, calculaba la posición del Sol y de la Luna, y predecía eclipses. Muchos lo consideran la primera computadora analógica de la historia."
+      },
+      "sub": {
+        "k3": "La gran sorpresa apareció en un naufragio, en 1901: el mecanismo de Anticitera. Más de 30 engranajes de bronce en una caja de madera.",
+        "k4": "Al girar una manivela, calculaba la posición del Sol y de la Luna, y predecía eclipses. Muchos lo consideran la primera computadora analógica."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "roma",
+      "capitulo": "Romanos: el ábaco y las piedritas",
+      "pantalla": "Numerales romanos: I, V, X, L, C, D, M. El año MMXXVII = 2027. Intento de multiplicar XIII × XII 'a mano' que se enreda (tachado). Luego [3D] un tablero de cálculo romano con líneas y piedritas (calculi) que se deslizan y caen en su lugar al sumar (física de rebote del kit). Etiqueta: 'calculus = piedrita → cálculo'. [FOTO DUEÑO] tu ábaco.",
+      "voz": {
+        "r1": "En Roma, los números se escribían con letras: I, V, X, L, C, D, M. Este año sería eme, eme, equis, equis, ve, i, i. Sin cero y sin posición.",
+        "r2": "Multiplicar con números romanos es una pesadilla. Pero los romanos no calculaban con ellos: los usaban para escribir el resultado.",
+        "r3": "Para calcular usaban tableros con líneas y piedritas, que movían de una línea a otra. En latín, piedrita se dice calculus. De ahí viene nuestra palabra cálculo."
+      },
+      "sub": {
+        "r1": "En Roma, los números eran letras: I, V, X, L, C, D, M. Este año sería MMXXVII. Sin cero y sin posición.",
+        "r3": "Calculaban en tableros con piedritas. En latín, piedrita es calculus: de ahí viene la palabra cálculo."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "maya",
+      "capitulo": "Mayas: la base 20 y el cero",
+      "pantalla": "Numerales mayas dibujados: punto = 1, barra = 5, concha = 0. Del 0 al 19. Luego 2027 en maya, en tres niveles de abajo hacia arriba: 7 (barra y dos puntos) · 1 (punto) · 5 (barra), con la cuenta 5·400 + 1·20 + 7 = 2027. [FOTO DUEÑO] el mismo número armado con frijoles (puntos), palitos (barras) y una concha. Nota: 'en el calendario, el tercer nivel valía 360, no 400'.",
+      "voz": {
+        "m1": "Y en Mesoamérica, los mayas desarrollaron uno de los sistemas más elegantes: con solo tres símbolos. Un punto vale uno, una barra vale cinco, y una concha vale cero.",
+        "m2": "Contaban en base veinte, quizá por los dedos de manos y pies, y su sistema era posicional, escrito de abajo hacia arriba.",
+        "m3": "Así se escribe dos mil veintisiete: abajo, siete. Encima, uno, que vale veinte. Y arriba, cinco, que vale cinco por cuatrocientos.",
+        "m4": "Y esa concha es uno de los primeros ceros de la historia, inventado de forma independiente, sin contacto con el resto del mundo. Sin cero, no hay sistema posicional que funcione."
+      },
+      "sub": {
+        "m1": "Los mayas usaban solo tres símbolos: punto = 1, barra = 5, concha = 0.",
+        "m2": "Contaban en base 20, quizá por los dedos de manos y pies, y su sistema era posicional, de abajo hacia arriba.",
+        "m3": "Así se escribe 2027: abajo, 7. Encima, 1 (vale 20). Arriba, 5 (vale 5 × 400).",
+        "m4": "Esa concha es uno de los primeros ceros de la historia, inventado de forma independiente. Sin cero, no hay sistema posicional que funcione."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'Los romanos no sabían calcular'. Tachado. 'REALIDAD': calculaban con ábacos y tableros; los numerales eran para anotar. Pequeña [FOTO DUEÑO] del ábaco o el tablero 3D en miniatura.",
+      "voz": {
+        "x1": "Un mito: que los romanos no sabían calcular porque sus números eran malos. Falso. Construían puentes, acueductos y llevaban cuentas de un imperio entero.",
+        "x2": "Separaban dos cosas que nosotros juntamos: escribir los números, y calcular con ellos. Y esa separación, entre los datos y la máquina que los procesa, es justo lo que hace una computadora."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "Collage de objetos actuales con su origen: reloj (base 60, Babilonia) · la palabra 'cálculo' (Roma) · números posicionales y el cero (Babilonia, Mesoamérica, India: próximo episodio) · el binario del procesador (la duplicación egipcia).",
+      "voz": {
+        "h1": "¿Qué queda de todo esto? La base sesenta de tu reloj, la palabra cálculo, los números posicionales con cero, y la idea egipcia de multiplicar duplicando, que sigue dentro de cada procesador."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. La misma cantidad escrita de 5 formas: 2027 · MMXXVII · maya (5·1·7) · 11111101011 (binario) · \"2027\" (texto). Luego una tabla con una columna 'año' guardada como texto y otra como número: ordenar la de texto da un orden raro ('100' antes que '99'). Etiqueta: 'el tipo de dato importa'.",
+      "voz": {
+        "p1": "Un plus para ciencia de datos: la misma cantidad se puede escribir de muchas formas. Decimal, romano, maya, binario, o como texto.",
+        "p2": "Y en tus datos pasa igual: si una columna de años se guarda como texto, al ordenarla, cien queda antes que noventa y nueve. Elegir bien cómo se representa un dato es el primer paso de cualquier análisis."
+      },
+      "sub": {
+        "p2": "Si una columna de años se guarda como texto, al ordenarla \"100\" queda antes que \"99\". Elegir cómo se representa un dato es el primer paso de cualquier análisis."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': ¿Cómo multiplicaría un escriba egipcio 11 × 7? (¿qué filas escoge?) 'Respuesta en el próximo video'. Luego 3 tarjetas de resumen: 1. Computar = símbolos + reglas · 2. Posición y cero: Babilonia y los mayas · 3. Máquinas desde la antigüedad: ábaco y Anticitera.",
+      "voz": {
+        "w1": "El quiz: ¿cómo multiplicaría un escriba egipcio once por siete? ¿Qué filas tendría que escoger? Déjalo en los comentarios.",
+        "w2": "En resumen: computar es transformar símbolos con reglas. Babilonios y mayas inventaron los números posicionales, y los mayas, el cero. Y desde la antigüedad hubo máquinas para calcular: el ábaco, y los engranajes de Anticitera."
+      },
+      "sub": {
+        "w1": "Quiz: ¿cómo multiplicaría un escriba egipcio 11 × 7? ¿Qué filas escogería? Déjalo en los comentarios.",
+        "w2": "Resumen: computar es transformar símbolos con reglas. Babilonios y mayas: números posicionales; los mayas, el cero. Y máquinas desde la antigüedad: el ábaco y Anticitera."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #2 Los primeros algoritmos' (India, China, el mundo islámico, Euclides y Aristóteles); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio: el cero de la India, las varillas de China, y un matemático de Bagdad cuyo nombre se convirtió en la palabra algoritmo.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}

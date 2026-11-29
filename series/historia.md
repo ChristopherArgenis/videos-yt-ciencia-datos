@@ -197,8 +197,7 @@ Con **3–5 fotos y 2–3 videos por episodio** basta. Lo que no llegue, lo cubr
 - **Fotos:** directo al chat.
 - **Videos y sonidos:** una carpeta de Google Drive y el nombre de la carpeta. Los videos no se suben a git.
 
-## Pendiente de decisión del dueño
-- **Documentos de archivo de dominio público** (fotos del gobierno de EE. UU. de ENIAC, el libro de Boole de 1854,
-  tablillas babilonias en colecciones con licencia libre). Harían la serie más documental, pero la regla actual dice
-  "nada de imágenes de internet". Opción: permitir **solo dominio público verificado**, con fuente y licencia en
-  pantalla. Si no se aprueba, todo se reconstruye con animación.
+## Decisiones del dueño
+- **Dominio público: aprobado.** Solo dominio público verificado, con fuente y licencia en pantalla.
+- **8 episodios de 6–9 min: aprobado.**
+- **3D puntual:** solo donde un objeto o máquina se entiende mejor girando (en el #1: Anticitera y el tablero romano).
