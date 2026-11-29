@@ -54,7 +54,7 @@ export const Engranaje: React.FC<{
  * que engranan entre sí (velocidades en razón inversa de los radios), esfera de la Luna (mitad plateada)
  * y manecillas del Sol y la Luna en un dial frontal.
  */
-export const Anticitera: React.FC<{ s: number; vel?: number; caja?: string }> = ({ s, vel = 0.5, caja = "#5a3b22" }) => {
+export const Anticitera: React.FC<{ s: number; vel?: number; caja?: string; luna?: boolean }> = ({ s, vel = 0.5, caja = "#5a3b22", luna: conLuna = true }) => {
   const a0 = s * vel;
   // [radio, dientes, x, y, z]; cada uno engrana con el anterior (centros a r1 + r2 + diente).
   const R: [number, number][] = [
@@ -105,6 +105,7 @@ export const Anticitera: React.FC<{ s: number; vel?: number; caja?: string }> = 
         </mesh>
       ))}
       {/* esfera de la fase lunar sobre el último engranaje */}
+      {conLuna && (
       <group position={[lx, ly, 0.55]} rotation={[0, luna, 0]}>
         <mesh>
           <sphereGeometry args={[0.24, 32, 16, 0, Math.PI]} />
@@ -115,6 +116,7 @@ export const Anticitera: React.FC<{ s: number; vel?: number; caja?: string }> = 
           <meshStandardMaterial color="#1c1c22" roughness={0.5} />
         </mesh>
       </group>
+      )}
       {/* manecilla del Sol sobre el engranaje grande */}
       <group position={[centros[0][0], centros[0][1], 0.32]} rotation={[0, 0, ang[0] * 0.25]}>
         <mesh position={[0, 0.55, 0]}>

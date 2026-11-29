@@ -1871,7 +1871,7 @@ export const MiniCalculo12: React.FC = () => {
 export const MiniHistoria01: React.FC = () => (
   <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#120d08" }}>
     <Lienzo cam={{ pos: [3.6, 0.9, 5.4], mira: [1.4, 0.0, 0], fov: 30 }} fondo="#0b0805" ambiente={0.55} luz={{ pos: [6, 4, 6], intensidad: 3.4, color: "#ffd9a0" }}>
-      <Anticitera s={2.3} caja="#1d140c" />
+      <Anticitera s={2.3} caja="#1d140c" luna={false} />
     </Lienzo>
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d0 34%, #070b1800 56%)" }} />
     <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 78% 45%, #ffb02033, transparent 45%)" }} />
@@ -1883,10 +1883,10 @@ export const MiniHistoria01: React.FC = () => (
         COMPUTADORA
       </Nombre>
       <Nombre color="#d9a45b" size={84}>
-        DE 2,000
+        DE HACE
       </Nombre>
       <Nombre color="#d9a45b" size={84}>
-        AÑOS?
+        2,000 AÑOS?
       </Nombre>
     </div>
     <div

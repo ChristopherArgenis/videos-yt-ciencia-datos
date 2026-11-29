@@ -320,7 +320,7 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 ### H01 · Computación en la antigüedad (6:01)
 **Título:** Computación en la antigüedad | Historia de la Computación #1 (60)
 **Alternativas:** Del ábaco al binario | Historia de la Computación #1 (52)
-**Miniatura:** `Mini-H01-Antiguedad` → engranajes de Anticitera en 3D + "¿UNA COMPUTADORA DE 2,000 AÑOS?" + "¡EXISTE!"
+**Miniatura:** `Mini-H01-Antiguedad` → engranajes de Anticitera en 3D + "¿UNA COMPUTADORA DE HACE 2,000 AÑOS?" (sin la esfera lunar) + "¡EXISTE!"
 **Voz:** alex_nicola · 3D solo en Anticitera y el tablero romano · Archivo: todo reconstruido (sin fotos).
 **Descripción:** `videos/h01-antiguedad/descripcion.txt`.
 **#:** #historiadelacomputacion #computacion #matematicas #historia #cienciadedatos
