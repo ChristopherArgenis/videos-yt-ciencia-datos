@@ -23,6 +23,23 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
 - Chromium del entorno: `remotion.config.ts` usa `Config.setBrowserExecutable(...)`.
 - Modelo de Kokoro: si falta, descargar a `~/.cache/hyperframes/tts` (ver cabecera de `make_voice.py`).
 
+## 3D (Three.js), traído de `shorts-ciencia-datos` (ver su `docs/guia-3d.md`)
+- Kit en `src/kit/three/`: `Lienzo` (toma el tamaño de la composición: 1920×1080 aquí), `Humanoide` + `poses.ts`
+  (maniquí sin rostro, poses y `caminar`), `Camara.ts` (`camaraEn` por claves, `orbita`, `temblor`), `Fisica.ts`
+  (fórmulas cerradas: cada cuadro se renderiza suelto), `Escenario.tsx` (`Multitud`, `Sala`, `Puerta`, `Reflector`),
+  `Espacio.tsx` (`azar` mulberry32, estrellas, planetas, galaxia, `RedNeuronal`). Prueba: composición `PruebaKit3D`.
+- Usarlo cuando el 3D explique mejor que el 2D (máquinas, personas, objetos, espacio). Números, fórmulas,
+  gráficas y textos siguen en 2D encima; texto sobre 3D con tarjeta o degradado oscuro detrás.
+- WebGL por software (`swangle` en `remotion.config.ts`): ~1 cuadro/s en 1920×1080. Un solo `Lienzo` por
+  escena (cada lienzo extra casi duplica el tiempo).
+- **Render de un video con 3D:** `bash scripts/render_partes.sh <Comp> out/<Comp>.mp4 [partes]` (partes sin
+  audio con `--concurrency=3 --timeout=180000`, se pueden relanzar; el audio sale aparte en WAV con
+  `soloAudio`, que apaga el `Lienzo`, y se une con ffmpeg). Con `HASTA=n` se prueba con pocos cuadros.
+- Errores típicos: puntos "en filas" (usar `azar`, no un hash); sprites con `depthTest={false}` se ven a través
+  de los objetos; caras u ojos sobre una esfera hundidos (colocar con azimut/elevación y empujar hacia fuera).
+- La voz NO cambia: Kokoro `alex_nicola` de este repo. `scripts/boca.py` (apertura de boca por cuadro) solo
+  sirve si algún día hay un personaje que habla.
+
 ## Reglas del dueño (heredadas)
 - **Todo 100 % gratuito.** Nada con costo, créditos o prueba que luego cobra. Si hay duda, preguntar.
   Aprobadas: Remotion, Kokoro local, Whisper local, ffmpeg, Python (numpy/scipy, scikit-learn),

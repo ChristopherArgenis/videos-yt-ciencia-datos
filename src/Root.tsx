@@ -51,6 +51,7 @@ import { C09, C09MaxMin } from "./videos/C09MaxMin";
 import { C10, C10Segunda } from "./videos/C10Segunda";
 import { C11, C11Gradiente } from "./videos/C11Gradiente";
 import { C12, C12Descenso } from "./videos/C12Descenso";
+import { PruebaKit } from "./kit/three/PruebaKit";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -245,6 +246,9 @@ export const RemotionRoot: React.FC = () => (
         width={W}
         height={H}
       />
+    </Folder>
+    <Folder name="Pruebas3D">
+      <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Especiales">
       <Composition
