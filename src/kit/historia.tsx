@@ -219,3 +219,60 @@ export const Jeroglifico: React.FC<{ valor: 1 | 10 | 100 | 1000; h?: number; col
     </svg>
   );
 };
+
+/** Columna vertical (para el lado derecho de `Split`, que en el kit centra en fila). */
+export const Col: React.FC<{ children: React.ReactNode; gap?: number; align?: "flex-start" | "center" }> = ({ children, gap = 28, align = "flex-start" }) => (
+  <div style={{ display: "flex", flexDirection: "column", gap, alignItems: align, justifyContent: "center" }}>{children}</div>
+);
+
+/** Tarjeta de persona: nombre grande, años y lugar (sin retrato). */
+export const Persona: React.FC<{ nombre: string; datos: string; at?: number; ancho?: number }> = ({ nombre, datos, at = 0, ancho = 560 }) => (
+  <Aparece at={at}>
+    <div style={{ width: ancho, background: `${C.bg2}ee`, border: `3px solid ${SEPIA}88`, borderLeft: `12px solid ${SEPIA}`, borderRadius: 18, padding: "16px 26px" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: C.ink, lineHeight: 1.15 }}>{nombre}</div>
+      <div style={{ fontFamily: MONO, fontSize: 26, color: SEPIA, marginTop: 6 }}>{datos}</div>
+    </div>
+  </Aparece>
+);
+
+/**
+ * Numeral de varillas chino (2D). Las posiciones alternan: unidades en vertical, decenas en horizontal, etc.
+ * Del 1 al 5 se ponen varillas; del 6 al 9, una varilla cruzada vale 5.
+ */
+export const Varillas: React.FC<{ n: number; h?: number; color?: string }> = ({ n, h = 70, color = "#c8402e" }) => {
+  const digitos = String(Math.abs(n)).split("").map(Number);
+  const celda = h * 0.9;
+  const sw = h * 0.08;
+  return (
+    <svg width={digitos.length * celda} height={h} viewBox={`0 0 ${digitos.length * celda} ${h}`}>
+      {digitos.map((d, i) => {
+        const pos = digitos.length - 1 - i; // 0 = unidades
+        const vertical = pos % 2 === 0;
+        const x0 = i * celda + celda * 0.12;
+        const w = celda * 0.76;
+        const lineas: React.ReactNode[] = [];
+        const cinco = d > 5 ? 1 : 0;
+        const k = d > 5 ? d - 5 : d;
+        if (vertical) {
+          const top = cinco ? h * 0.3 : h * 0.12;
+          if (cinco) lineas.push(<line key="c" x1={x0} y1={h * 0.17} x2={x0 + w} y2={h * 0.17} />);
+          for (let j = 0; j < k; j++) {
+            const x = x0 + (w * (j + 1)) / (k + 1);
+            lineas.push(<line key={j} x1={x} y1={top} x2={x} y2={h * 0.88} />);
+          }
+        } else {
+          if (cinco) lineas.push(<line key="c" x1={x0 + w * 0.5} y1={h * 0.1} x2={x0 + w * 0.5} y2={h * 0.9} />);
+          for (let j = 0; j < k; j++) {
+            const y = h * 0.2 + (h * 0.6 * (j + 0.5)) / Math.max(k, 1);
+            lineas.push(<line key={j} x1={x0} y1={y} x2={x0 + w} y2={y} />);
+          }
+        }
+        return (
+          <g key={i} stroke={color} strokeWidth={sw} strokeLinecap="round">
+            {d === 0 ? null : lineas}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};

@@ -451,7 +451,7 @@ export const Paso: React.FC<{ at: number; n: number | string; tex: string; nota?
 );
 
 /** Tarjeta "Recuerda" + respuesta del reto del episodio anterior. */
-export const Recuerda: React.FC<{ at: number; idea: React.ReactNode; atReto: number; reto: React.ReactNode }> = ({ at, idea, atReto, reto }) => (
+export const Recuerda: React.FC<{ at: number; idea: React.ReactNode; atReto: number; reto: React.ReactNode; etiqueta?: string }> = ({ at, idea, atReto, reto, etiqueta = "RESPUESTA DEL RETO" }) => (
   <Stage gap={34}>
     <Aparece at={at}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
@@ -475,7 +475,7 @@ export const Recuerda: React.FC<{ at: number; idea: React.ReactNode; atReto: num
         }}
       >
         <Chip bg={C.yellow} size={28}>
-          RESPUESTA DEL RETO
+          {etiqueta}
         </Chip>
         {reto}
       </div>

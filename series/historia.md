@@ -74,6 +74,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿en qué base contaban los mayas? (20)
 
 ### 2 · Los primeros algoritmos | Historia de la Computación #2 (Unidad I: 1.3–1.6)
+- **Estado:** ✅ hecho (6:19, `out/H02-Algoritmos.mp4`). Guion: `src/guiones/h02-algoritmos.json`.
 - **Gancho:** "La palabra *algoritmo* es el nombre de un matemático de Bagdad."
 - **1.4 India:** el cero como número y sus reglas (Brahmagupta, 628); los numerales que usamos hoy. **China:** varillas de cálculo (rojas positivas, negras negativas: números negativos siglos antes que Europa) y el ábaco suanpan.
 - **1.3 Influencia islámica:** la Casa de la Sabiduría en Bagdad; al-Juarismi (~820): el álgebra, resolver x² + 10x = 39 completando el cuadrado (x = 3); de su nombre sale "algoritmo"; así llegan los numerales indios a Europa.

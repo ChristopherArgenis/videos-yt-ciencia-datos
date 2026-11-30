@@ -1,0 +1,30 @@
+Historia de los algoritmos: de dónde viene la palabra algoritmo, el cero de la India, las varillas de cálculo de China, el álgebra de al-Juarismi, el algoritmo de Euclides y la lógica de Aristóteles.
+Episodio 2 de Historia de la Computación: qué es un algoritmo, quién inventó el cero como número y cómo China resolvía sistemas de ecuaciones casi 2,000 años antes de Gauss.
+
+Episodio 2 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad I, temas 1.3 a 1.6). La palabra algoritmo es el nombre de un matemático de Bagdad. Vemos cómo la India convirtió al cero en un número (y el error de Brahmagupta), cómo China calculaba con varillas rojas y negras y resolvía tres ecuaciones con tres incógnitas, cómo al-Juarismi resolvía ecuaciones completando un cuadrado, el algoritmo de Euclides para el máximo común divisor y el silogismo de Aristóteles. Y como plus, por qué una regresión lineal resuelve por dentro un sistema de ecuaciones.
+
+Capítulos:
+00:00 Un nombre convertido en palabra
+00:29 Recuerda y quiz
+00:48 India: el cero como número
+01:31 China: varillas y negativos
+02:20 Bagdad: al-Juarismi y el álgebra
+03:09 ¿Qué es un algoritmo? Euclides
+03:55 Aristóteles: el inicio de la lógica
+04:34 Mito vs. realidad
+04:55 ¿Qué queda hoy?
+05:10 Plus: en Ciencia de Datos
+05:33 Quiz y resumen
+05:59 Cierre
+
+💻 El código en Python (NumPy) aparece en el video en el 05:10.
+🧩 Quiz: ¿cuál es el máximo común divisor de 21 y 14? Deja tu respuesta en los comentarios. La solución, en el episodio 3.
+
+Fuentes: Brahmagupta, Brahmasphutasiddhanta (628); Nueve capítulos sobre el arte matemático, capítulo 8, problema 1; al-Juarismi, Compendio sobre el cálculo por compleción y comparación (~820); Euclides, Elementos, libro VII; Aristóteles, Primeros analíticos. Numerales, tablero y figuras aparecen como reconstrucciones animadas.
+
+Episodio anterior: Computación en la antigüedad | Historia de la Computación #1
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #algoritmos #matematicas #historia #cienciadedatos

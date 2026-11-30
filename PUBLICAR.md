@@ -327,3 +327,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **Comentario fijado:** 🧩 Quiz: ¿cómo multiplicaría un escriba egipcio 11 × 7? ¿Qué filas escogería? 👇 (la respuesta, en el episodio 2)
 **Respuesta del quiz (para el #2):** 11 = 8 + 2 + 1 → filas 1, 2 y 8: 7 + 14 + 56 = 77.
 **Pantalla final:** lista de la serie + Short relacionado.
+
+### H02 · Los primeros algoritmos (6:19)
+**Título:** Los primeros algoritmos | Historia de la Computación #2 (55)
+**Alternativas:** ¿Qué es un algoritmo? | Historia de la Computación #2 (53)
+**Miniatura:** `Mini-H02-Algoritmos` → tablero chino de varillas en 3D + "GAUSS LLEGÓ TARDE" + "por 1,800 años"
+**Voz:** alex_nicola · 3D solo en el tablero chino · Todo reconstruido (sin fotos).
+**Descripción:** `videos/h02-algoritmos/descripcion.txt` (sin código; remite al 05:10).
+**#:** #historiadelacomputacion #algoritmos #matematicas #historia #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: ¿cuál es el máximo común divisor de 21 y 14? Usa el algoritmo de Euclides 👇 (la respuesta, en el episodio 3)
+**Respuesta del quiz (para el #3):** 21 = 1·14 + 7; 14 = 2·7 + 0 → MCD = 7.
+**Pantalla final:** episodio 1 + lista de la serie.

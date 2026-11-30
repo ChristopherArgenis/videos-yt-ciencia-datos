@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { Anticitera } from "../kit/three/Historia3D";
+import { Anticitera, TableroChino } from "../kit/three/Historia3D";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -1911,6 +1911,52 @@ export const MiniHistoria01: React.FC = () => (
     <div style={{ position: "absolute", left: 50, bottom: 26 }}>
       <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
         HISTORIA DE LA COMPUTACIÓN #1
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Historia de la Computación #2: el tablero chino de varillas (3D) y la eliminación "antes de Gauss". */
+export const MiniHistoria02: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0805" }}>
+    <Lienzo cam={{ pos: [-1.6, 3.4, 3.0], mira: [-0.5, 0, 0.1], fov: 34 }} fondo="#0b0805" ambiente={0.6} luz={{ pos: [3, 6, 2], intensidad: 3, color: "#ffe2b0" }}>
+      <TableroChino s={20} columnas={[[3, 2, 1, 39], [2, 3, 1, 34], [1, 2, 3, 26]]} />
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d8 38%, #070b1800 62%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 80, display: "flex", flexDirection: "column" }}>
+      <Nombre color="#ffffff" size={108}>
+        GAUSS
+      </Nombre>
+      <Nombre color="#ffffff" size={108}>
+        LLEGÓ
+      </Nombre>
+      <Nombre color="#d9a45b" size={108}>
+        TARDE
+      </Nombre>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 470,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 44,
+        color: "#ffffff",
+        background: "#c8402e",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      por 1,800 años
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #2
       </div>
     </div>
   </AbsoluteFill>

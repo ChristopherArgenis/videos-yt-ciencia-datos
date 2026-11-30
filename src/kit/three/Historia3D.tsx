@@ -180,3 +180,76 @@ export const TableroRomano: React.FC<{ s: number; caida?: number }> = ({ s, caid
 };
 
 export const FILAS_ROMANAS = ["I", "V", "X", "L", "C", "D", "M"];
+
+/**
+ * Tablero de cálculo chino con varillas de bambú (3D). `columnas` son números enteros por columna
+ * (de derecha a izquierda, como en los Nueve Capítulos); cada número se arma con varillas en celdas.
+ * Positivos en rojo y negativos en negro. Las varillas caen en orden con un pequeño rebote.
+ */
+export const TableroChino: React.FC<{ s: number; columnas: number[][]; ritmo?: number }> = ({ s, columnas, ritmo = 0.035 }) => {
+  const CW = 0.62; // ancho de celda (un dígito)
+  const RH = 0.7; // alto de fila
+  const NC = columnas.length;
+  const NR = Math.max(...columnas.map((c) => c.length));
+  const anchoCol = 2 * CW + 0.3; // hasta dos dígitos por número
+  const W = NC * anchoCol + 0.4;
+  const H = NR * RH + 0.4;
+  type Var = { x: number; z: number; rot: number; color: string; largo: number };
+  const varillas: Var[] = [];
+  columnas.forEach((col, ci) => {
+    // de derecha a izquierda
+    const cx = W / 2 - 0.2 - anchoCol * (ci + 0.5);
+    col.forEach((n, ri) => {
+      const cz = -H / 2 + 0.2 + RH * (ri + 0.5);
+      const color = n < 0 ? "#1b1b1b" : "#c8402e";
+      const dig = String(Math.abs(n)).split("").map(Number);
+      dig.forEach((d, di) => {
+        const pos = dig.length - 1 - di;
+        const vertical = pos % 2 === 0; // vertical = varillas a lo largo de z
+        const ox = cx + (di - (dig.length - 1) / 2) * CW;
+        const cinco = d > 5;
+        const k = cinco ? d - 5 : d;
+        const largo = RH * 0.7;
+        if (vertical) {
+          if (cinco) varillas.push({ x: ox, z: cz - largo * 0.42, rot: Math.PI / 2, color, largo: CW * 0.8 });
+          for (let j = 0; j < k; j++) varillas.push({ x: ox - CW * 0.38 + (CW * 0.76 * (j + 1)) / (k + 1), z: cz + (cinco ? 0.06 : 0), rot: 0, color, largo: cinco ? largo * 0.75 : largo });
+        } else {
+          if (cinco) varillas.push({ x: ox, z: cz, rot: 0, color, largo });
+          for (let j = 0; j < k; j++) varillas.push({ x: ox, z: cz - largo / 2 + (largo * (j + 1)) / (k + 1), rot: Math.PI / 2, color, largo: CW * 0.8 });
+        }
+      });
+    });
+  });
+  return (
+    <group>
+      <mesh position={[0, -0.05, 0]} receiveShadow>
+        <boxGeometry args={[W + 0.4, 0.1, H + 0.4]} />
+        <meshStandardMaterial color="#b98d55" roughness={0.8} />
+      </mesh>
+      {/* cuadrícula de columnas y filas */}
+      {Array.from({ length: NC + 1 }).map((_, i) => (
+        <mesh key={`c${i}`} position={[W / 2 - 0.2 - anchoCol * i, 0.004, 0]}>
+          <boxGeometry args={[0.02, 0.01, H]} />
+          <meshStandardMaterial color="#6e4e28" />
+        </mesh>
+      ))}
+      {Array.from({ length: NR + 1 }).map((_, i) => (
+        <mesh key={`r${i}`} position={[0, 0.004, -H / 2 + 0.2 + RH * i]}>
+          <boxGeometry args={[W - 0.4, 0.01, 0.02]} />
+          <meshStandardMaterial color="#6e4e28" />
+        </mesh>
+      ))}
+      {varillas.map((v, i) => {
+        const t = s - i * ritmo;
+        if (t < 0) return null;
+        const y = rebote(t, 0.6, 0.3);
+        return (
+          <mesh key={i} position={[v.x, 0.03 + y, v.z]} rotation={v.rot === 0 ? [Math.PI / 2, 0, 0] : [0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.028, 0.028, v.largo, 10]} />
+            <meshStandardMaterial color={v.color} roughness={0.5} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};

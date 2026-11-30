@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #2 (PUA Unidad I: 1.3 Influencia islámica, 1.4 India y China, 1.5 Introducción a los algoritmos, 1.6 Introducción a la lógica). Cuentas verificadas con SymPy: quiz del #1: 11 × 7 = 7 + 14 + 56 = 77; Nueve Capítulos, cap. 8, problema 1: 3x + 2y + z = 39, 2x + 3y + z = 34, x + 2y + 3z = 26 → x = 37/4 = 9.25, y = 17/4 = 4.25, z = 11/4 = 2.75; al-Juarismi: x² + 10x = 39 → (x + 5)² = 64 → x = 3; Euclides: 48 = 2·18 + 12, 18 = 1·12 + 6, 12 = 2·6 + 0 → MCD = 6; quiz: MCD(21, 14) = 7. Sin material del dueño: todo reconstruido (2D) y un solo momento 3D: el tablero chino con varillas rojas y negras (~20 s). Marcas: [3D], [RECONSTRUCCIÓN].",
   "id": "h02-algoritmos",
   "titulo": "Los primeros algoritmos | Historia de la Computación #2",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",
