@@ -85,6 +85,10 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
 8. Registrar todo en `PUBLICAR.md`.
 
 ## Cursos y series
+- **Quiz / reto (desde Historia de la Computación #4, para esta serie y las próximas):** solo se plantea y Alex dice
+  «Déjalo en los comentarios». No decir que la respuesta estará en el próximo video, y el siguiente video no lo
+  responde. Igual en la descripción y el comentario fijado (sin «la solución, en el episodio N»).
+  Excepción única: Historia #4 sí responde el quiz del #3.
 Cuando se pida un curso o serie: decidir si conviene serie o video único; proponer episodios,
 orden, nivel, palabra clave por episodio, lista de reproducción, enlaces entre videos
 (pantalla final, tarjetas, Shorts relacionados) y calendario de publicación.

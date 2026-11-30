@@ -344,7 +344,7 @@ export const RetoResumen: React.FC<{ reto: React.ReactNode; ideas: string[]; atR
         <Aparece at={atReto + 10}>{reto}</Aparece>
         <Sequence from={atReto + 60} layout="none">
           <Sticker bg={C.blue} color={C.ink} size={32}>
-            Déjalo en los comentarios · respuesta en el próximo video
+            Déjalo en los comentarios
           </Sticker>
         </Sequence>
       </Stage>

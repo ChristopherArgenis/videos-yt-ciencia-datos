@@ -45,7 +45,7 @@ Decisiones de agrupación:
 | 5 | **Mito vs. realidad** | Un mito popular desmentido, con fuente |
 | 6 | **¿Qué queda hoy?** | Dónde está eso en tu celular o tu computadora |
 | 7 | **Plus: Ciencia de Datos** | ~30 s, chip morado |
-| 8 | **Quiz + resumen** | Pregunta para los comentarios (respuesta en el siguiente) y las ideas clave |
+| 8 | **Quiz + resumen** | Pregunta para los comentarios (sin prometer respuesta) y las ideas clave |
 | 9 | **Cierre** | Próximo episodio + cierre estándar |
 
 Reglas: fechas y cifras con **fuente en pantalla**; reconstrucciones marcadas "Reconstrucción animada"; fotos del
@@ -152,7 +152,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 ## Enlaces entre videos
 - Pantalla final: episodio anterior + lista. Tarjeta del "Recuerda" al episodio anterior.
 - Cruces: #4 (binario) ↔ Cálculo #1; #8 (perceptrón) ↔ Cálculo #12 (descenso de gradiente); #8 ↔ Fútbol con Datos.
-- Comentario fijado en cada video: el quiz, con la respuesta en el siguiente.
+- Comentario fijado en cada video: el quiz, sin prometer respuesta. **Desde el #4:** el #4 responde el quiz del #3 (último que se responde); del #4 en adelante el quiz solo dice «Déjalo en los comentarios» y el siguiente video no lo responde (no hay «Recuerda y quiz» con respuesta).
 
 ## Calendario sugerido (martes; toma el lugar de Cálculo, que termina el 16 feb 2027)
 | # | Fecha | # | Fecha |
