@@ -1,0 +1,203 @@
+{
+  "_nota": "Historia de la Computación #3 (PUA Unidad II: 2.1 Definición de computadora, 2.2 Calculadoras mecánicas, 2.3.2 Charles Babbage: 2.3.2.1 Motor de diferencias, 2.3.2.2 Diferencias finitas, 2.3.2.3 Máquina analítica; y Ada Lovelace). Cuentas verificadas con SymPy: quiz del #2: MCD(21, 14) = 7 (21 = 1·14 + 7, 14 = 2·7 + 0); x² + x + 41 → 41, 43, 47, 53, 61, 71, 83, 97; primeras diferencias 2, 4, 6, 8, 10, 12, 14; segundas diferencias siempre 2; es primo para x = 0…39 y en x = 40 da 1681 = 41²; tabla con error (61 → 64): segundas diferencias 2, 2, 5, −4, 5, 2; Bernoulli: B2 = 1/6, B4 = −1/30, B6 = 1/42, B8 = −1/30; quiz: 1, 4, 9, 16 → 25 (diferencias 3, 5, 7, 9). 3D en DOS momentos: el motor de diferencias con columnas de ruedas numeradas (~25 s) y un vistazo a la máquina analítica (almacén + molino, ~10 s). Lo demás en 2D: el acarreo de la Pascalina como un odómetro, tablas, tarjetas. Sin material del dueño: reconstrucciones.",
+  "id": "h03-babbage",
+  "titulo": "De la Pascalina a Babbage | Historia de la Computación #3",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Tablas con errores",
+      "pantalla": "Un libro de tablas de logaritmos dibujado, abierto [RECONSTRUCCIÓN]. Una fila brilla en coral con un número equivocado. Un barco dibujado con su ruta que se desvía hacia unas rocas. Cita en tarjeta de papel: «Ojalá estos cálculos se hubieran hecho con vapor» — Charles Babbage, 1821.",
+      "voz": {
+        "g1": "En el siglo diecinueve, los barcos cruzaban el océano guiándose con libros llenos de tablas de números. Y esas tablas tenían errores.",
+        "g2": "Las calculaban personas, a mano, y las copiaban otras personas. Un número mal copiado podía desviar un barco hacia las rocas.",
+        "g3": "En mil ochocientos veintiuno, revisando unas tablas llenas de errores, un matemático inglés dijo: ojalá estos cálculos los hiciera una máquina de vapor. Y decidió construirla."
+      },
+      "sub": {
+        "g1": "En el siglo XIX, los barcos cruzaban el océano guiándose con libros de tablas de números. Y esas tablas tenían errores.",
+        "g3": "En 1821, revisando tablas llenas de errores, un matemático inglés dijo: «Ojalá estos cálculos se hicieran con vapor». Y decidió construir la máquina."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #3' con los 8 episodios; se ilumina 'Engranajes'. Chip: 'PUA · Unidad II · temas 2.1, 2.2 y 2.3.2'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio tres: de la Pascalina a Babbage."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda y quiz",
+      "pantalla": "Tarjeta 'RECUERDA': un algoritmo = pasos precisos que terminan. 'RESPUESTA DEL QUIZ': 21 = 1·14 + 7 → 14 = 2·7 + 0 → MCD = 7.",
+      "voz": {
+        "r1": "En el episodio anterior: un algoritmo es una lista de pasos precisos que siempre termina.",
+        "r2": "Y el quiz: veintiuno entre catorce deja residuo siete, y catorce entre siete deja cero. El máximo común divisor es siete."
+      },
+      "sub": {
+        "r2": "El quiz: 21 entre 14 deja residuo 7, y 14 entre 7 deja 0. El MCD es 7."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "definicion",
+      "capitulo": "¿Qué es una computadora?",
+      "pantalla": "Primero una tarjeta de época: 'COMPUTADOR, s. XVIII–XIX: persona que hace cálculos por oficio' con una fila de escritorios dibujados y personas en silueta. Luego un diagrama de 4 bloques que se conectan: ENTRADA → PROCESO ⇄ MEMORIA → SALIDA, con un quinto elemento encima: PROGRAMA (instrucciones). Este diagrama queda guardado y vuelve en la máquina analítica.",
+      "voz": {
+        "d1": "Antes de seguir, una sorpresa: durante siglos, computador no era una máquina. Era un oficio. Personas que pasaban el día haciendo cuentas para tablas astronómicas y de navegación.",
+        "d2": "Hoy decimos que una computadora es una máquina que recibe datos, los procesa siguiendo instrucciones, los guarda en una memoria, y entrega resultados.",
+        "d3": "Entrada, proceso, memoria, salida, y un programa que lo dirige. Quédate con este dibujo: en unos minutos lo vamos a encontrar en una máquina de mil ochocientos treinta y siete."
+      },
+      "sub": {
+        "d3": "Entrada, proceso, memoria, salida, y un programa que lo dirige. Quédate con este dibujo: lo vamos a encontrar en una máquina de 1837."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "calculadoras",
+      "capitulo": "Calculadoras mecánicas",
+      "pantalla": "Línea del tiempo con 4 paradas, cada una con su dibujo: 1614–1617 Napier (logaritmos y sus 'huesos': varillas con tablas de multiplicar) · ~1622 regla de cálculo (dos reglas que se deslizan: sumar logaritmos = multiplicar) · 1642 Pascalina · 1673 Leibniz (tambor escalonado) · 1820 aritmómetro de Thomas de Colmar. Demostración del ACARREO como odómetro 2D: tres ruedas en 1-9-9; se suma 1: la rueda de unidades pasa de 9 a 0 y empuja a la siguiente, que también pasa de 9 a 0 y empuja a la siguiente: 2-0-0.",
+      "voz": {
+        "c1": "Las máquinas empezaron ayudando a esas personas. En mil seiscientos catorce, John Napier inventó los logaritmos, que convierten multiplicaciones en sumas. De ahí salió la regla de cálculo, que usaron los ingenieros durante más de trescientos años.",
+        "c2": "En mil seiscientos cuarenta y dos, un joven de menos de veinte años, Blaise Pascal, construyó una calculadora de engranajes para ayudar a su padre, que cobraba impuestos.",
+        "c3": "Su gran truco fue el acarreo automático. Cuando una rueda pasa de nueve a cero, empuja a la siguiente un lugar. Ciento noventa y nueve más uno: la rueda de las unidades empuja a las decenas, y las decenas empujan a las centenas. Doscientos.",
+        "c4": "Unos treinta años después, Leibniz diseñó un tambor escalonado que permitía multiplicar, sumando una y otra vez. La misma idea que usaron las calculadoras mecánicas durante dos siglos.",
+        "c5": "Y en mil ochocientos veinte, Thomas de Colmar patentó el aritmómetro, la primera calculadora que se fabricó en serie. Pero todas tenían algo en común: una persona tenía que decirles qué hacer en cada paso."
+      },
+      "sub": {
+        "c1": "En 1614, John Napier inventó los logaritmos, que convierten multiplicaciones en sumas. De ahí salió la regla de cálculo, usada por ingenieros más de 300 años.",
+        "c2": "En 1642, un joven de menos de 20 años, Blaise Pascal, construyó una calculadora de engranajes para ayudar a su padre, que cobraba impuestos.",
+        "c3": "Su gran truco: el acarreo automático. Cuando una rueda pasa de 9 a 0, empuja a la siguiente. 199 + 1: unidades empujan a decenas, decenas a centenas. 200.",
+        "c4": "Unos 30 años después, Leibniz diseñó un tambor escalonado para multiplicar sumando una y otra vez. La idea de las calculadoras mecánicas por dos siglos.",
+        "c5": "En 1820, Thomas de Colmar patentó el aritmómetro, la primera calculadora fabricada en serie. Pero en todas, una persona decía qué hacer en cada paso."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "diferencias",
+      "capitulo": "Diferencias finitas",
+      "pantalla": "Tabla de x² + x + 41 que se llena: x = 0…7 → 41, 43, 47, 53, 61, 71, 83, 97. A la derecha aparece la columna de PRIMERAS DIFERENCIAS (2, 4, 6, 8, 10, 12, 14) y luego la de SEGUNDAS DIFERENCIAS: 2, 2, 2, 2… brillando en verde. Luego la tabla se extiende hacia abajo SOLO SUMANDO: 2 + 14 = 16 → 97 + 16 = 113, con flechas. Dato curioso en chip: 'da números primos de x = 0 a 39'.",
+      "voz": {
+        "f1": "Babbage se dio cuenta de algo: muchas tablas se pueden calcular sin multiplicar nada. Solo sumando. El truco se llama diferencias finitas.",
+        "f2": "Toma equis al cuadrado más equis más cuarenta y uno. Sus valores son cuarenta y uno, cuarenta y tres, cuarenta y siete, cincuenta y tres. Resta cada uno del siguiente: dos, cuatro, seis, ocho.",
+        "f3": "Y si restas esas diferencias entre sí, siempre da dos. En un polinomio de grado dos, la segunda diferencia es constante.",
+        "f4": "Entonces, para el siguiente valor ya no hace falta la fórmula: sumas dos a la última diferencia, y esa diferencia al último valor. Dos sumas por fila. Justo lo que una máquina de engranajes hace bien."
+      },
+      "sub": {
+        "f2": "Toma x² + x + 41. Sus valores: 41, 43, 47, 53. Resta cada uno del siguiente: 2, 4, 6, 8.",
+        "f3": "Y si restas esas diferencias entre sí, siempre da 2. En un polinomio de grado 2, la segunda diferencia es constante.",
+        "f4": "Para el siguiente valor ya no hace falta la fórmula: 14 + 2 = 16, y 97 + 16 = 113. Dos sumas por fila: justo lo que una máquina de engranajes hace bien."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "motor",
+      "capitulo": "El motor de diferencias",
+      "pantalla": "[3D] El motor de diferencias reconstruido: un armazón de bronce con tres columnas de ruedas numeradas (valor, primera diferencia, segunda diferencia) y una manivela. La cámara se acerca; al girar la manivela, las ruedas giran y la columna del valor pasa de 97 a 113 y luego a 131. Overlay 2D: '1822 · propuesto' · '1833 · abandonado' · '1991 · el Museo de Ciencias de Londres construye el Motor de Diferencias n.º 2: ~8,000 piezas, ~5 toneladas'. 'Reconstrucción animada simplificada'.",
+      "voz": {
+        "m1": "Eso es el motor de diferencias, que Babbage propuso en mil ochocientos veintidós: columnas de ruedas con números, una para el valor y otras para cada diferencia.",
+        "m2": "Giras la manivela, cada columna suma la de al lado, y sale el siguiente renglón de la tabla. Sin cansarse y sin equivocarse. Incluso iba a imprimir los resultados, para evitar errores al copiar.",
+        "m3": "El gobierno británico lo financió durante años, pero la fabricación de miles de piezas de precisión se complicó, Babbage se peleó con su ingeniero, y en mil ochocientos treinta y tres el proyecto se detuvo.",
+        "m4": "Casi ciento cincuenta años después, el Museo de Ciencias de Londres construyó su segundo diseño siguiendo sus planos: unas ocho mil piezas y cinco toneladas. Y funcionó. Babbage tenía razón."
+      },
+      "sub": {
+        "m1": "Eso es el motor de diferencias, que Babbage propuso en 1822: columnas de ruedas con números, una para el valor y otras para cada diferencia.",
+        "m3": "El gobierno británico lo financió años, pero fabricar miles de piezas de precisión se complicó, Babbage se peleó con su ingeniero, y en 1833 el proyecto se detuvo.",
+        "m4": "En 1991, el Museo de Ciencias de Londres construyó su segundo diseño con sus planos: unas 8,000 piezas y 5 toneladas. Y funcionó."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "analitica",
+      "capitulo": "La máquina analítica",
+      "pantalla": "Tarjeta '1837 · la máquina analítica (nunca se construyó)'. [3D, breve] Vista general: a la izquierda el 'ALMACÉN' (muchas columnas de ruedas) y a la derecha el 'MOLINO' (un gran conjunto de engranajes), unidos por un eje. Luego en 2D se superpone el diagrama del capítulo 2.1: ALMACÉN = MEMORIA, MOLINO = PROCESADOR, TARJETAS PERFORADAS = PROGRAMA, IMPRESORA = SALIDA. Tarjetas perforadas dibujadas (como las del telar de Jacquard, 1804) pasando una tras otra. Chips: 'condiciones (si… entonces)' · 'repeticiones (bucles)'.",
+      "voz": {
+        "a1": "Pero Babbage ya pensaba en algo más grande. En mil ochocientos treinta y siete diseñó la máquina analítica. No hacía un solo tipo de tabla: podía hacer cualquier cálculo.",
+        "a2": "Tenía un almacén para guardar mil números, y un molino donde se hacían las operaciones. ¿Te suena? Es el dibujo de hace un rato: memoria y procesador.",
+        "a3": "Y las instrucciones entraban con tarjetas perforadas, la misma idea con la que el telar de Jacquard tejía dibujos en la tela. Cambias las tarjetas, y cambias el programa.",
+        "a4": "Además podía decidir: si un resultado era negativo, saltar a otras tarjetas. Y repetir pasos. Condiciones y repeticiones, como cualquier programa de hoy. Cien años antes de las computadoras electrónicas."
+      },
+      "sub": {
+        "a1": "En 1837 diseñó la máquina analítica. No hacía un solo tipo de tabla: podía hacer cualquier cálculo.",
+        "a2": "Tenía un almacén para guardar 1,000 números, y un molino donde se hacían las operaciones. Es el dibujo de hace un rato: memoria y procesador.",
+        "a3": "Las instrucciones entraban con tarjetas perforadas, como las del telar de Jacquard. Cambias las tarjetas, y cambias el programa."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "ada",
+      "capitulo": "Ada Lovelace y la Nota G",
+      "pantalla": "Tarjeta de persona: 'Ada Lovelace · 1815–1852 · matemática'. Un artículo dibujado con notas al margen A…G, la G resaltada. Tabla simplificada de la Nota G: columnas 'operación · variables · resultado' que se llenan, y los números de Bernoulli en KaTeX: B₂ = 1/6, B₄ = −1/30, B₆ = 1/42, B₈ = −1/30 (el último brilla: 'el que calculaba el programa'). Al final una cita breve: 'podría componer música… si se expresaran sus reglas' (paráfrasis).",
+      "voz": {
+        "l1": "En mil ochocientos cuarenta y tres, Ada Lovelace tradujo un artículo sobre la máquina analítica, y le agregó notas que terminaron siendo el triple de largas que el original.",
+        "l2": "En la última, la Nota G, escribió paso a paso cómo la máquina calcularía los números de Bernoulli. Es considerado el primer programa publicado de la historia. Y, por cierto, tenía un pequeño error. El primer programa, con el primer bug.",
+        "l3": "Pero su idea más adelantada fue otra: que la máquina no solo serviría para números. Si las reglas se pudieran expresar con símbolos, podría trabajar con cualquier cosa, incluso componer música."
+      },
+      "sub": {
+        "l1": "En 1843, Ada Lovelace tradujo un artículo sobre la máquina analítica y le agregó notas que terminaron siendo el triple de largas que el original.",
+        "l2": "En la Nota G escribió paso a paso cómo la máquina calcularía los números de Bernoulli: el primer programa publicado. Y tenía un pequeño error: el primer bug."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'La máquina de Babbage nunca habría funcionado'. Tachado. 'REALIDAD': 1991, Museo de Ciencias de Londres: el Motor de Diferencias n.º 2, hecho con sus planos y con la precisión de su época, calcula bien. Segunda línea: '¿Ada, la primera programadora?' con dos tarjetas: 'Babbage escribió borradores de programas antes' · 'la Nota G fue el primero publicado, y su visión, la más general'.",
+      "voz": {
+        "x1": "Un mito: que las máquinas de Babbage nunca habrían funcionado, que la tecnología de su época no daba para tanto. El motor que se construyó en Londres usó la precisión de piezas de su época. Y funciona.",
+        "x2": "Y otro debate: ¿Ada fue la primera programadora? Babbage ya había escrito borradores de programas antes. Pero la Nota G fue el primero publicado, y la visión de Ada, la de una máquina para cualquier símbolo, fue más allá que la de él."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "4 tarjetas: el acarreo de la Pascalina (en el odómetro de un auto y en cada suma de un procesador) · 'memoria + procesador' (almacén y molino) · el programa intercambiable (tarjetas → software) · el bug (Ada).",
+      "voz": {
+        "h1": "¿Qué queda hoy? El acarreo de Pascal, dentro de cada suma de tu procesador. La división entre memoria y procesador, que venía del almacén y el molino. La idea de que el programa se cambia sin cambiar la máquina. Y, claro, los bugs."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. La tabla de x² + x + 41 con UN dato mal copiado (61 → 64). Columna de segundas diferencias: 2, 2, 5, −4, 5, 2: el patrón se rompe justo alrededor del error, que se ilumina en coral. Etiqueta: 'diferencias = detector de datos sucios'.",
+      "voz": {
+        "p1": "Un plus para ciencia de datos: las tablas del siglo diecinueve eran datasets, y tenían datos sucios. Las diferencias también sirven para encontrarlos.",
+        "p2": "Si alguien copia sesenta y cuatro en lugar de sesenta y uno, las segundas diferencias dejan de ser dos, justo alrededor del error. Revisar diferencias entre datos vecinos sigue siendo una forma rápida de encontrar valores raros en una serie."
+      },
+      "sub": {
+        "p2": "Si alguien copia 64 en vez de 61, las segundas diferencias dejan de ser 2 justo alrededor del error: 2, 2, 5, −4, 5, 2. Revisar diferencias entre vecinos sigue sirviendo para encontrar valores raros."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': 1, 4, 9, 16, … ¿cuál sigue? Llénalo solo sumando, con diferencias. 'Respuesta en el próximo video'. Luego 3 tarjetas de resumen: 1. Computadora = entrada, proceso, memoria, salida y programa · 2. Calculadoras: Napier, Pascal (acarreo), Leibniz, aritmómetro · 3. Babbage: motor de diferencias (solo sumas) y máquina analítica (programable); Ada: el primer programa publicado.",
+      "voz": {
+        "w1": "El quiz: uno, cuatro, nueve, dieciséis. ¿Cuál sigue? Encuéntralo solo sumando, con diferencias, y déjalo en los comentarios.",
+        "w2": "En resumen: una computadora recibe datos, los procesa, los guarda y entrega resultados, siguiendo un programa. Las calculadoras mecánicas hacían cuentas, pero una persona las guiaba. Babbage diseñó una máquina que solo sumaba, y otra programable. Y Ada Lovelace escribió su primer programa."
+      },
+      "sub": {
+        "w1": "Quiz: 1, 4, 9, 16… ¿cuál sigue? Encuéntralo solo sumando, con diferencias, y déjalo en los comentarios."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #4 Boole, binario y compuertas'; luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio cambiamos los engranajes por interruptores: el álgebra de Boole, los números binarios, y las compuertas lógicas.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
