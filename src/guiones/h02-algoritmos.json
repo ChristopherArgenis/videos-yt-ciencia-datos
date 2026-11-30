@@ -1,0 +1,186 @@
+{
+  "_nota": "Historia de la Computación #2 (PUA Unidad I: 1.3 Influencia islámica, 1.4 India y China, 1.5 Introducción a los algoritmos, 1.6 Introducción a la lógica). Cuentas verificadas con SymPy: quiz del #1: 11 × 7 = 7 + 14 + 56 = 77; Nueve Capítulos, cap. 8, problema 1: 3x + 2y + z = 39, 2x + 3y + z = 34, x + 2y + 3z = 26 → x = 37/4 = 9.25, y = 17/4 = 4.25, z = 11/4 = 2.75; al-Juarismi: x² + 10x = 39 → (x + 5)² = 64 → x = 3; Euclides: 48 = 2·18 + 12, 18 = 1·12 + 6, 12 = 2·6 + 0 → MCD = 6; quiz: MCD(21, 14) = 7. Sin material del dueño: todo reconstruido (2D) y un solo momento 3D: el tablero chino con varillas rojas y negras (~20 s). Marcas: [3D], [RECONSTRUCCIÓN].",
+  "id": "h02-algoritmos",
+  "titulo": "Los primeros algoritmos | Historia de la Computación #2",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Un nombre convertido en palabra",
+      "pantalla": "La palabra ALGORITMO en grande. Sus letras se reacomodan como en un viaje: 'al-Juarismi' (árabe, Bagdad, ~820) → 'Algoritmi' (latín, s. XII) → 'algoritmo'. Mapa simple con una línea de Bagdad a Europa.",
+      "voz": {
+        "g1": "Cada vez que tu celular te recomienda un video, ordena tus fotos o calcula una ruta, está siguiendo un algoritmo.",
+        "g2": "Pero esa palabra no es un término técnico inventado por ingenieros. Es el nombre de una persona.",
+        "g3": "Un matemático de Bagdad que vivió hace mil doscientos años, y cuyo nombre, pasado al latín, terminó convertido en algoritmo."
+      },
+      "sub": {
+        "g3": "Un matemático de Bagdad que vivió hace 1,200 años, y cuyo nombre, pasado al latín, terminó convertido en «algoritmo»."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #2' con los 8 episodios; se ilumina 'Algoritmos'. Chip: 'PUA · Unidad I · temas 1.3 a 1.6'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio dos: los primeros algoritmos."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda y quiz",
+      "pantalla": "Tarjeta 'RECUERDA': computar = transformar símbolos con reglas. 'RESPUESTA DEL QUIZ': la tabla egipcia de 7: 1 → 7, 2 → 14, 4 → 28, 8 → 56; se marcan 1, 2 y 8 (11 = 8 + 2 + 1): 7 + 14 + 56 = 77.",
+      "voz": {
+        "r1": "En el episodio anterior vimos que computar es transformar símbolos siguiendo reglas.",
+        "r2": "Y el quiz: para multiplicar once por siete, el escriba duplica el siete, y escoge las filas uno, dos y ocho, porque suman once. Siete más catorce más cincuenta y seis: setenta y siete."
+      },
+      "sub": {
+        "r1": "En el episodio anterior: computar es transformar símbolos siguiendo reglas.",
+        "r2": "El quiz: para 11 × 7, el escriba duplica el 7 y escoge las filas 1, 2 y 8 (suman 11): 7 + 14 + 56 = 77."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "india",
+      "capitulo": "India: el cero como número",
+      "pantalla": "Línea de numerales que evoluciona: símbolos brahmi → gupta → árabe occidental → los nuestros, del 1 al 9 [RECONSTRUCCIÓN estilizada]. Tarjeta 'Brahmagupta · 628 · India'. Sus reglas en KaTeX, una por una: a + 0 = a · a − 0 = a · a × 0 = 0. Al final: 0 ÷ 0 = 0 tachado en coral: 'hoy: no está definido'.",
+      "voz": {
+        "n1": "Empecemos en la India. Ahí nacieron los nueve símbolos que usas todos los días, del uno al nueve, que con los siglos cambiaron de forma hasta llegar a los nuestros.",
+        "n2": "Pero la gran idea india fue otra: tratar al cero como un número. No solo un hueco para marcar un lugar vacío, sino algo con lo que se puede sumar, restar y multiplicar.",
+        "n3": "En el año seiscientos veintiocho, el astrónomo Brahmagupta escribió las reglas: un número más cero es el mismo número, y un número por cero es cero.",
+        "n4": "Casi todas siguen vigentes. Solo se equivocó en una: dijo que cero entre cero era cero. Hoy sabemos que esa división no está definida. Incluso los genios dejan bugs."
+      },
+      "sub": {
+        "n3": "En el año 628, el astrónomo Brahmagupta escribió las reglas: a + 0 = a, y a × 0 = 0.",
+        "n4": "Casi todas siguen vigentes. Solo falló en una: dijo que 0 ÷ 0 = 0. Hoy sabemos que no está definido. Incluso los genios dejan bugs."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "china",
+      "capitulo": "China: varillas y negativos",
+      "pantalla": "Numerales de varillas dibujados: 1 a 5 con varillas verticales, 6 a 9 con una barra encima; posiciones alternando vertical/horizontal. Luego [3D] un tablero de cálculo de madera visto desde arriba en ángulo: varillas de bambú ROJAS (positivos) y NEGRAS (negativos) que se deslizan formando tres columnas de números: el problema de los Nueve Capítulos. Tarjeta: 'Nueve capítulos sobre el arte matemático · s. I'. Encima, el sistema en KaTeX: 3x + 2y + z = 39 · 2x + 3y + z = 34 · x + 2y + 3z = 26. Las columnas se van restando hasta que aparece la solución: 9¼, 4¼, 2¾ (dou de grano).",
+      "voz": {
+        "c1": "En China calculaban con varillas de bambú sobre un tablero. Cada número se armaba con varillas en posiciones: unidades, decenas, centenas. Un sistema posicional, como el nuestro.",
+        "c2": "Y usaban dos colores: rojas para los números positivos, negras para los negativos. Los manejaban con soltura más de mil años antes de que Europa los aceptara.",
+        "c3": "En el libro de los Nueve Capítulos hay un problema de tres tipos de grano y tres cosechas. Hoy lo escribiríamos como tres ecuaciones con tres incógnitas.",
+        "c4": "Para resolverlo, acomodaban los números en columnas sobre el tablero y restaban una columna de otra hasta despejar todo. Es el mismo método que en Europa se llamó eliminación de Gauss… casi dos mil años después."
+      },
+      "sub": {
+        "c2": "Usaban dos colores: rojas para positivos, negras para negativos. Más de mil años antes de que Europa los aceptara.",
+        "c3": "En los Nueve Capítulos hay un problema de tres tipos de grano: hoy serían 3 ecuaciones con 3 incógnitas.",
+        "c4": "Acomodaban los números en columnas y restaban unas de otras hasta despejar todo: lo que en Europa se llamó eliminación de Gauss… casi 2,000 años después."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "islam",
+      "capitulo": "Bagdad: al-Juarismi y el álgebra",
+      "pantalla": "Tarjeta 'Casa de la Sabiduría · Bagdad · s. IX': libros que llegan de Grecia y de la India y se traducen al árabe (iconos de manuscritos con flechas). Tarjeta de persona: 'Muhammad ibn Musa al-Juarismi · ~780–850'. Luego el problema x² + 10x = 39 resuelto en GEOMETRÍA animada [RECONSTRUCCIÓN]: un cuadrado de lado x, dos rectángulos de 5 × x pegados a sus lados, falta una esquina de 5 × 5 = 25; al completarla: (x + 5)² = 39 + 25 = 64 → x + 5 = 8 → x = 3. Al final: 'al-jabr' → 'álgebra' y 'al-Juarismi' → 'algoritmo'.",
+      "voz": {
+        "i1": "Y ahora, Bagdad, en el siglo nueve. En la Casa de la Sabiduría se traducían al árabe los libros griegos y los indios. Ahí se juntaron las dos tradiciones.",
+        "i2": "Uno de sus sabios, al-Juarismi, escribió un libro para resolver problemas de herencias y comercio. Su método se llamaba al-yabr, que quiere decir restaurar. De ahí viene la palabra álgebra.",
+        "i3": "Su ejemplo más famoso: un cuadrado más diez veces su lado da treinta y nueve. Lo resolvía con figuras: pegaba dos rectángulos al cuadrado, y le faltaba una esquina de veinticinco.",
+        "i4": "Completando el cuadrado, el total es sesenta y cuatro: un cuadrado de lado ocho. Así que el lado buscado es tres. Y su libro sobre los números de la India, traducido al latín, empezaba con su nombre: Algoritmi."
+      },
+      "sub": {
+        "i2": "Uno de sus sabios, al-Juarismi, escribió un libro para resolver herencias y comercio. Su método se llamaba al-jabr («restaurar»): de ahí viene «álgebra».",
+        "i3": "Su ejemplo más famoso: x² + 10x = 39. Lo resolvía con figuras: pegaba dos rectángulos al cuadrado, y faltaba una esquina de 25.",
+        "i4": "Completando: (x + 5)² = 64, un cuadrado de lado 8. Entonces x = 3. Y su libro sobre los números indios, en latín, empezaba con su nombre: «Algoritmi»."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "algoritmo",
+      "capitulo": "¿Qué es un algoritmo? Euclides",
+      "pantalla": "Definición en 4 casillas que se marcan: ENTRADA · PASOS PRECISOS · TERMINA · SALIDA. Tarjeta 'Euclides · Elementos · ~300 a.C.'. El MCD(48, 18) en dos versiones lado a lado: izquierda, divisiones (48 = 2·18 + 12 · 18 = 1·12 + 6 · 12 = 2·6 + 0 → 6); derecha, un rectángulo de 48 × 18 que se llena con cuadrados cada vez más chicos: dos de 18, uno de 12, dos de 6 [animación]. El último cuadrado mide 6.",
+      "voz": {
+        "a1": "Pero, ¿qué es exactamente un algoritmo? Una lista de pasos precisos que recibe una entrada, siempre termina, y da una salida. Sin adivinar nada.",
+        "a2": "Uno de los más antiguos que se siguen usando es de Euclides, en Grecia, hace unos dos mil trescientos años: el máximo común divisor.",
+        "a3": "Para cuarenta y ocho y dieciocho: divides, y te quedas con el residuo, doce. Luego dieciocho entre doce: residuo seis. Luego doce entre seis: residuo cero. El último divisor, seis, es la respuesta.",
+        "a4": "Y se puede ver: en un rectángulo de cuarenta y ocho por dieciocho, metes los cuadrados más grandes que quepan, una y otra vez. El cuadrado que llena el final, mide seis. Tu computadora sigue usando este algoritmo."
+      },
+      "sub": {
+        "a2": "Uno de los más antiguos que se siguen usando es de Euclides, en Grecia, hace unos 2,300 años: el máximo común divisor.",
+        "a3": "Para 48 y 18: residuo 12. Luego 18 entre 12: residuo 6. Luego 12 entre 6: residuo 0. El último divisor, 6, es la respuesta.",
+        "a4": "Y se puede ver: en un rectángulo de 48 × 18 metes los cuadrados más grandes que quepan. El que llena el final mide 6. Tu computadora sigue usando este algoritmo."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "logica",
+      "capitulo": "Aristóteles: el inicio de la lógica",
+      "pantalla": "Tarjeta 'Aristóteles · s. IV a.C.'. Silogismo en 3 líneas: Todos los humanos son mortales / Sócrates es humano / ⇒ Sócrates es mortal. Luego las palabras se reemplazan por letras: Todos los A son B / x es A / ⇒ x es B (lo que importa es la forma). Después 'estoicos · s. III a.C.': SI llueve, ENTONCES el piso se moja → una mini tabla de verdad de 'Y' con V/F que se queda a medias: 'continuará en el episodio 4'.",
+      "voz": {
+        "l1": "Falta una pieza: la lógica. En Grecia, Aristóteles estudió cómo razonar sin equivocarse, con el silogismo: todos los humanos son mortales, Sócrates es humano, por lo tanto, Sócrates es mortal.",
+        "l2": "Lo genial es que la conclusión no depende de Sócrates. Si cambias las palabras por letras, la forma sigue siendo válida. Razonar se vuelve un procedimiento: casi un algoritmo.",
+        "l3": "Después, los estoicos estudiaron frases como si pasa esto, entonces pasa aquello, y cuándo son verdaderas. Dos mil años más tarde, esas ideas se volverán circuitos. Pero eso es otro episodio."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'Los números arábigos los inventaron los árabes'. Tachado. 'REALIDAD': nacieron en la India; el mundo árabe los adoptó y los transmitió; en árabe se les dice 'números indios'. Flecha India → Bagdad → Europa (Fibonacci, 1202).",
+      "voz": {
+        "x1": "Un mito: que los números arábigos los inventaron los árabes. Nacieron en la India. Los sabios de Bagdad los adoptaron, y por eso Europa los conoció por ellos.",
+        "x2": "De hecho, en árabe se les llama números indios. Y en Europa empezaron a popularizarse en el año mil doscientos dos, con un libro de Fibonacci."
+      },
+      "sub": {
+        "x2": "De hecho, en árabe se les llama «números indios». En Europa empezaron a popularizarse en 1202, con un libro de Fibonacci."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "4 tarjetas: el 0 (India) · 'álgebra' y 'algoritmo' (Bagdad) · el MCD de Euclides (en la criptografía de tu celular) · la lógica (en cada 'si… entonces' de un programa).",
+      "voz": {
+        "h1": "¿Qué queda hoy? El cero de la India en cada número. Las palabras álgebra y algoritmo. El algoritmo de Euclides, dentro de la criptografía que protege tus mensajes. Y la lógica, en cada si, entonces, de cualquier programa."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. El tablero chino se transforma en una matriz de 3 × 3 y un vector. Texto: 'regresión lineal = resolver un sistema de ecuaciones'. Editor con 3 líneas: import numpy as np / A = [[3, 2, 1], [2, 3, 1], [1, 2, 3]] / np.linalg.solve(A, [39, 34, 26]) → [9.25, 4.25, 2.75].",
+      "voz": {
+        "p1": "Un plus para ciencia de datos: cuando ajustas una regresión lineal, por dentro la computadora resuelve un sistema de ecuaciones. Y lo hace con una versión del método de las varillas chinas.",
+        "p2": "Este es el código.",
+        "p3": "El problema de los granos, de hace dos mil años, resuelto en una línea: nueve y cuarto, cuatro y cuarto, y dos tres cuartos."
+      },
+      "sub": {
+        "p1": "Un plus para ciencia de datos: al ajustar una regresión lineal, la computadora resuelve un sistema de ecuaciones. Con una versión del método de las varillas chinas.",
+        "p3": "El problema de los granos, de hace 2,000 años, en una línea: 9.25, 4.25 y 2.75."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': ¿Cuál es el máximo común divisor de 21 y 14? Usa el algoritmo de Euclides. 'Respuesta en el próximo video'. Luego 3 tarjetas de resumen: 1. India: el cero como número · China: negativos y eliminación · 2. Bagdad: álgebra y la palabra algoritmo · 3. Algoritmo = pasos precisos que terminan; lógica = razonar con forma.",
+      "voz": {
+        "w1": "El quiz: ¿cuál es el máximo común divisor de veintiuno y catorce? Usa el algoritmo de Euclides, y déjalo en los comentarios.",
+        "w2": "En resumen: la India nos dio el cero como número, y China, los negativos y la eliminación. En Bagdad nació el álgebra, y la palabra algoritmo. Un algoritmo son pasos precisos que siempre terminan. Y la lógica convierte el razonamiento en un procedimiento."
+      },
+      "sub": {
+        "w1": "Quiz: ¿cuál es el máximo común divisor de 21 y 14? Usa el algoritmo de Euclides y déjalo en los comentarios."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #3 De la Pascalina a Babbage' (calculadoras mecánicas, el motor de diferencias y Ada Lovelace); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio, los algoritmos se vuelven engranajes: de la calculadora de Pascal a la máquina de Babbage, y el primer programa de la historia.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
