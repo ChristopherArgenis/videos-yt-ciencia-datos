@@ -85,6 +85,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿MCD(21, 14)? (7)
 
 ### 3 · De la Pascalina a Babbage | Historia de la Computación #3 (Unidad II: 2.1–2.2, 2.3.2)
+- **Estado:** ✅ hecho (7:38, `out/H03-Babbage.mp4`). Guion: `src/guiones/h03-babbage.json`.
 - **Gancho:** "Las tablas de números que usaban los barcos tenían errores… y un inglés diseñó una máquina para que nunca más los hubiera."
 - **2.1 Definición de computadora:** entrada, proceso, memoria, salida; y que al principio "computador" era una *persona*.
 - **2.2 Calculadoras mecánicas:** huesos de Napier (1617), regla de cálculo, Pascalina (1642, suma con acarreo), máquina de Leibniz (multiplica), aritmómetro (1820, la primera vendida en serie).

@@ -253,3 +253,162 @@ export const TableroChino: React.FC<{ s: number; columnas: number[][]; ritmo?: n
     </group>
   );
 };
+
+/** Textura con los dígitos 0–9 alrededor de una rueda (canvas, sin imágenes externas). */
+const texDigitos = (() => {
+  let t: THREE.CanvasTexture | null = null;
+  return () => {
+    if (t) return t;
+    const c = document.createElement("canvas");
+    c.width = 1280;
+    c.height = 160;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#c79a5a";
+    g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#3a2410";
+    g.font = "bold 110px serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    for (let d = 0; d < 10; d++) {
+      g.fillText(String(d), (d + 0.5) * 128, 86);
+      g.fillRect(d * 128, 0, 3, 160);
+    }
+    t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+})();
+
+/** Rueda numerada vertical (eje Y) que muestra al frente (+z) el dígito `d` (puede ser fraccionario al girar). */
+export const RuedaDigito: React.FC<{ d: number; pos: [number, number, number]; r?: number; alto?: number }> = ({ d, pos, r = 0.3, alto = 0.2 }) => {
+  const tex = texDigitos();
+  const ang = -(d / 10) * Math.PI * 2;
+  return (
+    <group position={pos} rotation={[0, ang, 0]}>
+      <mesh castShadow receiveShadow>
+        <cylinderGeometry args={[r, r, alto, 48, 1, true]} />
+        <meshStandardMaterial map={tex} metalness={0.5} roughness={0.4} />
+      </mesh>
+      {[alto / 2, -alto / 2].map((y) => (
+        <mesh key={y} position={[0, y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[r * 0.15, r * 1.06, 40]} />
+          <meshStandardMaterial color="#8d6a3a" metalness={0.8} roughness={0.3} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Dígitos (centenas, decenas, unidades) que giran de `a` a `b` con progreso p (0..1), siempre hacia adelante. */
+const digitosEn = (a: number, b: number, p: number) => {
+  const da = [Math.floor(a / 100) % 10, Math.floor(a / 10) % 10, a % 10];
+  const db = [Math.floor(b / 100) % 10, Math.floor(b / 10) % 10, b % 10];
+  return da.map((x, i) => {
+    let y = db[i];
+    if (y < x) y += 10;
+    return x + (y - x) * p;
+  });
+};
+
+/**
+ * Motor de diferencias (reconstrucción simplificada): tres columnas de ruedas (valor, 1.ª y 2.ª diferencia),
+ * placas de bronce, ejes y manivela. `pasos` = lista de filas [valor, d1, d2]; `k` = índice continuo de fila.
+ */
+export const MotorDiferencias: React.FC<{ pasos: [number, number, number][]; k: number; s: number }> = ({ pasos, k, s }) => {
+  const i = Math.min(pasos.length - 2, Math.floor(k));
+  const p = Math.max(0, Math.min(1, k - i));
+  const suav = p * p * (3 - 2 * p);
+  const xs = [-1.1, 0, 1.1];
+  return (
+    <group>
+      {/* placas */}
+      {[1.25, -1.25].map((y) => (
+        <mesh key={y} position={[0, y, 0]} castShadow receiveShadow>
+          <boxGeometry args={[3.4, 0.08, 1.2]} />
+          <meshStandardMaterial color="#9c7440" metalness={0.75} roughness={0.35} />
+        </mesh>
+      ))}
+      {/* columnas */}
+      {xs.map((x, c) => {
+        const ds = digitosEn(pasos[i][c], pasos[i + 1][c], suav);
+        return (
+          <group key={c}>
+            <mesh position={[x, 0, 0]}>
+              <cylinderGeometry args={[0.04, 0.04, 2.5, 12]} />
+              <meshStandardMaterial color="#7d5a30" metalness={0.85} roughness={0.25} />
+            </mesh>
+            {ds.map((d, j) => (
+              <RuedaDigito key={j} d={d} pos={[x, 0.62 - j * 0.62, 0]} />
+            ))}
+          </group>
+        );
+      })}
+      {/* pilares */}
+      {[-1.6, 1.6].map((x) => (
+        <mesh key={x} position={[x, 0, -0.45]} castShadow>
+          <cylinderGeometry args={[0.07, 0.07, 2.5, 16]} />
+          <meshStandardMaterial color="#8d6a3a" metalness={0.8} roughness={0.3} />
+        </mesh>
+      ))}
+      {/* manivela */}
+      <group position={[1.85, 1.45, 0]} rotation={[0, s * 2.2, 0]}>
+        <mesh position={[0, 0, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.4, 12]} />
+          <meshStandardMaterial color="#7d5a30" metalness={0.8} roughness={0.3} />
+        </mesh>
+        <mesh position={[0.22, 0.2, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.45, 10]} />
+          <meshStandardMaterial color="#7d5a30" metalness={0.8} roughness={0.3} />
+        </mesh>
+        <mesh position={[0.44, 0.32, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.25, 12]} />
+          <meshStandardMaterial color="#3a2410" roughness={0.6} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+/** Máquina analítica (vista general simplificada): almacén (columnas de discos) y molino (engranajes en círculo). */
+export const MaquinaAnalitica: React.FC<{ s: number }> = ({ s }) => (
+  <group>
+    <mesh position={[0, -1.35, 0]} receiveShadow>
+      <boxGeometry args={[8.4, 0.12, 3]} />
+      <meshStandardMaterial color="#3a2a1a" roughness={0.85} />
+    </mesh>
+    {/* almacén */}
+    {Array.from({ length: 7 }).map((_, c) =>
+      Array.from({ length: 2 }).map((__, f) => (
+        <group key={`${c}-${f}`} position={[-3.6 + c * 0.55, 0, -0.5 + f * 0.9]}>
+          <mesh>
+            <cylinderGeometry args={[0.03, 0.03, 2.6, 8]} />
+            <meshStandardMaterial color="#7d5a30" metalness={0.8} roughness={0.3} />
+          </mesh>
+          {Array.from({ length: 9 }).map((___, j) => (
+            <mesh key={j} position={[0, -1.1 + j * 0.27, 0]} rotation={[0, s * 0.3 * ((c + j) % 2 ? 1 : -1), 0]} castShadow>
+              <cylinderGeometry args={[0.2, 0.2, 0.08, 20]} />
+              <meshStandardMaterial color={(c + j) % 3 ? "#b5874e" : "#c79a5a"} metalness={0.75} roughness={0.32} />
+            </mesh>
+          ))}
+        </group>
+      )),
+    )}
+    {/* eje que une */}
+    <mesh position={[0, 0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.06, 0.06, 3.6, 12]} />
+      <meshStandardMaterial color="#7d5a30" metalness={0.8} roughness={0.3} />
+    </mesh>
+    {/* molino */}
+    <group position={[2.6, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <Engranaje r={1.2} dientes={52} pos={[0, 0, -0.2]} angulo={s * 0.4} />
+      {Array.from({ length: 6 }).map((_, i) => {
+        const a = (i / 6) * Math.PI * 2;
+        return <Engranaje key={i} r={0.36} dientes={16} pos={[Math.cos(a) * 1.68, Math.sin(a) * 1.68, -0.2]} angulo={-s * 0.4 * (1.2 / 0.36) + i} color="#c79a5a" />;
+      })}
+      <mesh position={[0, 0, 0.6]}>
+        <cylinderGeometry args={[0.12, 0.12, 2.0, 12]} />
+        <meshStandardMaterial color="#7d5a30" metalness={0.8} roughness={0.3} />
+      </mesh>
+    </group>
+  </group>
+);

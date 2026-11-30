@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { Anticitera, TableroChino } from "../kit/three/Historia3D";
+import { Anticitera, MotorDiferencias, TableroChino } from "../kit/three/Historia3D";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -1957,6 +1957,48 @@ export const MiniHistoria02: React.FC = () => (
     <div style={{ position: "absolute", left: 50, bottom: 26 }}>
       <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
         HISTORIA DE LA COMPUTACIÓN #2
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Historia de la Computación #3: las ruedas del motor de diferencias de Babbage (3D) y la pregunta. */
+export const MiniHistoria03: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0805" }}>
+    <Lienzo cam={{ pos: [2.6, 0.9, 3.4], mira: [0.5, 0.2, 0], fov: 32 }} fondo="#0b0805" ambiente={0.6} luz={{ pos: [4, 5, 5], intensidad: 3.2, color: "#ffe2b0" }}>
+      <MotorDiferencias pasos={[[113, 18, 2], [131, 20, 2]]} k={0} s={0.6} />
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d5 36%, #070b1800 60%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 90, display: "flex", flexDirection: "column" }}>
+      <Nombre color="#ffffff" size={92}>
+        ¿FUNCIONABA?
+      </Nombre>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 56,
+        top: 240,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 40,
+        lineHeight: 1.15,
+        color: "#070b18",
+        background: "#ffd166",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "8px 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+      }}
+    >
+      la armaron casi
+      <br />
+      150 años después
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #3
       </div>
     </div>
   </AbsoluteFill>

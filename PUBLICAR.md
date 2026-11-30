@@ -338,3 +338,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **Comentario fijado:** 🧩 Quiz: ¿cuál es el máximo común divisor de 21 y 14? Usa el algoritmo de Euclides 👇 (la respuesta, en el episodio 3)
 **Respuesta del quiz (para el #3):** 21 = 1·14 + 7; 14 = 2·7 + 0 → MCD = 7.
 **Pantalla final:** episodio 1 + lista de la serie.
+
+### H03 · De la Pascalina a Babbage (7:38)
+**Título:** De la Pascalina a Babbage | Historia de la Computación #3 (57)
+**Alternativas:** Babbage y Ada Lovelace | Historia de la Computación #3 (54)
+**Miniatura:** `Mini-H03-Babbage` → ruedas numeradas del motor de diferencias en 3D + "¿FUNCIONABA?" + "la armaron casi 150 años después"
+**Voz:** alex_nicola · 3D en el motor de diferencias y la máquina analítica · Todo reconstruido (sin fotos).
+**Descripción:** `videos/h03-babbage/descripcion.txt` (sin código).
+**#:** #historiadelacomputacion #babbage #adalovelace #computacion #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: 1, 4, 9, 16… ¿cuál sigue? Encuéntralo solo sumando, con diferencias 👇 (la respuesta, en el episodio 4)
+**Respuesta del quiz (para el #4):** diferencias 3, 5, 7 → la siguiente es 9 → 16 + 9 = 25.
+**Pantalla final:** episodio 2 + lista de la serie.

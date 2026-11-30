@@ -1,0 +1,30 @@
+Historia de las calculadoras mecánicas y de Charles Babbage: de la Pascalina y la regla de cálculo al motor de diferencias, la máquina analítica y el primer programa de Ada Lovelace.
+Episodio 3 de Historia de la Computación: qué es una computadora, cómo funcionan las diferencias finitas y por qué la máquina analítica ya tenía memoria, procesador y programa en 1837.
+
+Episodio 3 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad II, temas 2.1, 2.2 y 2.3.2). Antes de las máquinas, "computador" era un oficio. Recorremos las calculadoras mecánicas (Napier, la regla de cálculo, la Pascalina y su acarreo automático, Leibniz y el aritmómetro), entendemos las diferencias finitas con x² + x + 41 y vemos cómo el motor de diferencias de Babbage calculaba tablas solo sumando. Luego la máquina analítica, con almacén, molino y tarjetas perforadas, y la Nota G de Ada Lovelace, el primer programa publicado. Y como plus, cómo las diferencias sirven para encontrar datos sucios.
+
+Capítulos:
+00:00 Tablas con errores
+00:35 Recuerda y quiz
+00:51 ¿Qué es una computadora?
+01:26 Calculadoras mecánicas
+02:36 Diferencias finitas
+03:20 El motor de diferencias
+04:11 La máquina analítica
+04:58 Ada Lovelace y la Nota G
+05:38 Mito vs. realidad
+06:07 ¿Qué queda hoy?
+06:23 Plus: en Ciencia de Datos
+06:50 Quiz y resumen
+07:18 Cierre
+
+🧩 Quiz: 1, 4, 9, 16… ¿cuál sigue? Encuéntralo solo sumando, con diferencias. Deja tu respuesta en los comentarios. La solución, en el episodio 4.
+
+Fuentes: Science Museum de Londres (Motor de Diferencias n.º 2, construido en 1991); L. F. Menabrea y A. A. Lovelace, Sketch of the Analytical Engine, con notas (1843); C. Babbage, Passages from the Life of a Philosopher (1864). Las máquinas aparecen como reconstrucciones animadas simplificadas.
+
+Episodio anterior: Los primeros algoritmos | Historia de la Computación #2
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #babbage #adalovelace #computacion #cienciadedatos
