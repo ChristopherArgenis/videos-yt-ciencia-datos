@@ -1,0 +1,183 @@
+{
+  "_nota": "Historia de la Computación #5 (PUA Unidad II: 2.4 Generaciones de las computadoras, 2.5 Arquitectura de Von Neumann, 2.6 Personajes más influyentes, 2.9 Paradigmas de la computación). Regla nueva: NO se responde el quiz del #4 y el quiz de este video solo dice «Déjalo en los comentarios». Datos: ENIAC (1945–46): ~18,000 válvulas, ~27 toneladas, ~167 m², ~150 kW, ~5,000 sumas por segundo; Manchester Baby, 21 de junio de 1948: primer programa almacenado; buscó el mayor divisor propio de 2¹⁸ = 262,144 (131,072). Programa de ejemplo: LOAD 5, ADD 6, STORE 7 con 2 y 3 → 5. Ley de Moore (transistores por chip, fichas de los fabricantes): 4004 (1971) 2,300 · 8086 (1978) 29,000 · 80386 (1985) 275,000 · Pentium (1993) 3.1 M · Pentium 4 (2000) 42 M · Core 2 Duo (2006) 291 M · Apple M1 (2020) 16,000 M; ajuste lineal de log2 vs año (NumPy): se duplica cada ~2.1 años. Quiz: el mismo programa con 4 y 9 → 13. 3D en UN solo momento: la sala de ENIAC con paneles de válvulas y maniquíes sin rostro conectando cables (~25 s).",
+  "id": "h05-generaciones",
+  "titulo": "Generaciones y Von Neumann | Historia de la Computación #5",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Una computadora del tamaño de una casa",
+      "pantalla": "Comparación en tarjetas que aparecen: ENIAC · 1946: ~27 toneladas · ~167 m² · ~18,000 válvulas · ~5,000 sumas por segundo. Contra: un celular: ~200 gramos · en tu bolsillo · miles de millones de operaciones por segundo. Silueta de una casa vs. un celular dibujados a escala.",
+      "voz": {
+        "g1": "En mil novecientos cuarenta y seis, la computadora más poderosa del mundo pesaba unas veintisiete toneladas y ocupaba un cuarto del tamaño de una casa.",
+        "g2": "Tenía dieciocho mil válvulas que se calentaban como focos, y hacía unas cinco mil sumas por segundo. El celular en tu bolsillo hace miles de millones.",
+        "g3": "¿Cómo pasamos de una a otra en solo ochenta años? Por cuatro saltos de tecnología, y por una idea de diseño que sigue dentro de cada computadora."
+      },
+      "sub": {
+        "g1": "En 1946, la computadora más poderosa del mundo pesaba unas 27 toneladas y ocupaba un cuarto del tamaño de una casa.",
+        "g2": "Tenía 18,000 válvulas que se calentaban como focos, y hacía unas 5,000 sumas por segundo. Tu celular hace miles de millones.",
+        "g3": "¿Cómo pasamos de una a otra en solo 80 años? Por cuatro saltos de tecnología, y por una idea de diseño que sigue dentro de cada computadora."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #5' con los 8 episodios; se ilumina 'Generaciones'. Chip: 'PUA · Unidad II · temas 2.4, 2.5, 2.6 y 2.9'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio cinco: las generaciones, y Von Neumann."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda",
+      "pantalla": "Tarjeta 'RECUERDA': compuertas lógicas → con interruptores se puede sumar (semisumador). Debajo, la pregunta del episodio: '¿con qué se hacen esos interruptores?' y tres iconos: válvula · transistor · chip.",
+      "voz": {
+        "r1": "En el episodio anterior vimos que con interruptores y compuertas lógicas una máquina puede sumar. La pregunta es: ¿con qué se hacen esos interruptores? La respuesta cambió cuatro veces."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "gen1",
+      "capitulo": "1.ª generación: válvulas (ENIAC)",
+      "pantalla": "Chip '1.ª GENERACIÓN · válvulas de vacío · 1940s–1950s'. Una válvula dibujada en 2D que se enciende (filamento naranja): 'interruptor sin partes que se muevan, pero se calienta y se funde'. Luego [3D] la sala de ENIAC reconstruida: paneles altos en forma de U con hileras de válvulas brillando, cables de conexión colgando; tres maniquíes sin rostro conectando cables en los paneles; la cámara recorre la sala. Overlay: 'ENIAC · Universidad de Pensilvania · 1945–46'. Al final, tarjeta: 'Las programadoras de ENIAC: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas, Ruth Lichterman'. Chip: 'UNIVAC I (1951): de las primeras computadoras comerciales'.",
+      "voz": {
+        "e1": "La primera generación usó válvulas de vacío: tubos de vidrio que dejan pasar la corriente o la cortan, sin partes que se muevan. Mil veces más rápidas que un relé, pero se calentaban, y se fundían como focos.",
+        "e2": "La más famosa fue ENIAC, en Estados Unidos. Para programarla no se escribía nada: se conectaban cables y se movían interruptores en sus paneles. Cambiar de programa podía tomar días.",
+        "e3": "Y quienes hacían ese trabajo eran seis mujeres matemáticas, que durante décadas casi no aparecieron en los libros. Poco después llegó UNIVAC, una de las primeras computadoras comerciales."
+      },
+      "sub": {
+        "e1": "La 1.ª generación usó válvulas de vacío: tubos de vidrio que dejan pasar la corriente o la cortan. Mil veces más rápidas que un relé, pero se calentaban y se fundían como focos.",
+        "e3": "Ese trabajo lo hacían seis matemáticas que durante décadas casi no aparecieron en los libros. Poco después llegó UNIVAC, de las primeras computadoras comerciales."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "gen234",
+      "capitulo": "2.ª, 3.ª y 4.ª generación",
+      "pantalla": "Tres columnas que se encienden en orden, cada una con su dibujo, año, ejemplo y tamaño relativo: 2.ª TRANSISTORES · 1947 Bell Labs → computadoras de 1959 (IBM 7090) · 'del tamaño de un refrigerador'. 3.ª CIRCUITOS INTEGRADOS · 1958–59 (Kilby, Noyce) → IBM System/360 (1964) · 'muchos transistores en una pastilla'. 4.ª MICROPROCESADOR · 1971 Intel 4004: '2,300 transistores, una CPU entera en un chip' → la computadora personal. Una barra de 'tamaño' que se encoge y una de 'velocidad' que crece.",
+      "voz": {
+        "t1": "La segunda generación cambió las válvulas por transistores, inventados en mil novecientos cuarenta y siete en los Laboratorios Bell. Hacen lo mismo, pero son pequeños, no se funden, y casi no se calientan.",
+        "t2": "La tercera puso muchos transistores juntos en una sola pastilla de silicio: el circuito integrado. Con él llegaron familias de computadoras compatibles, como la IBM System trescientos sesenta.",
+        "t3": "Y la cuarta, en mil novecientos setenta y uno, metió el procesador completo en un solo chip: el Intel cuatro mil cuatro, con dos mil trescientos transistores. El microprocesador.",
+        "t4": "Ese chip hizo posible la computadora personal. En cada generación, las máquinas se volvieron más pequeñas, más baratas y más rápidas."
+      },
+      "sub": {
+        "t1": "La 2.ª generación cambió las válvulas por transistores, inventados en 1947 en los Laboratorios Bell. Hacen lo mismo, pero son pequeños, no se funden y casi no se calientan.",
+        "t2": "La 3.ª puso muchos transistores en una pastilla de silicio: el circuito integrado. Con él llegaron familias compatibles, como la IBM System/360.",
+        "t3": "La 4.ª, en 1971, metió el procesador completo en un chip: el Intel 4004, con 2,300 transistores. El microprocesador."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "gen5",
+      "capitulo": "¿Y la quinta?",
+      "pantalla": "Chip '5.ª GENERACIÓN (en debate)'. Dos tarjetas: '1982 · Japón: Proyecto de Quinta Generación (IA y procesamiento paralelo)' y 'hoy: muchos núcleos, GPUs, chips para IA'. Una CPU dibujada con 8 núcleos que se encienden a la vez.",
+      "voz": {
+        "q1": "¿Y la quinta generación? No hay un acuerdo único. En los ochenta, Japón lanzó un gran proyecto con ese nombre, enfocado en inteligencia artificial. Hoy se asocia con hacer muchas cosas en paralelo: procesadores con muchos núcleos, tarjetas gráficas, y chips diseñados para la IA."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "vonneumann",
+      "capitulo": "La arquitectura de Von Neumann",
+      "pantalla": "Tarjeta de persona 'John von Neumann · 1903–1957 · Budapest → Princeton' y papel 'First Draft of a Report on the EDVAC · 1945'. Diagrama que se arma: UNIDAD DE CONTROL + ALU (= CPU) ⇄ BUS ⇄ MEMORIA (con DATOS y PROGRAMA en celdas numeradas 0–7) + ENTRADA/SALIDA. Animación del ciclo con un programa real en memoria: 0: LOAD 5 · 1: ADD 6 · 2: STORE 7 · 3: HALT · 5: 2 · 6: 3 · 7: ? — un contador de programa avanza: BUSCAR (la instrucción viaja por el bus) → DECODIFICAR → EJECUTAR; el acumulador pasa de 0 a 2, luego a 5, y la celda 7 se llena con 5. Al final, un embudo en el bus: 'cuello de botella de Von Neumann'. Chip: '21 jun 1948 · Manchester Baby: el primer programa almacenado que corrió'.",
+      "voz": {
+        "v1": "Todas esas generaciones comparten un mismo diseño. En mil novecientos cuarenta y cinco, el matemático John von Neumann escribió un reporte con la idea clave: guardar el programa en la misma memoria que los datos.",
+        "v2": "Una computadora así tiene un procesador, con una unidad de control y una unidad aritmética; una memoria con datos y programa; entrada y salida; y un bus que los conecta.",
+        "v3": "Funciona en un ciclo que se repite: buscar una instrucción en la memoria, decodificarla, y ejecutarla. Cargar el dos, sumarle el tres, guardar el cinco. Y pasar a la siguiente instrucción.",
+        "v4": "Como el programa es un dato más, cambiarlo ya no es reconectar cables: es escribir otra cosa en la memoria. La primera máquina en hacerlo fue la Manchester Baby, en mil novecientos cuarenta y ocho.",
+        "v5": "Su debilidad: todo pasa por el mismo bus, y el procesador muchas veces espera a la memoria. Se le llama el cuello de botella de Von Neumann, y los chips de hoy usan memorias caché para disimularlo."
+      },
+      "sub": {
+        "v1": "En 1945, el matemático John von Neumann escribió un reporte con la idea clave: guardar el programa en la misma memoria que los datos.",
+        "v3": "Funciona en un ciclo: buscar una instrucción, decodificarla y ejecutarla. Cargar el 2, sumarle el 3, guardar el 5. Y pasar a la siguiente.",
+        "v4": "Como el programa es un dato más, cambiarlo ya no es reconectar cables: es escribir en la memoria. La primera en hacerlo fue la Manchester Baby, en 1948."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "personajes",
+      "capitulo": "Personajes más influyentes",
+      "pantalla": "Galería en cuadrícula (tarjetas sin retrato, con nombre, años y una línea): al-Juarismi (algoritmo) · Babbage (máquina analítica) · Ada Lovelace (primer programa) · Boole (álgebra) · Alan Turing (máquina de Turing, 1936) · Konrad Zuse (Z3, 1941) · Claude Shannon (lógica en circuitos) · John von Neumann (programa almacenado) · Grace Hopper (compilador, 1952) · las programadoras de ENIAC. Al hablar de Turing, una cinta con casillas 0/1 y un cabezal que lee y escribe aparece unos segundos.",
+      "voz": {
+        "k1": "La computación no tiene un solo inventor. Ya conocimos a al-Juarismi, Babbage, Ada Lovelace, Boole y Shannon. Agreguemos a tres más.",
+        "k2": "Alan Turing, que en mil novecientos treinta y seis imaginó una máquina con una cinta y un cabezal, y demostró qué se puede calcular y qué no, antes de que existieran las computadoras.",
+        "k3": "Konrad Zuse, que en Alemania construyó en mil novecientos cuarenta y uno la Z3, una máquina programable con relés. Y Grace Hopper, que creó uno de los primeros compiladores. De ella hablaremos en el próximo episodio."
+      },
+      "sub": {
+        "k2": "Alan Turing, que en 1936 imaginó una máquina con una cinta y un cabezal, y demostró qué se puede calcular y qué no, antes de que existieran las computadoras.",
+        "k3": "Konrad Zuse, que en 1941 construyó en Alemania la Z3, programable y con relés. Y Grace Hopper, creadora de uno de los primeros compiladores: la veremos en el próximo episodio."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "paradigmas",
+      "capitulo": "Paradigmas de la computación",
+      "pantalla": "Línea del tiempo de 5 paradas con dibujos sencillos: CENTRALIZADA (1960s–70s: un mainframe y muchas terminales, tiempo compartido) → PERSONAL (1980s: una computadora por persona) → EN RED (1990s: cliente-servidor, internet) → MÓVIL Y NUBE (2000s–2010s: el celular y los centros de datos) → UBICUA (hoy: sensores y objetos conectados). Al final, dos chips 'lo que viene': computación cuántica · neuromórfica.",
+      "voz": {
+        "d1": "Y la forma de usar las computadoras también cambió. Primero fue centralizada: una gran computadora, y mucha gente conectada a ella con terminales, turnándose el tiempo.",
+        "d2": "Luego llegó la computación personal, una máquina por persona. Después las redes, donde unas computadoras le piden servicios a otras. Y luego el celular y la nube, donde lo pesado se hace lejos, en centros de datos.",
+        "d3": "Hoy la computación es ubicua: está en relojes, autos y sensores. Y se exploran paradigmas nuevos, como la computación cuántica."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'ENIAC fue la primera computadora'. 'REALIDAD: depende de la definición'. Cuatro tarjetas con año y qué la hace especial: Z3 (1941) programable, con relés · ABC de Atanasoff y Berry (1942) electrónica, no programable · Colossus (1944) electrónica, para descifrar códigos · ENIAC (1945) electrónica y de propósito general.",
+      "voz": {
+        "x1": "Un mito: que ENIAC fue la primera computadora. Depende de qué cuentes. La Z3 de Zuse ya era programable en mil novecientos cuarenta y uno, pero usaba relés. La máquina de Atanasoff y Berry era electrónica, pero no programable.",
+        "x2": "Colossus, en Inglaterra, era electrónica, pero hecha solo para descifrar mensajes. ENIAC fue la primera electrónica y de propósito general. Cada una fue la primera en algo."
+      },
+      "sub": {
+        "x1": "Un mito: que ENIAC fue la primera computadora. La Z3 de Zuse ya era programable en 1941, pero con relés. La de Atanasoff y Berry era electrónica, pero no programable."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "4 tarjetas: la arquitectura de Von Neumann (en tu laptop y tu celular) · el ciclo buscar–decodificar–ejecutar (miles de millones de veces por segundo) · la memoria caché (contra el cuello de botella) · el microprocesador (desde 1971).",
+      "voz": {
+        "h1": "¿Qué queda hoy? Tu laptop y tu celular siguen la arquitectura de Von Neumann. Repiten el ciclo de buscar, decodificar y ejecutar miles de millones de veces por segundo. Y usan memorias caché para no esperar tanto al bus."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. Gráfica de transistores por chip (1971–2020) con 7 puntos reales: 4004, 8086, 80386, Pentium, Pentium 4, Core 2 Duo, M1. Primero en escala normal (todo pegado abajo y un punto disparado); luego el eje y cambia a ESCALA LOGARÍTMICA y los puntos quedan casi en línea recta; aparece la recta ajustada. Editor con 3 líneas: anios = [...] / t = [...] / 1 / np.polyfit(anios, np.log2(t), 1)[0] → 2.14. Fuente: fichas técnicas de Intel y Apple.",
+      "voz": {
+        "p1": "Un plus para ciencia de datos: estos son los transistores por chip desde mil novecientos setenta y uno. En una gráfica normal no se ve nada: todo pegado abajo, y un punto disparado.",
+        "p2": "Pero en escala logarítmica, los puntos quedan casi en línea recta. Eso significa crecimiento exponencial: la Ley de Moore.",
+        "p3": "Este es el código. Una regresión sobre el logaritmo dice cada cuánto se duplica: unos dos años. Usar escala logarítmica es un truco básico para datos que crecen así."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': memoria con 0: LOAD 5 · 1: ADD 6 · 2: STORE 7 · 3: HALT · 5: 4 · 6: 9. ¿Qué número queda en la celda 7? Debajo solo: 'Déjalo en los comentarios'. Luego 3 tarjetas de resumen: 1. Generaciones: válvulas → transistores → circuitos integrados → microprocesador · 2. Von Neumann: programa y datos en la misma memoria; buscar, decodificar, ejecutar · 3. Paradigmas: centralizada → personal → red → móvil y nube → ubicua.",
+      "voz": {
+        "w1": "El quiz: con el mismo programa, si en la celda cinco hay un cuatro, y en la seis un nueve, ¿qué número queda en la celda siete? Déjalo en los comentarios.",
+        "w2": "En resumen: las computadoras pasaron por válvulas, transistores, circuitos integrados y microprocesadores. Casi todas siguen la arquitectura de Von Neumann: programa y datos en la misma memoria. Y pasamos de una gran máquina compartida, a computadoras en todas partes."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #6 La historia del software' (lenguajes, paradigmas de programación, sistemas operativos e ingeniería de software); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio pasamos del hardware al software: los lenguajes de programación, los sistemas operativos, y la crisis que obligó a inventar la ingeniería de software.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
