@@ -359,3 +359,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #historiadelacomputacion #binario #compuertaslogicas #computacion #cienciadedatos
 **Comentario fijado:** 🧩 Quiz: ¿cuánto es 1001 + 0011 en binario? Déjalo en los comentarios 👇
 **Pantalla final:** episodio 3 + lista de la serie.
+
+### H05 · Generaciones y Von Neumann (6:57)
+**Título:** Generaciones y Von Neumann | Historia de la Computación #5 (58)
+**Alternativas:** Generaciones de computadoras | Historia de la Computación #5 (60)
+**Miniatura:** `Mini-H05-Generaciones` → sala de ENIAC en 3D + "27 TONELADAS" + "y tu celular le gana"
+**Voz:** alex_nicola · 3D solo en la sala de ENIAC · No responde el quiz del #4 (regla nueva).
+**Descripción:** `videos/h05-generaciones/descripcion.txt` (sin código; remite al 05:36).
+**#:** #historiadelacomputacion #vonneumann #eniac #computacion #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: con el programa del video (LOAD 5, ADD 6, STORE 7), si en la celda 5 hay un 4 y en la 6 un 9, ¿qué queda en la celda 7? Déjalo en los comentarios 👇
+**Pantalla final:** episodio 4 + lista de la serie.

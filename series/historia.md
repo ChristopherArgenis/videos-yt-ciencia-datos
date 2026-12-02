@@ -108,6 +108,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿cuánto es 1010 en decimal? (10)
 
 ### 5 · Generaciones y Von Neumann | Historia de la Computación #5 (Unidad II: 2.4–2.6, 2.9)
+- **Estado:** ✅ hecho (6:57, `out/H05-Generaciones.mp4`). Guion: `src/guiones/h05-generaciones.json`.
 - **Gancho:** "ENIAC pesaba unas 27 toneladas. Hoy un chip mucho más potente cabe en la punta de tu dedo."
 - **2.4 Generaciones:** 1.ª válvulas (ENIAC, 1945–46) · 2.ª transistores (1947 → computadoras de los 50–60) · 3.ª circuitos integrados (1958–59) · 4.ª microprocesador (Intel 4004, 1971) · 5.ª procesamiento paralelo e IA. Una tarjeta por generación con tamaño, velocidad y ejemplo.
 - **2.5 Arquitectura de Von Neumann** (1945): CPU (unidad de control + ALU), memoria que guarda **datos y programa**, entrada/salida y bus. Animación del ciclo buscar–decodificar–ejecutar con un programa de 3 instrucciones. El cuello de botella de Von Neumann. Manchester Baby (1948): el primer programa almacenado que corrió.

@@ -3,7 +3,9 @@ import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { Anticitera, CircuitoShannon, MotorDiferencias, TableroChino } from "../kit/three/Historia3D";
+import { Anticitera, CircuitoShannon, MotorDiferencias, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
+import { Humanoide } from "../kit/three/Humanoide";
+import { SENALA_FRENTE } from "../kit/three/poses";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -2043,6 +2045,51 @@ export const MiniHistoria04: React.FC = () => (
     <div style={{ position: "absolute", left: 50, bottom: 26 }}>
       <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
         HISTORIA DE LA COMPUTACIÓN #4
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Historia de la Computación #5: la sala de ENIAC (3D) y "27 TONELADAS". */
+export const MiniHistoria05: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#15110c" }}>
+    <Lienzo cam={{ pos: [1.2, 1.7, 3.6], mira: [-0.6, 1.4, -3.0], fov: 52 }} fondo="#15110c" ambiente={0.55} luz={{ pos: [2, 6, 4], intensidad: 1.8, color: "#ffe2b0" }}>
+      <SalaENIAC>
+        <Humanoide pose={{ ...SENALA_FRENTE, pos: [-0.8, 0.925, -2.6], rotY: Math.PI }} aspecto={{ piel: "#e8c1a0", torso: "#3d5a80", brazos: "#3d5a80", cuello: "#f1f1f1", pantalon: "#2b2d42", zapatos: "#1b1b1b", cabello: "#3b2a22", peinado: "chongo" }} />
+      </SalaENIAC>
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f2 0%, #070b18c8 38%, #070b1800 62%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 80 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 190, lineHeight: 0.95, color: "#ffd166", letterSpacing: -6, textShadow: "0 0 40px #ff8a1e66, 0 10px 0 rgba(0,0,0,0.55)" }}>
+        27
+      </div>
+      <Nombre color="#ffffff" size={92}>
+        TONELADAS
+      </Nombre>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 430,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 42,
+        color: "#ffffff",
+        background: "#3d6cff",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      y tu celular le gana
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #5
       </div>
     </div>
   </AbsoluteFill>

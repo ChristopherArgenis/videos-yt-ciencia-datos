@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #5 (PUA Unidad II: 2.4 Generaciones de las computadoras, 2.5 Arquitectura de Von Neumann, 2.6 Personajes más influyentes, 2.9 Paradigmas de la computación). Regla nueva: NO se responde el quiz del #4 y el quiz de este video solo dice «Déjalo en los comentarios». Datos: ENIAC (1945–46): ~18,000 válvulas, ~27 toneladas, ~167 m², ~150 kW, ~5,000 sumas por segundo; Manchester Baby, 21 de junio de 1948: primer programa almacenado; buscó el mayor divisor propio de 2¹⁸ = 262,144 (131,072). Programa de ejemplo: LOAD 5, ADD 6, STORE 7 con 2 y 3 → 5. Ley de Moore (transistores por chip, fichas de los fabricantes): 4004 (1971) 2,300 · 8086 (1978) 29,000 · 80386 (1985) 275,000 · Pentium (1993) 3.1 M · Pentium 4 (2000) 42 M · Core 2 Duo (2006) 291 M · Apple M1 (2020) 16,000 M; ajuste lineal de log2 vs año (NumPy): se duplica cada ~2.1 años. Quiz: el mismo programa con 4 y 9 → 13. 3D en UN solo momento: la sala de ENIAC con paneles de válvulas y maniquíes sin rostro conectando cables (~25 s).",
   "id": "h05-generaciones",
   "titulo": "Generaciones y Von Neumann | Historia de la Computación #5",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",

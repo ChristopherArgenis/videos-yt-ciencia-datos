@@ -1,0 +1,31 @@
+Generaciones de las computadoras y arquitectura de Von Neumann explicadas: de las válvulas de ENIAC al transistor, el circuito integrado y el microprocesador, y cómo funciona por dentro tu computadora.
+Episodio 5 de Historia de la Computación: las cinco generaciones, el ciclo buscar, decodificar y ejecutar, los personajes más influyentes y los paradigmas de la computación.
+
+Episodio 5 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad II, temas 2.4, 2.5, 2.6 y 2.9). En 1946, ENIAC pesaba unas 27 toneladas y hacía 5,000 sumas por segundo. Recorremos las generaciones de computadoras (válvulas, transistores, circuitos integrados y microprocesador), conocemos a las programadoras de ENIAC, entendemos la arquitectura de Von Neumann con un programa que corre paso a paso, repasamos a los personajes más influyentes y los paradigmas de la computación, de la centralizada a la ubicua. Y como plus, la Ley de Moore con datos reales y por qué se grafica en escala logarítmica.
+
+Capítulos:
+00:00 Una computadora del tamaño de una casa
+00:37 Recuerda
+00:50 1.ª generación: válvulas (ENIAC)
+01:30 2.ª, 3.ª y 4.ª generación
+02:19 ¿Y la quinta?
+02:38 La arquitectura de Von Neumann
+03:42 Personajes más influyentes
+04:18 Paradigmas de la computación
+04:53 Mito vs. realidad
+05:21 ¿Qué queda hoy?
+05:36 Plus: en Ciencia de Datos
+06:09 Quiz y resumen
+06:37 Cierre
+
+💻 El código en Python (NumPy) aparece en el video en el 05:36.
+🧩 Quiz: con el programa del video, si en la celda 5 hay un 4 y en la 6 un 9, ¿qué número queda en la celda 7? Déjalo en los comentarios.
+
+Fuentes: J. von Neumann, First Draft of a Report on the EDVAC (1945); datos de ENIAC de la Universidad de Pensilvania; transistores por chip de las fichas técnicas de Intel (4004, 8086, 80386, Pentium, Pentium 4, Core 2 Duo) y Apple (M1). La sala de ENIAC aparece como reconstrucción animada simplificada.
+
+Episodio anterior: Boole, binario y compuertas | Historia de la Computación #4
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #vonneumann #eniac #computacion #cienciadedatos

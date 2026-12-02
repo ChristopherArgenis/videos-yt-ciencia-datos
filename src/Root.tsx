@@ -30,6 +30,7 @@ import {
   MiniHistoria02,
   MiniHistoria03,
   MiniHistoria04,
+  MiniHistoria05,
   MiniEntropia,
   MiniPlantilla,
 } from "./miniaturas/Miniaturas";
@@ -60,6 +61,7 @@ import { H01, H01Antiguedad } from "./videos/H01Antiguedad";
 import { H02, H02Algoritmos } from "./videos/H02Algoritmos";
 import { H03, H03Babbage } from "./videos/H03Babbage";
 import { H04, H04Boole } from "./videos/H04Boole";
+import { H05, H05Generaciones } from "./videos/H05Generaciones";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -260,6 +262,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="H02-Algoritmos" component={H02Algoritmos} durationInFrames={planificar(H02).total} fps={FPS} width={W} height={H} />
       <Composition id="H03-Babbage" component={H03Babbage} durationInFrames={planificar(H03).total} fps={FPS} width={W} height={H} />
       <Composition id="H04-Boole" component={H04Boole} durationInFrames={planificar(H04).total} fps={FPS} width={W} height={H} />
+      <Composition id="H05-Generaciones" component={H05Generaciones} durationInFrames={planificar(H05).total} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
@@ -440,6 +443,12 @@ export const RemotionRoot: React.FC = () => (
       <Still
         id="Mini-H04-Boole"
         component={MiniHistoria04}
+        width={MINI_W}
+        height={MINI_H}
+      />
+      <Still
+        id="Mini-H05-Generaciones"
+        component={MiniHistoria05}
         width={MINI_W}
         height={MINI_H}
       />

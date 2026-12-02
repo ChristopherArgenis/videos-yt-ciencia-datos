@@ -538,3 +538,81 @@ export const CircuitoShannon: React.FC<{ modo: "serie" | "paralelo"; a: number; 
     </group>
   );
 };
+
+/** Sala de ENIAC (reconstrucción simplificada): paneles en U con hileras de válvulas encendidas y cables. */
+export const SalaENIAC: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+  // paneles: [x, z, rotY]
+  const paneles = useMemo(() => {
+    const p: [number, number, number][] = [];
+    for (let i = 0; i < 6; i++) p.push([-3.0 + i * 1.2, -3.6, 0]); // fondo
+    for (let i = 0; i < 4; i++) p.push([-4.2, -2.6 + i * 1.2, Math.PI / 2]); // izquierda
+    for (let i = 0; i < 4; i++) p.push([4.2, -2.6 + i * 1.2, -Math.PI / 2]); // derecha
+    return p;
+  }, []);
+  const valvulas = useMemo(() => {
+    const m: THREE.Matrix4[] = [];
+    const tmp = new THREE.Object3D();
+    paneles.forEach(([x, z, r]) => {
+      for (let f = 0; f < 9; f++)
+        for (let c = 0; c < 6; c++) {
+          const lx = -0.42 + c * 0.17;
+          const ly = 0.55 + f * 0.2;
+          // frente del panel (local +z = 0.21)
+          tmp.position.set(x + Math.cos(r) * lx + Math.sin(r) * 0.24, ly, z - Math.sin(r) * lx + Math.cos(r) * 0.24);
+          tmp.rotation.set(0, 0, 0);
+          tmp.updateMatrix();
+          m.push(tmp.matrix.clone());
+        }
+    });
+    return m;
+  }, [paneles]);
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    if (!ref.current) return;
+    valvulas.forEach((mat, i) => ref.current!.setMatrixAt(i, mat));
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, [valvulas]);
+  // cables colgantes entre paneles del fondo
+  const cables = useMemo(() => {
+    const rnd = azar(11);
+    return Array.from({ length: 9 }, () => {
+      const x1 = -3.4 + rnd() * 6.6;
+      const x2 = x1 + (rnd() - 0.5) * 2.2;
+      const y = 1.2 + rnd() * 1.1;
+      const curva = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(x1, y, -3.34),
+        new THREE.Vector3((x1 + x2) / 2, y - 0.6 - rnd() * 0.4, -3.2),
+        new THREE.Vector3(x2, y + (rnd() - 0.5) * 0.4, -3.34),
+      ]);
+      return { geo: new THREE.TubeGeometry(curva, 24, 0.018, 6, false), color: ["#1b1b1b", "#7a1f1f", "#1f3f7a"][Math.floor(rnd() * 3)] };
+    });
+  }, []);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[14, 12]} />
+        <meshStandardMaterial color="#5c5248" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 2.2, -4.2]}>
+        <planeGeometry args={[14, 4.4]} />
+        <meshStandardMaterial color="#3d3a36" roughness={0.95} />
+      </mesh>
+      {paneles.map(([x, z, r], i) => (
+        <mesh key={i} position={[x, 1.3, z]} rotation={[0, r, 0]} castShadow receiveShadow>
+          <boxGeometry args={[1.12, 2.6, 0.42]} />
+          <meshStandardMaterial color="#2a2d33" metalness={0.4} roughness={0.6} />
+        </mesh>
+      ))}
+      <instancedMesh ref={ref} args={[undefined, undefined, valvulas.length]}>
+        <cylinderGeometry args={[0.035, 0.035, 0.12, 8]} />
+        <meshStandardMaterial color="#ffcf8a" emissive="#ff8a1e" emissiveIntensity={1.6} />
+      </instancedMesh>
+      {cables.map((c, i) => (
+        <mesh key={i} geometry={c.geo}>
+          <meshStandardMaterial color={c.color} roughness={0.6} />
+        </mesh>
+      ))}
+      {children}
+    </group>
+  );
+};
