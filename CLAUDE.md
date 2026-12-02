@@ -35,6 +35,9 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
 - **Render de un video con 3D:** `bash scripts/render_partes.sh <Comp> out/<Comp>.mp4 [partes]` (partes sin
   audio con `--concurrency=3 --timeout=180000`, se pueden relanzar; el audio sale aparte en WAV con
   `soloAudio`, que apaga el `Lienzo`, y se une con ffmpeg). Con `HASTA=n` se prueba con pocos cuadros.
+- **Disco:** cada `npx remotion render/still` deja en `/tmp/remotion-webpack-bundle-*` una copia de ~650 MB. Si
+  aparece `ENOSPC`, borrarlas (sin renders corriendo) junto con `out/partes/<Comp>` de videos ya terminados.
+  `render_partes.sh` ya las borra al final.
 - Errores típicos: puntos "en filas" (usar `azar`, no un hash); sprites con `depthTest={false}` se ven a través
   de los objetos; caras u ojos sobre una esfera hundidos (colocar con azimut/elevación y empujar hacia fuera).
 - La voz NO cambia: Kokoro `alex_nicola` de este repo. `scripts/boca.py` (apertura de boca por cuadro) solo

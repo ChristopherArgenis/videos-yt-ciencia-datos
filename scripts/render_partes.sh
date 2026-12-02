@@ -30,4 +30,6 @@ if npx remotion render "$COMP" "$DIR/audio.wav" --codec=wav --props='{"soloAudio
 else
   echo "(sin audio)"; cp "$DIR/video.mp4" "$SALIDA"
 fi
+# Cada "npx remotion render" deja una copia del proyecto en /tmp (~650 MB): se borran al terminar.
+rm -rf /tmp/remotion-webpack-bundle-* 2>/dev/null || true
 echo "== LISTO $(date +%T): $SALIDA ($TOTAL cuadros)"
