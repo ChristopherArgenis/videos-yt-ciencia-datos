@@ -1,0 +1,212 @@
+{
+  "_nota": "Historia de la Computación #4 (PUA Unidad II: 2.3 Cimientos, 2.3.1 Álgebra booleana, 2.7 Números binarios y operaciones aritméticas, 2.8 Compuertas lógicas). ÚLTIMO episodio que responde el quiz anterior (1, 4, 9, 16 → 25). Desde aquí el quiz solo dice «Déjalo en los comentarios». Cuentas verificadas con SymPy/Python: x² = x → x = 0 o 1; 13 → 6 r1, 3 r0, 1 r1, 0 r1 → 1101; 1011 + 0110 = 10001 (11 + 6 = 17); −3 en 4 bits: 0011 → 1100 → 1101; 0101 + 1101 = 1 0010 → 0010 = 2; 0101 × 0011 = 0101 + 01010 = 01111 = 15; 1 byte = 8 bits = 256 valores; quiz: 1001 + 0011 = 1100 (9 + 3 = 12). 3D en UN solo momento: el circuito de Shannon con dos interruptores y un foco (serie = Y, paralelo = O), ~15 s.",
+  "id": "h04-boole",
+  "titulo": "Boole, binario y compuertas | Historia de la Computación #4",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Las reglas de cada chip",
+      "pantalla": "Un libro de 1854 dibujado: 'Las leyes del pensamiento · George Boole'. Una línea del tiempo: 1854 (libro) → 1864 (muere Boole) → 1937 (alguien lo convierte en circuitos) → hoy (miles de millones de compuertas en tu celular, chip brillando).",
+      "voz": {
+        "g1": "En mil ochocientos cincuenta y cuatro, un profesor de matemáticas inglés, que daba clases en Irlanda, publicó un libro sobre las leyes del pensamiento. Quería escribir la lógica como si fuera álgebra.",
+        "g2": "Murió diez años después, sin imaginar para qué serviría. Y durante más de setenta años, su álgebra fue casi una curiosidad.",
+        "g3": "Hasta que alguien se dio cuenta de que esas reglas describen interruptores. Hoy, cada chip del mundo funciona con ellas."
+      },
+      "sub": {
+        "g1": "En 1854, un profesor de matemáticas inglés que daba clases en Irlanda publicó un libro sobre las leyes del pensamiento: quería escribir la lógica como álgebra.",
+        "g2": "Murió 10 años después, sin imaginar para qué serviría. Más de 70 años, su álgebra fue casi una curiosidad."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #4' con los 8 episodios; se ilumina 'Boole y binario'. Chip: 'PUA · Unidad II · temas 2.3.1, 2.7 y 2.8'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio cuatro: Boole, binario y compuertas."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda y quiz",
+      "pantalla": "Tarjeta 'RECUERDA': Babbage: máquinas que solo suman. 'RESPUESTA DEL QUIZ': 1, 4, 9, 16 con sus diferencias 3, 5, 7 → la siguiente es 9 → 16 + 9 = 25.",
+      "voz": {
+        "r1": "En el episodio anterior: Babbage diseñó máquinas que calculaban tablas solo sumando.",
+        "r2": "Y el quiz: uno, cuatro, nueve, dieciséis. Las diferencias son tres, cinco y siete, así que la siguiente es nueve. Dieciséis más nueve: veinticinco."
+      },
+      "sub": {
+        "r2": "El quiz: 1, 4, 9, 16. Las diferencias son 3, 5 y 7, así que la siguiente es 9. 16 + 9 = 25."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "boole",
+      "capitulo": "El álgebra de Boole",
+      "pantalla": "Tarjeta de persona 'George Boole · 1815–1864 · inglés, profesor en Cork, Irlanda'. VERDADERO = 1, FALSO = 0. Tres operaciones con su tabla, que aparecen una por una: Y (AND) = multiplicar: x·y · O (OR): x + y − x·y · NO (NOT): 1 − x. Luego la ley rara de Boole en KaTeX: x² = x → x(x − 1) = 0 → x = 0 o x = 1: 'solo dos valores'. Al final, De Morgan: NO(A y B) = (NO A) o (NO B).",
+      "voz": {
+        "o1": "George Boole tuvo una idea simple y poderosa: escribir verdadero como uno, y falso como cero. Y entonces, razonar se vuelve hacer cuentas.",
+        "o2": "La operación y se vuelve una multiplicación: uno por uno es uno, pero si cualquiera es cero, da cero. Para que algo con y sea verdadero, las dos partes tienen que serlo.",
+        "o3": "La operación o da uno si al menos una parte es uno. Y la negación cambia uno por cero. Con esas tres, puedes escribir cualquier razonamiento.",
+        "o4": "Su álgebra tiene una regla curiosa: equis al cuadrado es igual a equis. En los números normales, eso solo se cumple con cero y con uno. Por eso es un álgebra de dos valores."
+      },
+      "sub": {
+        "o2": "La operación Y es una multiplicación: 1 × 1 = 1, pero si cualquiera es 0, da 0. Para que «A y B» sea verdadero, las dos tienen que serlo.",
+        "o3": "La operación O da 1 si al menos una parte es 1. La negación cambia 1 por 0. Con esas tres, puedes escribir cualquier razonamiento.",
+        "o4": "Una regla curiosa: x² = x. En los números normales, solo se cumple con 0 y con 1. Por eso es un álgebra de dos valores."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "shannon",
+      "capitulo": "Shannon: la lógica se vuelve circuito",
+      "pantalla": "Tarjeta 'Claude Shannon · 1937 · tesis de maestría, MIT'. [3D] Una tablilla de madera con una pila, dos interruptores de palanca y un foco. Primero EN SERIE: el foco solo se enciende cuando los dos interruptores están cerrados → etiqueta 'Y'. Luego la cámara gira y el circuito cambia a EN PARALELO: basta uno para encender el foco → etiqueta 'O'. Tablas de verdad pequeñas en 2D a los lados.",
+      "voz": {
+        "n1": "En mil novecientos treinta y siete, un estudiante de veintiún años, Claude Shannon, escribió una tesis que cambió todo: el álgebra de Boole describe exactamente cómo funcionan los interruptores.",
+        "n2": "Dos interruptores en serie: el foco solo se enciende si los dos están cerrados. Eso es y. Dos interruptores en paralelo: basta con uno. Eso es o. La lógica se puede construir con cables."
+      },
+      "sub": {
+        "n1": "En 1937, un estudiante de 21 años, Claude Shannon, mostró en su tesis que el álgebra de Boole describe exactamente cómo funcionan los interruptores.",
+        "n2": "En serie, el foco solo prende si los dos están cerrados: eso es Y. En paralelo, basta uno: eso es O. La lógica se construye con cables."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "binario",
+      "capitulo": "Los números binarios",
+      "pantalla": "Tarjeta 'Leibniz · 1703 · Explicación de la aritmética binaria'. Posiciones con pesos 8 · 4 · 2 · 1 (como el odómetro del #3, pero con solo 0 y 1). Conversión de 13 por divisiones entre 2: 13 → 6 resto 1 · 6 → 3 resto 0 · 3 → 1 resto 1 · 1 → 0 resto 1; los restos se leen de abajo hacia arriba: 1101. Comprobación: 8 + 4 + 0 + 1 = 13. Callback al #1: 'el escriba egipcio ya lo hacía'.",
+      "voz": {
+        "b1": "Si los interruptores solo tienen dos estados, encendido y apagado, los números también deben escribirse con solo dos símbolos. Leibniz había publicado ese sistema en mil setecientos tres: el binario.",
+        "b2": "Funciona como el decimal, pero cada lugar vale el doble que el anterior: uno, dos, cuatro, ocho. Y en cada lugar solo hay cero o uno.",
+        "b3": "Para pasar trece a binario, divides entre dos y anotas el residuo: trece entre dos, residuo uno. Seis entre dos, residuo cero. Tres, residuo uno. Uno, residuo uno.",
+        "b4": "Lees los residuos de abajo hacia arriba: uno, uno, cero, uno. Ocho más cuatro más uno: trece. El mismo trece que el escriba egipcio partió en el episodio uno."
+      },
+      "sub": {
+        "b1": "Si los interruptores solo tienen dos estados, los números deben escribirse con dos símbolos. Leibniz publicó ese sistema en 1703: el binario.",
+        "b2": "Funciona como el decimal, pero cada lugar vale el doble: 1, 2, 4, 8. Y en cada lugar solo hay 0 o 1.",
+        "b3": "Para pasar 13 a binario, divides entre 2 y anotas el residuo: 13 → residuo 1. 6 → residuo 0. 3 → residuo 1. 1 → residuo 1.",
+        "b4": "Lees los residuos de abajo hacia arriba: 1101. 8 + 4 + 1 = 13. El mismo 13 que el escriba egipcio partió en el episodio 1."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "aritmetica",
+      "capitulo": "Sumar, restar y multiplicar en binario",
+      "pantalla": "SUMA en columnas con acarreos animados: 1011 (11) + 0110 (6) = 10001 (17); regla destacada: 1 + 1 = 10 (escribes 0, llevas 1). RESTA con complemento a dos en 4 bits: −3: 0011 → invertir → 1100 → +1 → 1101; 5 − 3 = 0101 + 1101 = 1 0010 → se descarta el acarreo → 0010 = 2. MULTIPLICACIÓN: 0101 × 0011 = 0101 + 01010 = 01111 = 15 ('desplazar y sumar', como la tabla egipcia).",
+      "voz": {
+        "a1": "Sumar en binario es como en decimal, pero con una sola regla nueva: uno más uno es uno cero. Escribes cero, y llevas uno.",
+        "a2": "Once más seis: uno cero uno uno, más cero uno uno cero. Columna por columna, con sus acarreos, da uno cero cero cero uno: diecisiete.",
+        "a3": "Para restar, las computadoras no restan: suman el negativo. Menos tres se escribe invirtiendo los bits de tres, y sumando uno. Es el complemento a dos. Cinco más menos tres da dos, si ignoras el último acarreo.",
+        "a4": "Y multiplicar es desplazar y sumar: cinco por tres es cinco, más cinco desplazado un lugar. Quince. Exactamente el método del escriba egipcio, tres mil quinientos años después."
+      },
+      "sub": {
+        "a1": "Sumar en binario tiene una regla nueva: 1 + 1 = 10. Escribes 0, y llevas 1.",
+        "a2": "11 + 6: 1011 + 0110. Columna por columna, con acarreos: 10001 = 17.",
+        "a3": "Para restar, la computadora suma el negativo: −3 = invertir 0011 y sumar 1 = 1101 (complemento a dos). 5 + (−3) = 0010 = 2, ignorando el último acarreo.",
+        "a4": "Multiplicar es desplazar y sumar: 5 × 3 = 0101 + 01010 = 15. El método del escriba egipcio, 3,500 años después."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "compuertas",
+      "capitulo": "Compuertas lógicas",
+      "pantalla": "Los símbolos estándar de compuertas dibujados (AND, OR, NOT, NAND, NOR, XOR), cada uno con su tabla de verdad que se llena. Las entradas cambian (0/1 en cables que se encienden en verde) y la salida responde. Destacado: NAND con chip 'universal: con ella se construyen todas las demás'. Luego XOR: 'da 1 si las entradas son distintas'.",
+      "voz": {
+        "c1": "Hoy esos interruptores son transistores, y se agrupan en compuertas lógicas. Cada una aplica una operación de Boole a sus entradas.",
+        "c2": "La compuerta y da uno solo si todas sus entradas son uno. La o, si al menos una lo es. La no invierte. Y hay combinaciones: no y, no o.",
+        "c3": "La compuerta no y tiene un superpoder: con ella sola se puede construir cualquier otra. Por eso es una de las favoritas al diseñar chips.",
+        "c4": "Y la o exclusiva, o xor, da uno solo cuando sus entradas son distintas. Parece rara, pero es la clave para sumar."
+      },
+      "sub": {
+        "c2": "AND da 1 solo si todas sus entradas son 1. OR, si al menos una lo es. NOT invierte. Y hay combinaciones: NAND, NOR.",
+        "c3": "NAND tiene un superpoder: con ella sola se puede construir cualquier otra compuerta. Es de las favoritas al diseñar chips.",
+        "c4": "XOR (o exclusiva) da 1 solo cuando sus entradas son distintas. Parece rara, pero es la clave para sumar."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "sumador",
+      "capitulo": "El semisumador: 1 + 1 = 10",
+      "pantalla": "Circuito del semisumador: entradas A y B entran a un XOR (salida SUMA) y a un AND (salida ACARREO). Se prueban las 4 combinaciones con los cables encendiéndose; la última, A = 1, B = 1: SUMA = 0, ACARREO = 1 → '10'. Luego 4 sumadores encadenados resuelven 1011 + 0110 = 10001 (los acarreos viajan de derecha a izquierda, como en la Pascalina).",
+      "voz": {
+        "u1": "Junta un xor y un y, y obtienes un semisumador. El xor da el dígito de la suma, y el y da el acarreo. Uno más uno: suma cero, acarreo uno. Uno cero.",
+        "u2": "Encadena varios, y el acarreo de uno entra al siguiente, como los engranajes de la Pascalina. Así, con compuertas, la máquina suma once más seis. Toda la aritmética de tu procesador sale de aquí."
+      },
+      "sub": {
+        "u1": "Junta un XOR y un AND: un semisumador. XOR da el dígito de la suma; AND, el acarreo. 1 + 1: suma 0, acarreo 1 → 10.",
+        "u2": "Encadena varios y el acarreo de uno entra al siguiente, como en la Pascalina. Así la máquina suma 11 + 6. Toda la aritmética del procesador sale de aquí."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "python",
+      "capitulo": "En Python",
+      "pantalla": "Editor con 3 líneas: bin(13) → '0b1101' / bin(0b1011 + 0b0110) → '0b10001' / (1 ^ 1, 1 & 1) → (0, 1) ('xor y and: el semisumador').",
+      "voz": {
+        "y1": "Este es el código.",
+        "y2": "Python convierte trece a binario, y suma en binario sin problemas.",
+        "y3": "Y con los operadores de bits, xor y and, tienes el semisumador en una línea: uno más uno, suma cero, acarreo uno."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'Las computadoras piensan en ceros y unos'. Tachado a medias. 'REALIDAD': un osciloscopio dibujado con una señal de voltaje que sube y baja: 'voltaje bajo' → leemos 0, 'voltaje alto' → leemos 1. Etiqueta: 'el 0 y el 1 son nuestra forma de leer los voltajes'.",
+      "voz": {
+        "x1": "Un mito: que las computadoras piensan en ceros y unos. En realidad, por dentro solo hay voltajes: niveles bajos y niveles altos.",
+        "x2": "El cero y el uno son la forma en que nosotros leemos esos voltajes. Y ni siquiera piensan: aplican las reglas de Boole, miles de millones de veces por segundo."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "4 tarjetas: compuertas (miles de millones en un chip de celular) · binario (cada archivo, foto y video) · lógica en búsquedas ('gatos Y perros') · 'si… entonces' en cada programa.",
+      "voz": {
+        "h1": "¿Qué queda hoy? Miles de millones de compuertas en el chip de tu celular. Cada foto, video y archivo guardado en binario. Y la lógica de Boole en cada búsqueda con y y o, y en cada si, entonces de un programa."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. Una tabla pequeña de estudiantes (Ejemplo simplificado) con columnas edad y carrera. Dos columnas nuevas de 1 y 0: 'edad ≥ 18' y 'carrera = Computación'; una tercera: su Y (AND), que marca las filas que se quedan. Las filas con 0 se desvanecen: 'filtrar = álgebra de Boole'. Abajo: '1 byte = 8 bits = 256 valores'.",
+      "voz": {
+        "p1": "Un plus para ciencia de datos: cada vez que filtras una tabla, usas álgebra de Boole. Cada condición crea una columna de unos y ceros.",
+        "p2": "Mayores de dieciocho, y de la carrera de computación: multiplicas las dos columnas, y solo quedan las filas donde ambas son uno. Filtrar datos es hacer un y, fila por fila."
+      },
+      "sub": {
+        "p2": "Mayores de 18 Y de la carrera de Computación: multiplicas las dos columnas y solo quedan las filas donde ambas son 1. Filtrar es hacer un AND, fila por fila."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': ¿Cuánto es 1001 + 0011 en binario? Debajo solo: 'Déjalo en los comentarios'. Luego 3 tarjetas de resumen: 1. Boole: verdadero = 1, falso = 0, y la lógica se vuelve álgebra · 2. Binario: cada lugar vale el doble; restar = sumar el complemento a dos · 3. Compuertas: XOR + AND = semisumador.",
+      "voz": {
+        "w1": "El quiz: ¿cuánto es uno cero cero uno, más cero cero uno uno, en binario? Déjalo en los comentarios.",
+        "w2": "En resumen: Boole convirtió la lógica en álgebra de unos y ceros, y Shannon la convirtió en circuitos. El binario escribe cualquier número con dos símbolos. Y con compuertas, como xor e y, la máquina suma."
+      },
+      "sub": {
+        "w1": "Quiz: ¿cuánto es 1001 + 0011 en binario? Déjalo en los comentarios."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #5 Generaciones y Von Neumann' (válvulas, transistores, chips y la arquitectura de tu computadora); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio, las compuertas se vuelven máquinas reales: las generaciones de computadoras, de las válvulas al microprocesador, y la arquitectura de Von Neumann.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
