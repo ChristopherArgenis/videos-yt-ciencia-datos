@@ -412,3 +412,129 @@ export const MaquinaAnalitica: React.FC<{ s: number }> = ({ s }) => (
     </group>
   </group>
 );
+
+/** Interruptor de palanca sobre una base: `cerrado` 0..1 (0 abierto, 1 cerrado). */
+const Palanca: React.FC<{ pos: [number, number, number]; cerrado: number; rotY?: number }> = ({ pos, cerrado, rotY = 0 }) => (
+  <group position={pos} rotation={[0, rotY, 0]}>
+    <mesh position={[0, 0.06, 0]} castShadow receiveShadow>
+      <boxGeometry args={[0.7, 0.12, 0.34]} />
+      <meshStandardMaterial color="#2b2b30" roughness={0.6} />
+    </mesh>
+    {[-0.25, 0.25].map((x) => (
+      <mesh key={x} position={[x, 0.15, 0]}>
+        <cylinderGeometry args={[0.05, 0.05, 0.08, 12]} />
+        <meshStandardMaterial color="#c9a14a" metalness={0.9} roughness={0.25} />
+      </mesh>
+    ))}
+    {/* palanca: gira alrededor del borne izquierdo */}
+    <group position={[-0.25, 0.19, 0]} rotation={[0, 0, (1 - cerrado) * 0.75]}>
+      <mesh position={[0.26, 0, 0]} castShadow>
+        <boxGeometry args={[0.52, 0.035, 0.08]} />
+        <meshStandardMaterial color="#d9d9e0" metalness={0.85} roughness={0.2} />
+      </mesh>
+      <mesh position={[0.5, 0.02, 0]}>
+        <sphereGeometry args={[0.05, 12, 8]} />
+        <meshStandardMaterial color="#c8402e" roughness={0.4} />
+      </mesh>
+    </group>
+  </group>
+);
+
+/** Cable recto entre dos puntos (en el plano de la tablilla, y = altura). */
+const Cable: React.FC<{ a: [number, number, number]; b: [number, number, number]; on: boolean }> = ({ a, b, on }) => {
+  const dx = b[0] - a[0];
+  const dz = b[2] - a[2];
+  const L = Math.hypot(dx, dz);
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2]} rotation={[0, -Math.atan2(dz, dx), 0]}>
+      <boxGeometry args={[L, 0.035, 0.035]} />
+      <meshStandardMaterial color={on ? "#ffd166" : "#6b4a2a"} emissive={on ? "#ffb020" : "#000000"} emissiveIntensity={on ? 0.6 : 0} roughness={0.5} />
+    </mesh>
+  );
+};
+
+/**
+ * Circuito de Shannon en una tablilla: pila, dos interruptores y un foco.
+ * `modo` "serie" (Y) o "paralelo" (O); `a`, `b` = 0..1 (cerrados). El foco se enciende según la lógica.
+ */
+export const CircuitoShannon: React.FC<{ modo: "serie" | "paralelo"; a: number; b: number }> = ({ modo, a, b }) => {
+  const A = a > 0.95;
+  const B = b > 0.95;
+  const on = modo === "serie" ? A && B : A || B;
+  const y = 0.16;
+  // posiciones: pila a la izquierda, foco a la derecha
+  const pila: [number, number, number] = [-2.1, y, 0];
+  const foco: [number, number, number] = [2.1, y, 0];
+  const cables =
+    modo === "serie"
+      ? [
+          [[-1.75, y, -0.6], [-1.0, y, -0.6]],
+          [[-0.25, y, -0.6], [0.25, y, -0.6]],
+          [[1.0, y, -0.6], [1.75, y, -0.6]],
+          [[-2.1, y, -0.35], [-2.1, y, -0.6]],
+          [[-2.1, y, -0.6], [-1.75, y, -0.6]],
+          [[1.75, y, -0.6], [2.1, y, -0.6]],
+          [[2.1, y, -0.6], [2.1, y, -0.3]],
+          [[-2.1, y, 0.35], [-2.1, y, 0.7]],
+          [[-2.1, y, 0.7], [2.1, y, 0.7]],
+          [[2.1, y, 0.7], [2.1, y, 0.3]],
+        ]
+      : [
+          [[-2.1, y, -0.35], [-2.1, y, -0.9]],
+          [[-2.1, y, -0.9], [-0.37, y, -0.9]],
+          [[0.37, y, -0.9], [2.1, y, -0.9]],
+          [[-1.4, y, -0.9], [-1.4, y, -0.1]],
+          [[-1.4, y, -0.1], [-0.37, y, -0.1]],
+          [[0.37, y, -0.1], [1.4, y, -0.1]],
+          [[1.4, y, -0.1], [1.4, y, -0.9]],
+          [[2.1, y, -0.9], [2.1, y, -0.3]],
+          [[-2.1, y, 0.35], [-2.1, y, 0.8]],
+          [[-2.1, y, 0.8], [2.1, y, 0.8]],
+          [[2.1, y, 0.8], [2.1, y, 0.3]],
+        ];
+  const posA: [number, number, number] = modo === "serie" ? [-0.62, 0, -0.6] : [0, 0, -0.9];
+  const posB: [number, number, number] = modo === "serie" ? [0.62, 0, -0.6] : [0, 0, -0.1];
+  return (
+    <group>
+      <mesh position={[0, -0.05, 0]} receiveShadow>
+        <boxGeometry args={[5.4, 0.1, 2.6]} />
+        <meshStandardMaterial color="#b88a52" roughness={0.8} />
+      </mesh>
+      {cables.map(([p, q], i) => (
+        <Cable key={i} a={p as [number, number, number]} b={q as [number, number, number]} on={on} />
+      ))}
+      <Palanca pos={posA} cerrado={a} />
+      <Palanca pos={posB} cerrado={b} />
+      {/* pila */}
+      <group position={pila} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.22, 0.22, 0.7, 24]} />
+          <meshStandardMaterial color="#2a6fdb" roughness={0.4} />
+        </mesh>
+        <mesh position={[0, -0.38, 0]}>
+          <cylinderGeometry args={[0.08, 0.08, 0.08, 16]} />
+          <meshStandardMaterial color="#c9c9c9" metalness={0.9} roughness={0.2} />
+        </mesh>
+      </group>
+      {/* foco */}
+      <group position={foco}>
+        <mesh position={[0, 0.05, 0]}>
+          <cylinderGeometry args={[0.16, 0.18, 0.2, 20]} />
+          <meshStandardMaterial color="#9a9aa2" metalness={0.8} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, 0.42, 0]}>
+          <sphereGeometry args={[0.34, 32, 20]} />
+          <meshStandardMaterial
+            color={on ? "#fff1b8" : "#d8dde6"}
+            emissive={on ? "#ffcc44" : "#000000"}
+            emissiveIntensity={on ? 2.2 : 0}
+            transparent
+            opacity={on ? 0.98 : 0.55}
+            roughness={0.1}
+          />
+        </mesh>
+        {on && <pointLight position={[0, 0.5, 0]} intensity={4} distance={4} color="#ffcc66" />}
+      </group>
+    </group>
+  );
+};

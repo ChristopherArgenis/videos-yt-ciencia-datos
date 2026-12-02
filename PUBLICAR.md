@@ -349,3 +349,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **Comentario fijado:** 🧩 Quiz: 1, 4, 9, 16… ¿cuál sigue? Encuéntralo solo sumando, con diferencias 👇 (la respuesta, en el episodio 4)
 **Respuesta del quiz (para el #4):** diferencias 3, 5, 7 → la siguiente es 9 → 16 + 9 = 25.
 **Pantalla final:** episodio 2 + lista de la serie.
+
+### H04 · Boole, binario y compuertas (6:24)
+**Título:** Boole, binario y compuertas | Historia de la Computación #4 (59)
+**Alternativas:** Compuertas lógicas y binario | Historia de la Computación #4 (60)
+**Miniatura:** `Mini-H04-Boole` → circuito de Shannon en 3D con el foco encendido + "1 + 1 = 10" + "y no es un error"
+**Voz:** alex_nicola · 3D solo en el circuito de Shannon · Responde el quiz del #3 (el último que se responde).
+**Descripción:** `videos/h04-boole/descripcion.txt` (sin código; remite al 04:31).
+**#:** #historiadelacomputacion #binario #compuertaslogicas #computacion #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: ¿cuánto es 1001 + 0011 en binario? Déjalo en los comentarios 👇
+**Pantalla final:** episodio 3 + lista de la serie.

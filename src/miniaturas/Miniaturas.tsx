@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { Anticitera, MotorDiferencias, TableroChino } from "../kit/three/Historia3D";
+import { Anticitera, CircuitoShannon, MotorDiferencias, TableroChino } from "../kit/three/Historia3D";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -1999,6 +1999,50 @@ export const MiniHistoria03: React.FC = () => (
     <div style={{ position: "absolute", left: 50, bottom: 26 }}>
       <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
         HISTORIA DE LA COMPUTACIÓN #3
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Historia de la Computación #4: el circuito de Shannon con el foco encendido y "1 + 1 = 10". */
+export const MiniHistoria04: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0805" }}>
+    <Lienzo cam={{ pos: [3.4, 3.0, 3.0], mira: [1.3, 0.2, -0.2], fov: 34 }} fondo="#0b0805" ambiente={0.45} luz={{ pos: [3, 6, 2], intensidad: 2.2 }}>
+      <CircuitoShannon modo="paralelo" a={1} b={1} />
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 63% 52%, #ffd16677 0%, #ffb02033 14%, transparent 34%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d5 40%, #070b1800 64%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 90 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 150, lineHeight: 1, color: "#ffffff", letterSpacing: -4, textShadow: "0 10px 0 rgba(0,0,0,0.55)" }}>
+        1 + 1
+      </div>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 170, lineHeight: 1, color: "#ffd166", letterSpacing: -4, textShadow: "0 0 40px #ffb02088, 0 10px 0 rgba(0,0,0,0.55)" }}>
+        = 10
+      </div>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 470,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 42,
+        color: "#ffffff",
+        background: "#c8402e",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      y no es un error
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #4
       </div>
     </div>
   </AbsoluteFill>

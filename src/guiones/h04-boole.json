@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #4 (PUA Unidad II: 2.3 Cimientos, 2.3.1 Álgebra booleana, 2.7 Números binarios y operaciones aritméticas, 2.8 Compuertas lógicas). ÚLTIMO episodio que responde el quiz anterior (1, 4, 9, 16 → 25). Desde aquí el quiz solo dice «Déjalo en los comentarios». Cuentas verificadas con SymPy/Python: x² = x → x = 0 o 1; 13 → 6 r1, 3 r0, 1 r1, 0 r1 → 1101; 1011 + 0110 = 10001 (11 + 6 = 17); −3 en 4 bits: 0011 → 1100 → 1101; 0101 + 1101 = 1 0010 → 0010 = 2; 0101 × 0011 = 0101 + 01010 = 01111 = 15; 1 byte = 8 bits = 256 valores; quiz: 1001 + 0011 = 1100 (9 + 3 = 12). 3D en UN solo momento: el circuito de Shannon con dos interruptores y un foco (serie = Y, paralelo = O), ~15 s.",
   "id": "h04-boole",
   "titulo": "Boole, binario y compuertas | Historia de la Computación #4",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",

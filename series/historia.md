@@ -97,6 +97,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿qué operación es la única que necesita un motor de diferencias? (sumar)
 
 ### 4 · Boole, binario y compuertas | Historia de la Computación #4 (Unidad II: 2.3.1, 2.7, 2.8)
+- **Estado:** ✅ hecho (6:24, `out/H04-Boole.mp4`). Guion: `src/guiones/h04-boole.json`.
 - **Gancho:** "Un profesor de matemáticas escribió en 1854 las reglas con las que hoy funciona cada chip del mundo, y murió sin ver ninguno."
 - **2.3.1 Álgebra booleana:** Boole (1854): verdadero/falso como 1/0, AND, OR, NOT y sus leyes; Shannon (1937) las lleva a circuitos.
 - **2.7 Números binarios:** Leibniz (1703); convertir 13 → 1101; suma binaria 1011 + 0110 = 10001; resta y negativos con complemento a dos.

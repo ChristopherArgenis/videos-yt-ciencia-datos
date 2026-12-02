@@ -1,0 +1,32 @@
+Álgebra de Boole, números binarios y compuertas lógicas explicados desde cero: cómo funciona por dentro cada chip, de George Boole a Claude Shannon.
+Episodio 4 de Historia de la Computación: tablas de verdad, convertir a binario, sumar y restar en binario con complemento a dos, compuertas AND, OR, NOT, NAND, XOR y el semisumador.
+
+Episodio 4 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad II, temas 2.3.1, 2.7 y 2.8). En 1854, George Boole escribió la lógica como álgebra de unos y ceros; en 1937, Claude Shannon demostró que esas reglas describen interruptores. Vemos el álgebra de Boole y su regla rara (x² = x), cómo pasar 13 a binario, cómo suma, resta y multiplica una computadora en binario, las compuertas lógicas y cómo un XOR y un AND forman el semisumador que hace 1 + 1 = 10. Y como plus, por qué filtrar una tabla de datos es álgebra de Boole.
+
+Capítulos:
+00:00 Las reglas de cada chip
+00:36 Recuerda y quiz
+00:53 El álgebra de Boole
+01:36 Shannon: la lógica se vuelve circuito
+02:02 Los números binarios
+02:48 Sumar, restar y multiplicar en binario
+03:31 Compuertas lógicas
+04:07 El semisumador: 1 + 1 = 10
+04:31 En Python
+04:46 Mito vs. realidad
+05:07 ¿Qué queda hoy?
+05:21 Plus: en Ciencia de Datos
+05:43 Quiz y resumen
+06:04 Cierre
+
+💻 El código en Python aparece en el video en el 04:31.
+🧩 Quiz: ¿cuánto es 1001 + 0011 en binario? Déjalo en los comentarios.
+
+Fuentes: G. Boole, An Investigation of the Laws of Thought (1854); C. E. Shannon, A Symbolic Analysis of Relay and Switching Circuits (tesis de maestría, MIT, 1937); G. W. Leibniz, Explication de l'Arithmétique Binaire (1703). El circuito aparece como reconstrucción animada; la tabla de estudiantes es un ejemplo simplificado.
+
+Episodio anterior: De la Pascalina a Babbage | Historia de la Computación #3
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #binario #compuertaslogicas #computacion #cienciadedatos
