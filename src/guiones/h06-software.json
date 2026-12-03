@@ -1,0 +1,168 @@
+{
+  "_nota": "Historia de la Computación #6 (PUA Unidad III: 3.1 Historia de los lenguajes de programación, 3.1.1 Paradigmas de la programación, 3.4 Ingeniería de software, 3.5 Sistemas operativos). Regla: no responde el quiz del #5 y el quiz solo dice «Déjalo en los comentarios». FOTOS que manda el dueño (solo personajes de este video): [FOTO: Grace Hopper], [FOTO: John Backus], [FOTO: John McCarthy], [FOTO: Edsger Dijkstra], [FOTO: Ken Thompson y Dennis Ritchie], [FOTO: Linus Torvalds], [FOTO: Margaret Hamilton], [FOTO: Fred Brooks], [FOTO: Guido van Rossum]. Si una foto no llega, va la tarjeta tipográfica (Persona). Hardware, pantallas y software: dibujados por nosotros, sin logos ni marcas. 3D en UN solo momento: Margaret Hamilton (maniquí sin rostro) junto a la pila de listados del código del Apollo, tan alta como ella (~20 s).",
+  "id": "h06-software",
+  "titulo": "La historia del software | Historia de la Computación #6",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "La crisis del software",
+      "pantalla": "Titular de época dibujado: 'OCTUBRE 1968 · Garmisch, Alemania · Conferencia de la OTAN'. Una gráfica de un proyecto: la línea 'planeado' plana y la línea 'real' que se dispara (Ejemplo simplificado). Sellos que caen encima: 'TARDE', 'SOBRE PRESUPUESTO', 'CON ERRORES'. Al final la frase en grande: 'CRISIS DEL SOFTWARE'.",
+      "voz": {
+        "g1": "En mil novecientos sesenta y ocho, los mejores expertos en computación del mundo se reunieron en Alemania con un problema que no sabían resolver.",
+        "g2": "Las computadoras eran cada vez más rápidas, pero los programas llegaban tarde, costaban el doble, y fallaban. Algunos proyectos tenían miles de personas y nadie podía terminarlos.",
+        "g3": "Le pusieron nombre: la crisis del software. Y para entender cómo salimos de ella, hay que contar cómo pasamos de escribir unos y ceros a escribir programas que cualquiera puede leer."
+      },
+      "sub": {
+        "g1": "En 1968, los mejores expertos en computación del mundo se reunieron en Alemania con un problema que no sabían resolver."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #6' con los 8 episodios; se ilumina 'Software'. Chip: 'PUA · Unidad III · temas 3.1, 3.1.1, 3.4 y 3.5'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio seis: la historia del software."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda",
+      "pantalla": "Tarjeta 'RECUERDA': arquitectura de Von Neumann: el programa vive en la memoria, como un dato más. Debajo, una celda de memoria con un número binario largo: 10110000 00000101 → '¿y quién escribe esto?'.",
+      "voz": {
+        "r1": "En el episodio anterior vimos que el programa se guarda en la memoria, como un dato más. Pero esos programas eran listas de unos y ceros. ¿Quién podía escribir así, sin equivocarse?"
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "lenguajes",
+      "capitulo": "Historia de los lenguajes",
+      "pantalla": "La MISMA operación ('sumar 2 + 3 y guardarlo') en cuatro editores dibujados que aparecen en escalera, cada uno con su época: CÓDIGO MÁQUINA (1940s): 10110000 00000010 / 00000100 00000011 · ENSAMBLADOR (1950s): MOV A, 2 / ADD A, 3 / STORE A, X · FORTRAN (1957): X = 2 + 3 · PYTHON (1991): x = 2 + 3. [FOTO: Grace Hopper] con tarjeta '1952 · compilador A-0'. Luego una línea del tiempo de lenguajes con chips: FORTRAN 1957 [FOTO: John Backus] · LISP 1958 [FOTO: John McCarthy] · COBOL 1959 · BASIC 1964 · C 1972 · C++ 1985 · Python 1991 · Java y JavaScript 1995. Un compilador dibujado como un embudo: 'X = 2 + 3' entra arriba, salen unos y ceros abajo.",
+      "voz": {
+        "l1": "Primero se programaba en código máquina: directamente con unos y ceros. Luego llegó el ensamblador, que cambió esos números por palabras cortas, como sumar o mover. Mucho mejor, pero todavía había que pensar como la máquina.",
+        "l2": "En mil novecientos cincuenta y dos, Grace Hopper creó uno de los primeros compiladores: un programa que traduce lo que escribe una persona a las instrucciones de la máquina. Muchos expertos le dijeron que era imposible.",
+        "l3": "En mil novecientos cincuenta y siete, John Backus y su equipo en IBM lanzaron FORTRAN, para escribir fórmulas casi como en matemáticas. Fue el primer lenguaje de alto nivel que se usó en todas partes.",
+        "l4": "Después llegaron muchos más: LISP, para la inteligencia artificial; COBOL, para los bancos, inspirado en el trabajo de Hopper; BASIC, para estudiantes; y C, en mil novecientos setenta y dos, que sigue dentro de casi todos los sistemas operativos.",
+        "l5": "Y en los noventa, Python, Java y JavaScript. Cada lenguaje nuevo se parece un poco más a como pensamos las personas, y un poco menos a como piensa la máquina."
+      },
+      "sub": {
+        "l2": "En 1952, Grace Hopper creó uno de los primeros compiladores: un programa que traduce lo que escribe una persona a instrucciones de la máquina. Muchos le dijeron que era imposible.",
+        "l3": "En 1957, John Backus y su equipo en IBM lanzaron FORTRAN, para escribir fórmulas casi como en matemáticas: el primer lenguaje de alto nivel usado en todas partes.",
+        "l4": "Después: LISP, para la inteligencia artificial; COBOL, para los bancos, inspirado en el trabajo de Hopper; BASIC, para estudiantes; y C, en 1972, que sigue dentro de casi todos los sistemas operativos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "paradigmas",
+      "capitulo": "Paradigmas de la programación",
+      "pantalla": "El mismo problema ('sumar la lista 3, 1, 4') en cuatro tarjetas de código cortas que se encienden una por una, cada una con su chip de paradigma y año: IMPERATIVO: total = 0 / for n in lista: total += n · ESTRUCTURADO: [FOTO: Edsger Dijkstra] '1968 · bloques en vez de saltos (GOTO)' · ORIENTADO A OBJETOS (Simula 1967, Smalltalk 1972): clase Lista con un método suma() · FUNCIONAL (LISP 1958): sum(lista) / (reduce + lista) · LÓGICO (Prolog 1972): hechos y reglas, 'padre(ana, luis).'. Todas terminan en el mismo resultado: 8.",
+      "voz": {
+        "a1": "Además de lenguajes, hay formas de pensar un programa: los paradigmas. El más antiguo es el imperativo: le das a la máquina una lista de órdenes, una tras otra, y va cambiando valores en la memoria.",
+        "a2": "En mil novecientos sesenta y ocho, Edsger Dijkstra pidió dejar de saltar de un lugar a otro del código con instrucciones de ir a. Así nació la programación estructurada: bloques, condiciones y ciclos bien ordenados.",
+        "a3": "La programación orientada a objetos junta los datos y lo que se puede hacer con ellos en una sola pieza, un objeto. La funcional arma programas con funciones que no cambian nada a su alrededor. Y la lógica describe hechos y reglas, y deja que la máquina deduzca.",
+        "a4": "Distintos caminos para el mismo resultado: tres más uno más cuatro, ocho. Los lenguajes modernos, como Python, permiten mezclar varios."
+      },
+      "sub": {
+        "a2": "En 1968, Edsger Dijkstra pidió dejar de saltar por el código con instrucciones GOTO. Así nació la programación estructurada: bloques, condiciones y ciclos ordenados.",
+        "a4": "Distintos caminos para el mismo resultado: 3 + 1 + 4 = 8. Los lenguajes modernos, como Python, permiten mezclar varios."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "sistemas",
+      "capitulo": "Sistemas operativos",
+      "pantalla": "Primero el SO como 'director de orquesta' (2D): en el centro el SISTEMA OPERATIVO y alrededor cuatro recursos que administra: PROCESADOR (turnos para cada programa) · MEMORIA (quién usa qué celdas) · ARCHIVOS · DISPOSITIVOS (teclado, pantalla, impresora). Luego la evolución de las pantallas, dibujadas sin logos: 1956 LOTES (pila de tarjetas que entra y una impresora que saca resultados) → 1961 TIEMPO COMPARTIDO (varias terminales conectadas a una computadora) → 1969 UNIX [FOTO: Ken Thompson y Dennis Ritchie] (terminal de texto verde con '$ ls') → 1981 MS-DOS ('C:\\>' en pantalla negra) → 1984–85 INTERFAZ GRÁFICA (ventanas, íconos y un puntero; Xerox Alto 1973 como antecedente) → 1991 LINUX [FOTO: Linus Torvalds] (terminal con un pingüino genérico dibujado, sin el logo oficial) → 2007–08 CELULARES (una cuadrícula de apps en un teléfono).",
+      "voz": {
+        "o1": "Mientras tanto, nació otro tipo de software: el sistema operativo. Es el programa que administra todo lo demás: reparte el procesador entre los programas, decide quién usa cada parte de la memoria, guarda los archivos, y habla con el teclado, la pantalla y la impresora.",
+        "o2": "Al principio no había: un operador cargaba cada programa a mano. En los cincuenta llegó el procesamiento por lotes, una fila de trabajos uno tras otro. Y en los sesenta, el tiempo compartido: muchas personas usando la misma computadora a la vez, por turnos tan rápidos que no se notan.",
+        "o3": "En mil novecientos sesenta y nueve, Ken Thompson y Dennis Ritchie crearon UNIX en los Laboratorios Bell. Lo reescribieron en C, y por eso se pudo llevar a otras máquinas. Sus ideas siguen en Linux, en Mac, y en Android.",
+        "o4": "En los ochenta llegaron las computadoras personales con MS-DOS, y luego las interfaces gráficas, con ventanas, íconos y un puntero que se mueve con el ratón.",
+        "o5": "En mil novecientos noventa y uno, un estudiante finlandés, Linus Torvalds, publicó Linux, un sistema operativo libre que hoy corre en la mayoría de los servidores del mundo. Y en dos mil siete y dos mil ocho, los sistemas operativos se mudaron al celular."
+      },
+      "sub": {
+        "o3": "En 1969, Ken Thompson y Dennis Ritchie crearon UNIX en los Laboratorios Bell. Lo reescribieron en C, y por eso se pudo llevar a otras máquinas. Sus ideas siguen en Linux, Mac y Android.",
+        "o5": "En 1991, un estudiante finlandés, Linus Torvalds, publicó Linux, un sistema operativo libre que hoy corre en la mayoría de los servidores del mundo. Y en 2007–2008, los sistemas operativos llegaron al celular."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "ingenieria",
+      "capitulo": "Ingeniería de software",
+      "pantalla": "Vuelve la conferencia de 1968: 'el software necesita ingeniería'. [FOTO: Margaret Hamilton] con tarjeta 'MIT · software del Apollo'. Luego [3D] reconstrucción: un maniquí sin rostro (ella) de pie junto a una pila de carpetas de listados de código tan alta como ella, con la cámara subiendo por la pila. Overlay: '20 jul 1969 · Apollo 11 · alarmas 1202: el software dio prioridad a lo importante y el alunizaje siguió'. Después, en 2D: [FOTO: Fred Brooks] con 'Ley de Brooks (1975): agregar personas a un proyecto atrasado lo atrasa más' y una gráfica de 'líneas de comunicación' que crece con el número de personas (n(n−1)/2: 3 personas → 3, 10 → 45). Al final, tres formas de trabajar: CASCADA (1970, etapas en orden) → ÁGIL (2001, entregas cortas) → control de versiones con Git (2005).",
+      "voz": {
+        "i1": "De aquella conferencia de mil novecientos sesenta y ocho salió una idea: el software debía construirse con la misma disciplina que un puente. Ingeniería de software.",
+        "i2": "Una de sus pioneras fue Margaret Hamilton, que dirigió en el MIT el equipo que programó las naves Apollo. El código era tan largo que, impreso, era tan alto como ella.",
+        "i3": "Y fue diseñado para fallar bien. Durante el alunizaje del Apollo once, la computadora se saturó y empezó a lanzar alarmas. El software dejó de lado lo menos importante, siguió con lo esencial, y la nave aterrizó.",
+        "i4": "En mil novecientos setenta y cinco, Fred Brooks escribió una lección famosa: agregar personas a un proyecto atrasado lo atrasa todavía más. Con cada persona nueva hay más conversaciones: con tres personas hay tres, con diez, cuarenta y cinco.",
+        "i5": "Así nacieron formas de organizar el trabajo: primero el modelo en cascada, una etapa tras otra; luego los métodos ágiles, con entregas cortas y frecuentes. Y herramientas como el control de versiones, para que muchos programen juntos sin pisarse."
+      },
+      "sub": {
+        "i1": "De la conferencia de 1968 salió una idea: el software debía construirse con la disciplina de un puente. Ingeniería de software.",
+        "i3": "Fue diseñado para fallar bien. En el alunizaje del Apollo 11 la computadora se saturó y lanzó alarmas. El software dejó lo menos importante, siguió con lo esencial, y la nave aterrizó.",
+        "i4": "En 1975, Fred Brooks escribió: agregar personas a un proyecto atrasado lo atrasa más. Cada persona nueva suma conversaciones: con 3 personas hay 3, con 10 hay 45."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sticker 'MITO': 'Grace Hopper inventó la palabra bug'. Una página de bitácora dibujada (reconstrucción) con una polilla pegada con cinta y la frase 'First actual case of bug being found' · '9 sep 1947 · Harvard Mark II'. Luego 'REALIDAD': una tarjeta '1878 · Thomas Edison ya llamaba bugs a las fallas de sus inventos'. La broma estaba en la palabra 'actual': el primer bicho DE VERDAD.",
+      "voz": {
+        "x1": "Un mito: que Grace Hopper inventó la palabra bug. En mil novecientos cuarenta y siete, su equipo encontró una polilla atorada en una computadora en Harvard, y la pegó en la bitácora con una nota: el primer caso real de un bicho.",
+        "x2": "Pero la broma era justo esa: los ingenieros ya llamaban bugs a las fallas desde hacía décadas. Thomas Edison usaba la palabra en mil ochocientos setenta y ocho. Lo nuevo era encontrar un bicho de verdad."
+      },
+      "sub": {
+        "x1": "Un mito: que Grace Hopper inventó la palabra «bug». En 1947, su equipo encontró una polilla atorada en una computadora de Harvard y la pegó en la bitácora: «el primer caso real de un bicho».",
+        "x2": "La broma era esa: los ingenieros ya llamaban «bugs» a las fallas. Thomas Edison usaba la palabra en 1878. Lo nuevo era encontrar un bicho de verdad."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "4 tarjetas: compiladores (cada app que usas fue traducida por uno) · las ideas de UNIX (en tu celular y en los servidores) · métodos ágiles (en casi cualquier equipo de software) · control de versiones (millones de proyectos).",
+      "voz": {
+        "h1": "¿Qué queda hoy? Cada app de tu celular fue traducida por un compilador. Las ideas de UNIX corren en tu teléfono y en casi todos los servidores. Y los equipos de software trabajan con métodos ágiles y control de versiones."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. [FOTO: Guido van Rossum] con '1991 · Python'. Dos editores lado a lado calculando el promedio de una columna: en C (8 líneas: abrir archivo, bucle, sumar, contar, dividir) y en Python con pandas (2 líneas: pd.read_csv(...) / df['nota'].mean()). Debajo, la pila de librerías como bloques: NumPy (2006) · scikit-learn (2007) · pandas (2008).",
+      "voz": {
+        "d1": "Un plus para ciencia de datos: ¿por qué casi todo se hace en Python? Porque es un lenguaje de alto nivel, como soñaba Grace Hopper, creado por Guido van Rossum en mil novecientos noventa y uno.",
+        "d2": "Este es el código. Lo que en C toma muchas líneas, en Python con pandas es una sola. Y encima tiene librerías gratuitas, como NumPy, pandas y scikit-learn, que hacen el trabajo pesado en C por debajo."
+      },
+      "sub": {
+        "d1": "Un plus para ciencia de datos: ¿por qué casi todo se hace en Python? Porque es de alto nivel, como soñaba Grace Hopper. Lo creó Guido van Rossum en 1991."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': 'Un proyecto va tarde. Tiene 4 programadores y le agregas 4 más. ¿Cuántas líneas de comunicación hay ahora? ¿Terminará antes?' Debajo solo: 'Déjalo en los comentarios'. Luego 3 tarjetas de resumen: 1. Lenguajes: de los unos y ceros al compilador, FORTRAN, C y Python · 2. Sistemas operativos: de los lotes a UNIX, Linux y el celular · 3. Ingeniería de software: de la crisis de 1968 a los métodos ágiles.",
+      "voz": {
+        "w1": "El quiz: un proyecto va tarde. Tiene cuatro programadores, y le agregas cuatro más. ¿Cuántas líneas de comunicación hay ahora? ¿Crees que terminará antes? Déjalo en los comentarios.",
+        "w2": "En resumen: pasamos de programar con unos y ceros a lenguajes que se leen casi como texto, gracias a los compiladores. Los sistemas operativos administran la máquina, de los lotes a UNIX y Linux. Y la ingeniería de software nació para que los programas grandes se puedan terminar."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #7 La revolución de Internet' (ARPANET, TCP/IP, la Web, la nube, el IoT y el blockchain); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo episodio, las computadoras empiezan a hablar entre ellas: ARPANET, la Web, la nube, y hasta el blockchain.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
