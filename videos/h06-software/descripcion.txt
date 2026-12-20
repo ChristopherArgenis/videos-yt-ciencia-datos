@@ -1,0 +1,29 @@
+La historia del software explicada: de programar con unos y ceros a los lenguajes de programación, los compiladores de Grace Hopper, los sistemas operativos (UNIX, MS-DOS, Linux) y la ingeniería de software.
+Episodio 6 de Historia de la Computación: lenguajes, paradigmas de la programación, sistemas operativos y la crisis del software de 1968.
+
+Episodio 6 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad III, temas 3.1, 3.1.1, 3.4 y 3.5). En 1968, los expertos declararon una crisis del software: los programas eran tan grandes que nadie podía terminarlos. Recorremos la historia de los lenguajes (ensamblador, el compilador de Grace Hopper, FORTRAN, LISP, COBOL, C y Python), los paradigmas de la programación (imperativo, estructurado, orientado a objetos, funcional y lógico), la evolución de los sistemas operativos (lotes, tiempo compartido, UNIX, MS-DOS, interfaces gráficas, Linux y el celular) y el nacimiento de la ingeniería de software: el código del Apollo 11 de Margaret Hamilton, la ley de Brooks, la cascada, los métodos ágiles y el control de versiones. Además, el mito del primer bug. Y como plus, por qué la ciencia de datos se hace en Python.
+
+Capítulos:
+00:00 La crisis del software
+00:40 Recuerda
+00:53 Historia de los lenguajes
+02:02 Paradigmas de la programación
+02:56 Sistemas operativos
+04:13 Ingeniería de software
+05:21 Mito vs. realidad
+05:50 ¿Qué queda hoy?
+06:06 Plus: en Ciencia de Datos
+06:33 Quiz y resumen
+07:03 Cierre
+
+💻 El código (un promedio en C contra Python con pandas) aparece en el video en el 06:06.
+🧩 Quiz: un proyecto va tarde. Tiene 4 programadores y le agregas 4 más. ¿Cuántas líneas de comunicación hay ahora? ¿Crees que terminará antes? Déjalo en los comentarios.
+
+Fuentes: informe de la conferencia de ingeniería de software de la OTAN (Garmisch, 1968); F. Brooks, The Mythical Man-Month (1975); E. Dijkstra, Go To Statement Considered Harmful (1968); bitácora del Harvard Mark II (9 de septiembre de 1947); documentación del Apollo Guidance Computer (NASA y MIT). Los retratos de los personajes son ilustraciones generadas con IA, no fotografías. La escena del código del Apollo es una reconstrucción animada simplificada.
+
+Episodio anterior: Generaciones y Von Neumann | Historia de la Computación #5
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #programacion #software #computacion #cienciadedatos

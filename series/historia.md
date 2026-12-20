@@ -119,6 +119,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿qué dos cosas guarda la memoria en la arquitectura de Von Neumann? (datos y programa)
 
 ### 6 · La historia del software | Historia de la Computación #6 (Unidad III: 3.1, 3.1.1, 3.4, 3.5 SO)
+- **Estado:** ✅ hecho (7:23, `out/H06-Software.mp4`). Guion: `src/guiones/h06-software.json`. Retratos ilustrados con IA en `public/historia/h06/` (los mandó el dueño, solo para este video). Quiz final: ley de Brooks, 4 + 4 programadores (no se responde).
 - **Gancho:** "En 1968 los expertos declararon una *crisis del software*: los programas eran tan grandes que nadie podía terminarlos."
 - **3.1 Lenguajes:** código máquina → ensamblador → compiladores (Grace Hopper, 1952) → FORTRAN (1957), LISP (1958), COBOL (1959), C (1972), C++, Java (1995), Python (1991).
 - **3.1.1 Paradigmas de la programación:** imperativo, estructurado, orientado a objetos, funcional, lógico; el mismo problema (sumar una lista) en tres estilos (3–4 líneas cada uno, en pantalla).

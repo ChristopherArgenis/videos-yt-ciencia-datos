@@ -3,9 +3,9 @@ import { AbsoluteFill } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { Anticitera, CircuitoShannon, MotorDiferencias, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
+import { Anticitera, CircuitoShannon, MotorDiferencias, PilaListados, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
 import { Humanoide } from "../kit/three/Humanoide";
-import { SENALA_FRENTE } from "../kit/three/poses";
+import { DE_PIE, SENALA_FRENTE } from "../kit/three/poses";
 
 // Miniaturas 1280×720, una por video.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -2090,6 +2090,54 @@ export const MiniHistoria05: React.FC = () => (
     <div style={{ position: "absolute", left: 50, bottom: 26 }}>
       <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
         HISTORIA DE LA COMPUTACIÓN #5
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+// Historia #6: Margaret Hamilton junto a su código impreso del Apollo (maniquí sin rostro).
+export const MiniHistoria06: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#141821" }}>
+    <Lienzo cam={{ pos: [0.2, 1.2, 3.5], mira: [0.0, 0.92, 0], fov: 40 }} fondo="#141821" ambiente={0.6} luz={{ pos: [3, 5, 4], intensidad: 2.3, color: "#fff0d0" }}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[12, 12]} />
+        <meshStandardMaterial color="#3a3f4a" roughness={0.9} />
+      </mesh>
+      <Humanoide pose={{ ...DE_PIE, pos: [0.95, 0.925 * 0.97, 0], rotY: -0.35 }} aspecto={{ piel: "#f0cfb3", torso: "#5a4a3a", brazos: "#5a4a3a", cuello: "#f1f1f1", pantalon: "#3a3a3a", zapatos: "#1b1b1b", cabello: "#4a2f1f", peinado: "chongo", lentes: true }} />
+      <PilaListados alto={1.68} p={1} pos={[1.75, 0, 0]} />
+    </Lienzo>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f5 0%, #070b18d0 40%, #070b1800 62%)" }} />
+    <div style={{ position: "absolute", left: 50, top: 90 }}>
+      <Nombre color="#ffffff" size={120}>
+        TODO ESTO
+      </Nombre>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 150, lineHeight: 0.95, color: "#ffd166", letterSpacing: -5, textShadow: "0 0 40px #ff8a1e66, 0 10px 0 rgba(0,0,0,0.55)" }}>
+        ES CÓDIGO
+      </div>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 420,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 42,
+        color: "#ffffff",
+        background: "#3d6cff",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      y llevó al Apollo 11 a la Luna
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #6
       </div>
     </div>
   </AbsoluteFill>

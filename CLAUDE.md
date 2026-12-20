@@ -53,6 +53,9 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
   **Excepción aprobada (Historia de la Computación):** documentos de archivo de **dominio público verificado**
   (p. ej. fotos del gobierno de EE. UU., obras de hace más de 100 años, colecciones de acceso abierto con licencia
   de dominio público), siempre con fuente y licencia en pantalla. CC BY-SA y similares NO cuentan como dominio público.
+  **Retratos con IA (Historia #6 en adelante):** el dueño puede mandar retratos de personajes generados con IA
+  (una cuadrícula de Gemini que se recorta), solo para el video que los pide. Van con `Retrato` de
+  `src/kit/historia.tsx`, que pone el rótulo «Retrato ilustrado con IA», y la descripción lo aclara.
 
 ## Formato del video largo
 - 1920×1080, 30 fps. **Duración media: ~5 min** (rango permitido 3–10). Subtítulos en pantalla. Capítulos claros.

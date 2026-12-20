@@ -1,4 +1,5 @@
 import React from "react";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 import { Stage, Words } from "./kit";
 import { Aparece, Chip } from "./futbol";
 import { C, FONT, MONO } from "./theme";
@@ -274,5 +275,35 @@ export const Varillas: React.FC<{ n: number; h?: number; color?: string }> = ({ 
         );
       })}
     </svg>
+  );
+};
+
+/**
+ * Retrato de un personaje (imagen en public/), con marco de archivo, zoom lento (Ken Burns),
+ * nombre y datos, y la nota de que es un retrato ilustrado con IA (no es una foto de archivo).
+ */
+export const Retrato: React.FC<{
+  src: string;
+  nombre: string;
+  datos: string;
+  at?: number;
+  ancho?: number;
+  dur?: number;
+  rot?: number;
+}> = ({ src, nombre, datos, at = 0, ancho = 620, dur = 240, rot = -1.5 }) => {
+  const frame = useCurrentFrame();
+  const t = Math.max(0, Math.min(1, (frame - at) / dur));
+  const alto = Math.round(ancho * 0.55);
+  return (
+    <Aparece at={at}>
+      <div style={{ width: ancho, rotate: `${rot}deg`, background: "#f1e6cc", padding: 12, paddingBottom: 14, borderRadius: 6, boxShadow: "0 26px 50px #000b" }}>
+        <div style={{ width: ancho - 24, height: alto, overflow: "hidden", borderRadius: 3, position: "relative" }}>
+          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", scale: `${1.04 + 0.08 * t}`, translate: `${-8 * t}px ${-4 * t}px` }} />
+          <div style={{ position: "absolute", right: 8, bottom: 6, fontFamily: MONO, fontSize: 15, color: "#fff", background: "#000a", padding: "2px 8px", borderRadius: 6 }}>Retrato ilustrado con IA</div>
+        </div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: TINTA, marginTop: 8, lineHeight: 1.1 }}>{nombre}</div>
+        <div style={{ fontFamily: MONO, fontSize: 22, color: "#7a5527" }}>{datos}</div>
+      </div>
+    </Aparece>
   );
 };

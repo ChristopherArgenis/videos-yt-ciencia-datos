@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #6 (PUA Unidad III: 3.1 Historia de los lenguajes de programación, 3.1.1 Paradigmas de la programación, 3.4 Ingeniería de software, 3.5 Sistemas operativos). Regla: no responde el quiz del #5 y el quiz solo dice «Déjalo en los comentarios». FOTOS que manda el dueño (solo personajes de este video): [FOTO: Grace Hopper], [FOTO: John Backus], [FOTO: John McCarthy], [FOTO: Edsger Dijkstra], [FOTO: Ken Thompson y Dennis Ritchie], [FOTO: Linus Torvalds], [FOTO: Margaret Hamilton], [FOTO: Fred Brooks], [FOTO: Guido van Rossum]. Si una foto no llega, va la tarjeta tipográfica (Persona). Hardware, pantallas y software: dibujados por nosotros, sin logos ni marcas. 3D en UN solo momento: Margaret Hamilton (maniquí sin rostro) junto a la pila de listados del código del Apollo, tan alta como ella (~20 s).",
   "id": "h06-software",
   "titulo": "La historia del software | Historia de la Computación #6",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",

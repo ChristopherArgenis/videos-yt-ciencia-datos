@@ -616,3 +616,36 @@ export const SalaENIAC: React.FC<{ children?: React.ReactNode }> = ({ children }
     </group>
   );
 };
+
+/** Pila de listados de código (carpetas encuadernadas) de `alto` metros; `p` 0..1 = cuánto se ha apilado. */
+export const PilaListados: React.FC<{ alto?: number; p?: number; pos?: [number, number, number] }> = ({ alto = 1.7, p = 1, pos = [0, 0, 0] }) => {
+  const rnd = useMemo(() => azar(23), []);
+  const capas = useMemo(() => {
+    const out: { h: number; y: number; dx: number; dz: number; rot: number; color: string }[] = [];
+    let y = 0;
+    while (y < alto) {
+      const h = 0.07 + rnd() * 0.08;
+      out.push({ h, y: y + h / 2, dx: (rnd() - 0.5) * 0.06, dz: (rnd() - 0.5) * 0.05, rot: (rnd() - 0.5) * 0.12, color: ["#e8e2d0", "#d9cfb4", "#efe9da", "#c9bfa3"][Math.floor(rnd() * 4)] });
+      y += h + 0.004;
+    }
+    return out;
+  }, [alto, rnd]);
+  const n = Math.ceil(capas.length * p);
+  return (
+    <group position={pos}>
+      {capas.slice(0, n).map((c, i) => (
+        <group key={i} position={[c.dx, c.y, c.dz]} rotation={[0, c.rot, 0]}>
+          <mesh castShadow receiveShadow>
+            <boxGeometry args={[0.46, c.h, 0.36]} />
+            <meshStandardMaterial color={c.color} roughness={0.85} />
+          </mesh>
+          {/* lomo de la carpeta */}
+          <mesh position={[-0.232, 0, 0]}>
+            <boxGeometry args={[0.012, c.h * 0.96, 0.37]} />
+            <meshStandardMaterial color={i % 3 ? "#2b3a55" : "#6b2b2b"} roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};

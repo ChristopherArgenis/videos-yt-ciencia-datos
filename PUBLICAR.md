@@ -369,3 +369,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #historiadelacomputacion #vonneumann #eniac #computacion #cienciadedatos
 **Comentario fijado:** 🧩 Quiz: con el programa del video (LOAD 5, ADD 6, STORE 7), si en la celda 5 hay un 4 y en la 6 un 9, ¿qué queda en la celda 7? Déjalo en los comentarios 👇
 **Pantalla final:** episodio 4 + lista de la serie.
+
+### H06 · La historia del software (7:23)
+**Título:** La historia del software | Historia de la Computación #6 (56)
+**Alternativas:** Lenguajes de programación | Historia de la Computación #6 (57)
+**Miniatura:** `Mini-H06-Software` → Hamilton (maniquí sin rostro) junto a la pila de código del Apollo en 3D + "TODO ESTO ES CÓDIGO" + "y llevó al Apollo 11 a la Luna"
+**Voz:** alex_nicola · 3D solo en la escena de Hamilton y la pila del Apollo · Retratos ilustrados con IA (imagen de Gemini que mandó el dueño, rótulo en pantalla).
+**Descripción:** `videos/h06-software/descripcion.txt` (sin código; remite al 06:06).
+**#:** #historiadelacomputacion #programacion #software #computacion #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: un proyecto va tarde, tiene 4 programadores y le agregas 4 más. ¿Cuántas líneas de comunicación hay ahora? ¿Terminará antes? Déjalo en los comentarios 👇
+**Pantalla final:** episodio 5 + lista de la serie.
