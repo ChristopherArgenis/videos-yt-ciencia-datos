@@ -1,0 +1,183 @@
+{
+  "_nota": "Historia de la Computación #7 (PUA Unidad III: 3.2 Internet — 3.2.1 ARPANET, 3.2.2 TCP/IP, 3.2.3 World Wide Web, 3.2.4 Cloud computing, 3.2.5 IoT, 3.2.6 Economía digital — y 3.6 Blockchain, criptomonedas y NFTs). Regla: no responde el quiz del #6 y el quiz solo dice «Déjalo en los comentarios». IMÁGENES que mandó el dueño (cuadrícula de Gemini, recortada en public/historia/h07, con el rótulo «Ilustración generada con IA»): kleinrock, teletipo, cerf_kahn, bernerslee, cafetera, nube, ashton, nakamoto, mineria. Redes, paquetes, sobres, hashes y gráficas: dibujados por nosotros, sin logos ni marcas. 3D en UN solo momento: la cadena de bloques (cubos encadenados; se cambia uno y la cadena se rompe en rojo, ~20 s). Hashes reales calculados con hashlib (SHA-256).",
+  "id": "h07-internet",
+  "titulo": "La revolución de Internet | Historia de la Computación #7",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "LO: el primer mensaje",
+      "pantalla": "[IMAGEN: teletipo] a pantalla casi completa, de noche. Rótulo: '29 oct 1969 · 22:30 · UCLA → Stanford (SRI)'. Se escribe letra por letra en un papel dibujado encima: L… O… y un parpadeo rojo 'SISTEMA CAÍDO'. Se ve la palabra que querían: L O G I N, con G-I-N tachadas. Al final la frase grande: 'el primer mensaje de internet: LO'.",
+      "voz": {
+        "g1": "El veintinueve de octubre de mil novecientos sesenta y nueve, en la Universidad de California, un estudiante intentó mandar la primera palabra entre dos computadoras separadas por más de quinientos kilómetros.",
+        "g2": "La palabra era LOGIN. Escribió la L. Llegó. Escribió la O. Llegó. Escribió la G… y el sistema se cayó.",
+        "g3": "Así que el primer mensaje de la historia de internet fue «LO». Hoy mandamos miles de millones de mensajes por segundo. ¿Cómo pasamos de dos letras a esto?"
+      },
+      "sub": {
+        "g1": "El 29 de octubre de 1969, en la Universidad de California, un estudiante intentó mandar la primera palabra entre dos computadoras a más de 500 km.",
+        "g2": "La palabra era LOGIN. Escribió la L. Llegó. Escribió la O. Llegó. Escribió la G… y el sistema se cayó."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #7' con los 8 episodios; se ilumina 'Internet'. Chip: 'PUA · Unidad III · temas 3.2 y 3.6'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio siete: la revolución de Internet."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda",
+      "pantalla": "Tarjeta 'RECUERDA': '1969 · UNIX' (la terminal del episodio 6). A su lado, en el mismo año, aparece '1969 · ARPANET' con 4 puntos unidos. Frase: 'el mismo año'.",
+      "voz": {
+        "r1": "En el episodio anterior vimos que en mil novecientos sesenta y nueve nació UNIX. Ese mismo año pasó otra cosa: cuatro computadoras se conectaron por primera vez."
+      },
+      "sub": {
+        "r1": "En el episodio anterior vimos que en 1969 nació UNIX. Ese mismo año pasó otra cosa: 4 computadoras se conectaron por primera vez."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "arpanet",
+      "capitulo": "ARPANET y los paquetes",
+      "pantalla": "1) [IMAGEN: kleinrock] con 'Leonard Kleinrock · UCLA · 1969'. Al lado, un mapa simplificado del oeste de EE. UU. dibujado con 4 nodos: UCLA, SRI, UC Santa Bárbara y Utah (diciembre de 1969). Chip: 'ARPA · Departamento de Defensa de EE. UU.'. Cada nodo tenía un IMP: 'el primer router'. 2) Teléfono vs. paquetes: una llamada ocupa una línea entera de punta a punta (línea gruesa amarilla bloqueada); un mensaje se parte en paquetes numerados 1-2-3-4 que viajan por caminos distintos y se rearman en orden al llegar. Si un nodo se cae (se tacha en rojo), los paquetes lo rodean. 3) Fichas: 'Paul Baran · EE. UU.' y 'Donald Davies · Reino Unido' (tarjetas tipográficas, sin foto): 'conmutación de paquetes, años 60'.",
+      "voz": {
+        "n1": "Esa red se llamaba ARPANET, y la pagó la agencia de investigación del Departamento de Defensa de Estados Unidos. El laboratorio de Leonard Kleinrock, en UCLA, fue el primer nodo.",
+        "n2": "Para diciembre de mil novecientos sesenta y nueve ya eran cuatro: UCLA, el Instituto de Investigación de Stanford, Santa Bárbara y Utah. En cada una había una máquina del tamaño de un refrigerador que solo se encargaba de pasar mensajes: el abuelo del router de tu casa.",
+        "n3": "La gran idea era cómo viajaban los mensajes. Una llamada telefónica ocupa una línea completa de punta a punta, aunque nadie hable.",
+        "n4": "ARPANET hacía otra cosa: partía cada mensaje en pedacitos llamados paquetes. Cada paquete viaja por el camino que esté libre, y al llegar se vuelven a juntar en orden. Si un nodo se cae, los paquetes le dan la vuelta.",
+        "n5": "A esto se le llama conmutación de paquetes, y lo propusieron por separado Paul Baran, en Estados Unidos, y Donald Davies, en Inglaterra. Así funciona internet hasta hoy."
+      },
+      "sub": {
+        "n2": "Para diciembre de 1969 ya eran 4: UCLA, el Instituto de Stanford, Santa Bárbara y Utah. En cada una, una máquina del tamaño de un refrigerador solo pasaba mensajes: el abuelo de tu router."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "tcpip",
+      "capitulo": "TCP/IP: el idioma común",
+      "pantalla": "1) Varias redes dibujadas como islas de colores (ARPANET, una red por radio, una por satélite), cada una con su propio 'idioma' (símbolos distintos); un paquete no puede cruzar de una a otra. 2) [IMAGEN: cerf_kahn] con 'Vint Cerf y Bob Kahn · 1974 · TCP/IP'. 3) El paquete como sobres dentro de sobres: la carta (tu mensaje · Aplicación) → sobre TCP ('parte 3 de 5 · ¿llegó completo?') → sobre IP ('para: 192.0.2.7 · dirección') → el cable / wifi (Enlace). Etiquetas de capas: Aplicación · Transporte (TCP) · Internet (IP) · Enlace. Al llegar, los sobres se abren en orden inverso. 4) Calendario: '1 de enero de 1983 · ARPANET cambia a TCP/IP' con un sello 'el cumpleaños de internet'.",
+      "voz": {
+        "t1": "En los años setenta aparecieron otras redes: por radio, por satélite. Cada una hablaba su propio idioma, y no se entendían entre sí.",
+        "t2": "En mil novecientos setenta y cuatro, Vint Cerf y Bob Kahn propusieron un idioma común para unir redes distintas: una red de redes. Ese idioma es TCP/IP.",
+        "t3": "Imagínalo como sobres dentro de sobres. Tu mensaje va dentro de un sobre TCP, que numera los pedazos y revisa que lleguen todos. Ese va dentro de un sobre IP, que lleva la dirección de la computadora destino. Y todo viaja por el cable o el wifi.",
+        "t4": "Al llegar, se abren los sobres en orden inverso, y el mensaje aparece completo. Da igual qué red haya en medio.",
+        "t5": "El uno de enero de mil novecientos ochenta y tres, ARPANET cambió por completo a TCP/IP. Por eso a esa fecha se le llama el cumpleaños de internet."
+      },
+      "sub": {
+        "t2": "En 1974, Vint Cerf y Bob Kahn propusieron un idioma común para unir redes distintas: una red de redes. Ese idioma es TCP/IP.",
+        "t5": "El 1 de enero de 1983, ARPANET cambió por completo a TCP/IP. Por eso a esa fecha se le llama el cumpleaños de internet."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "web",
+      "capitulo": "La World Wide Web",
+      "pantalla": "1) [IMAGEN: bernerslee] con 'Tim Berners-Lee · CERN · 1989'. Una hoja de propuesta dibujada (papiro) con la nota a mano de su jefe: 'Vago, pero emocionante'. 2) Tres piezas como fichas que encajan: HTML (cómo se escribe una página: un editor con <a href=…> muy corto), HTTP (cómo se pide: flecha 'pedir' / 'responder' entre tu compu y un servidor), URL (la dirección: http://info.cern.ch). 3) Línea de tiempo: 1990 primer sitio web · 1991 abierta al público · 1993 el CERN la libera gratis para todos. 4) [IMAGEN: cafetera] con 'Universidad de Cambridge · cámara desde 1991, en la Web desde 1993': curiosidad, la primera webcam vigilaba una cafetera.",
+      "voz": {
+        "w1": "En mil novecientos ochenta y nueve, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
+        "w2": "Inventó tres cosas que encajan: HTML, para escribir páginas con enlaces; HTTP, la forma de pedirlas a otra computadora; y la URL, la dirección de cada página. Juntas forman la World Wide Web.",
+        "w3": "El primer sitio web se encendió en mil novecientos noventa, y en mil novecientos noventa y uno la Web se abrió al público. En mil novecientos noventa y tres, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido.",
+        "w4": "Una curiosidad: en la Universidad de Cambridge, unos investigadores apuntaron una cámara a la cafetera para no caminar hasta ella si estaba vacía. Cuando la conectaron a la Web, se volvió una de las primeras webcams famosas del mundo."
+      },
+      "sub": {
+        "w1": "En 1989, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
+        "w3": "El primer sitio web se encendió en 1990 y en 1991 la Web se abrió al público. En 1993, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "nube",
+      "capitulo": "Nube, IoT y economía digital",
+      "pantalla": "1) Nube: antes, una empresa compra su propio cuarto de servidores (dibujo de un cuarto pequeño con candado, '$$$ por adelantado'); después, [IMAGEN: nube] y un medidor tipo recibo de luz: 'pagas lo que usas'. Chip: 'mediados de los 2000'. 2) IoT: [IMAGEN: ashton] con 'Kevin Ashton · 1999 · «Internet de las cosas»'. Anécdota en tarjeta: un labial que siempre se agotaba en las tiendas → etiqueta RFID que avisa sola. Iconos dibujados que se conectan a una nube: reloj, foco, termostato, auto, sensor de cultivo. 3) Economía digital: tres fichas: comercio electrónico (carrito), plataformas (una app en medio de vendedores y compradores), publicidad con datos (un perfil con gustos → anuncio). Frase: 'si no pagas, el producto son tus datos' (con comillas, como dicho popular).",
+      "voz": {
+        "c1": "Con la Web llegó una avalancha de usuarios, y con ella, una pregunta: ¿cada empresa tiene que comprar y mantener sus propios servidores?",
+        "c2": "A mediados de los dos mil apareció otra opción: rentar computadoras ajenas, gigantes, por internet, y pagar solo lo que usas, como el recibo de la luz. Eso es la nube. No está en el cielo: son edificios enormes llenos de servidores.",
+        "c3": "En mil novecientos noventa y nueve, Kevin Ashton trabajaba en una empresa de productos de consumo, y un labial siempre se agotaba en las tiendas. Propuso ponerle a cada producto una etiqueta que avisara sola. Lo llamó el internet de las cosas.",
+        "c4": "Hoy hay relojes, focos, autos y sensores en el campo conectados a internet, mandando datos todo el día, sin que nadie escriba nada.",
+        "c5": "Y todo esto creó una economía nueva: tiendas en línea, plataformas que conectan a quien vende con quien compra, y publicidad que se elige con tus datos. Por eso se dice: si no pagas por el producto, el producto eres tú."
+      },
+      "sub": {
+        "c2": "A mediados de los 2000 apareció otra opción: rentar computadoras gigantes por internet y pagar solo lo que usas, como el recibo de la luz. Eso es la nube. No está en el cielo: son edificios llenos de servidores.",
+        "c3": "En 1999, Kevin Ashton trabajaba en una empresa de productos de consumo, y un labial siempre se agotaba en las tiendas. Propuso una etiqueta que avisara sola. Lo llamó el internet de las cosas."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "blockchain",
+      "capitulo": "Blockchain, criptomonedas y NFTs",
+      "pantalla": "1) [IMAGEN: nakamoto] con '2008 · «Satoshi Nakamoto» · nadie sabe quién es'. Papiro: 'Bitcoin: un sistema de dinero electrónico entre pares · 31 oct 2008'. 2) Hash: una licuadora dibujada que convierte un texto en una huella. 'Hola' → e633f4fc…e88f; 'hola' → b221d9db…db79 (SHA-256 reales). 'cambia una letra → cambia toda la huella'. 3) 3D (único momento): cadena de bloques flotando (cubos translúcidos sepia con un número de bloque), unidos por eslabones; cada bloque muestra 'huella del anterior'. La cámara recorre la cadena; se 'edita' el bloque 3 (destello), su huella cambia y el eslabón 3→4 se pone rojo, y todos los siguientes se vuelven rojos: 'para hacer trampa tendrías que rehacer toda la cadena… en miles de copias'. Texto 2D encima con tarjeta oscura. 4) Postura crítica: [IMAGEN: mineria] con 'minería: millones de máquinas adivinando números'. Chip: 'consumo eléctrico comparable al de un país entero (Índice de Consumo Eléctrico de Bitcoin, Universidad de Cambridge)'. 5) NFTs: un certificado dibujado que apunta a una imagen (de mono genérico dibujado por nosotros, sin marcas) con una gráfica de precio que sube en 2021 y se desploma en 2022 (Ejemplo simplificado). Frase: 'el NFT es el recibo, no la imagen'.",
+      "voz": {
+        "b1": "En dos mil ocho, alguien con el nombre de Satoshi Nakamoto publicó un documento de nueve páginas: Bitcoin, dinero electrónico sin bancos en medio. Hasta hoy, nadie sabe quién es.",
+        "b2": "La pieza clave se llama hash: una función que convierte cualquier texto en una huella. Si cambias una sola letra, la huella cambia por completo.",
+        "b3": "Un blockchain es una cadena de bloques de registros, donde cada bloque guarda la huella del anterior. Si alguien cambia un bloque viejo, su huella cambia, y la cadena se rompe desde ahí. Para hacer trampa tendría que rehacer toda la cadena, en miles de computadoras a la vez.",
+        "b4": "Pero tiene un costo. Para agregar bloques, máquinas en todo el mundo compiten adivinando números, día y noche. Según la Universidad de Cambridge, la red de Bitcoin gasta al año tanta electricidad como un país entero.",
+        "b5": "Luego llegaron los NFTs: certificados en un blockchain que dicen quién es dueño de algo digital, como una imagen. En dos mil veintiuno se pagaron fortunas por ellos, y al año siguiente la mayoría perdió casi todo su valor. Ojo: el NFT es el recibo, no la imagen."
+      },
+      "sub": {
+        "b1": "En 2008, alguien con el nombre de Satoshi Nakamoto publicó un documento de 9 páginas: Bitcoin, dinero electrónico sin bancos en medio. Hasta hoy, nadie sabe quién es.",
+        "b5": "Luego llegaron los NFTs: certificados en un blockchain que dicen quién es dueño de algo digital. En 2021 se pagaron fortunas por ellos, y al año siguiente la mayoría perdió casi todo su valor. Ojo: el NFT es el recibo, no la imagen."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sello 'MITO': 'Internet y la Web son lo mismo'. Luego 'REALIDAD': dibujo de capas: abajo la red (Internet: cables, routers, TCP/IP · 1969–1983) y encima varias apps que viajan por ella: la Web (páginas, 1991), el correo, los videojuegos en línea, las videollamadas, WhatsApp-genérico (un globo de chat sin marca). 'Internet = las carreteras · la Web = uno de los vehículos'.",
+      "voz": {
+        "x1": "Un mito: que Internet y la Web son lo mismo. Internet es la red: los cables, los routers y TCP/IP. Nació entre mil novecientos sesenta y nueve y mil novecientos ochenta y tres.",
+        "x2": "La Web llegó más de veinte años después del primer mensaje, y es solo uno de los servicios que viajan por esa red, junto con el correo, los juegos en línea o las videollamadas. Internet son las carreteras; la Web es uno de los vehículos."
+      },
+      "sub": {
+        "x1": "Un mito: que Internet y la Web son lo mismo. Internet es la red: los cables, los routers y TCP/IP. Nació entre 1969 y 1983.",
+        "x2": "La Web llegó más de 20 años después del primer mensaje, y es solo uno de los servicios de esa red, junto con el correo, los juegos o las videollamadas. Internet son las carreteras; la Web es uno de los vehículos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hoy",
+      "capitulo": "¿Qué queda hoy?",
+      "pantalla": "Tu celular en el centro con hilos que salen: paquetes (cada foto viaja partida), TCP/IP (cada app), la Web (el navegador), la nube (tus fotos respaldadas), IoT (reloj y foco). Contador final: 'LO (1969) → miles de millones de mensajes por segundo'.",
+      "voz": {
+        "h1": "¿Qué queda hoy? Cada foto que mandas viaja partida en paquetes, con los sobres de TCP/IP. Tus fotos respaldadas viven en la nube, y tu reloj o tu foco inteligente son el internet de las cosas. Todo empezó con dos letras."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: en Ciencia de Datos",
+      "pantalla": "Chip 'PLUS · CIENCIA DE DATOS'. Dos ríos de datos que desembocan en una tabla: la Web (clics, búsquedas, páginas) y el IoT (sensores con lecturas cada segundo). Un editor corto: import pandas as pd / url = \"https://ejemplo.org/sensores.csv\" / df = pd.read_csv(url) / df[\"temperatura\"].mean()  (rótulo 'Ejemplo simplificado'). Frase: 'los datos ya no se capturan a mano: llegan solos'.",
+      "voz": {
+        "d1": "Un plus para ciencia de datos: la Web y el internet de las cosas son las fuentes de datos más grandes de la historia. Antes, alguien capturaba los datos a mano; hoy llegan solos, cada segundo.",
+        "d2": "Este es el código. Con pandas, leer datos directamente de una dirección de internet es una línea, y en la siguiente ya tienes el promedio."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': 'Mandas un correo desde la app de correo de tu celular, sin abrir el navegador. ¿Usaste Internet, la Web, o las dos?' Debajo solo: 'Déjalo en los comentarios'. Luego 3 tarjetas de resumen: 1. ARPANET (1969) y los paquetes · TCP/IP (1983), el idioma común · 2. La Web (1991): HTML, HTTP y URL; la nube, el IoT y la economía digital · 3. Blockchain: huellas encadenadas, con costo de energía y burbujas.",
+      "voz": {
+        "w1": "El quiz: mandas un correo desde la app de correo de tu celular, sin abrir el navegador. ¿Usaste Internet, la Web, o las dos? Déjalo en los comentarios.",
+        "w2": "En resumen: ARPANET partió los mensajes en paquetes, y TCP/IP le dio a todas las redes un idioma común. Sobre esa red nació la Web, y después la nube, el internet de las cosas y la economía digital. Y el blockchain encadena registros con huellas, pero con un gran costo de energía."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'PRÓXIMO EPISODIO · #8 IA y Ciencia de Datos' (bases de datos, inteligencia artificial y ciencia de datos: el final de la serie); luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el último episodio de la serie: las bases de datos, la inteligencia artificial y la ciencia de datos. Todo lo que vimos, junto.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
