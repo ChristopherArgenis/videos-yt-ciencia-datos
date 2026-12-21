@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #7 (PUA Unidad III: 3.2 Internet — 3.2.1 ARPANET, 3.2.2 TCP/IP, 3.2.3 World Wide Web, 3.2.4 Cloud computing, 3.2.5 IoT, 3.2.6 Economía digital — y 3.6 Blockchain, criptomonedas y NFTs). Regla: no responde el quiz del #6 y el quiz solo dice «Déjalo en los comentarios». IMÁGENES que mandó el dueño (cuadrícula de Gemini, recortada en public/historia/h07, con el rótulo «Ilustración generada con IA»): kleinrock, teletipo, cerf_kahn, bernerslee, cafetera, nube, ashton, nakamoto, mineria. Redes, paquetes, sobres, hashes y gráficas: dibujados por nosotros, sin logos ni marcas. 3D en UN solo momento: la cadena de bloques (cubos encadenados; se cambia uno y la cadena se rompe en rojo, ~20 s). Hashes reales calculados con hashlib (SHA-256).",
   "id": "h07-internet",
   "titulo": "La revolución de Internet | Historia de la Computación #7",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",
@@ -81,14 +81,14 @@
       "capitulo": "La World Wide Web",
       "pantalla": "1) [IMAGEN: bernerslee] con 'Tim Berners-Lee · CERN · 1989'. Una hoja de propuesta dibujada (papiro) con la nota a mano de su jefe: 'Vago, pero emocionante'. 2) Tres piezas como fichas que encajan: HTML (cómo se escribe una página: un editor con <a href=…> muy corto), HTTP (cómo se pide: flecha 'pedir' / 'responder' entre tu compu y un servidor), URL (la dirección: http://info.cern.ch). 3) Línea de tiempo: 1990 primer sitio web · 1991 abierta al público · 1993 el CERN la libera gratis para todos. 4) [IMAGEN: cafetera] con 'Universidad de Cambridge · cámara desde 1991, en la Web desde 1993': curiosidad, la primera webcam vigilaba una cafetera.",
       "voz": {
-        "w1": "En mil novecientos ochenta y nueve, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
-        "w2": "Inventó tres cosas que encajan: HTML, para escribir páginas con enlaces; HTTP, la forma de pedirlas a otra computadora; y la URL, la dirección de cada página. Juntas forman la World Wide Web.",
-        "w3": "El primer sitio web se encendió en mil novecientos noventa, y en mil novecientos noventa y uno la Web se abrió al público. En mil novecientos noventa y tres, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido.",
-        "w4": "Una curiosidad: en la Universidad de Cambridge, unos investigadores apuntaron una cámara a la cafetera para no caminar hasta ella si estaba vacía. Cuando la conectaron a la Web, se volvió una de las primeras webcams famosas del mundo."
+        "e1": "En mil novecientos ochenta y nueve, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
+        "e2": "Inventó tres cosas que encajan: HTML, para escribir páginas con enlaces; HTTP, la forma de pedirlas a otra computadora; y la URL, la dirección de cada página. Juntas forman la World Wide Web.",
+        "e3": "El primer sitio web se encendió en mil novecientos noventa, y en mil novecientos noventa y uno la Web se abrió al público. En mil novecientos noventa y tres, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido.",
+        "e4": "Una curiosidad: en la Universidad de Cambridge, unos investigadores apuntaron una cámara a la cafetera para no caminar hasta ella si estaba vacía. Cuando la conectaron a la Web, se volvió una de las primeras webcams famosas del mundo."
       },
       "sub": {
-        "w1": "En 1989, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
-        "w3": "El primer sitio web se encendió en 1990 y en 1991 la Web se abrió al público. En 1993, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido."
+        "e1": "En 1989, en el CERN, el laboratorio de física de Suiza, Tim Berners-Lee escribió una propuesta para compartir documentos entre científicos. Su jefe le anotó: «vago, pero emocionante».",
+        "e3": "El primer sitio web se encendió en 1990 y en 1991 la Web se abrió al público. En 1993, el CERN la liberó gratis para todo el mundo, sin patentes. Por eso creció tan rápido."
       },
       "pausa": 1.4
     },

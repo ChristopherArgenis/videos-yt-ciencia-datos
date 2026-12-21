@@ -130,6 +130,7 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Quiz:** ¿en qué año nació UNIX? (1969)
 
 ### 7 · La revolución de Internet | Historia de la Computación #7 (Unidad III: 3.2, 3.6)
+- **Estado:** ✅ hecho (7:57, `out/H07-Internet.mp4`). Guion: `src/guiones/h07-internet.json`. Ilustraciones con IA en `public/historia/h07/`. Quiz final cambiado: correo desde la app → ¿Internet, la Web o las dos? (no se responde).
 - **Gancho:** "El primer mensaje de internet fue *LO*… porque el sistema se cayó al escribir *LOGIN*."
 - **3.2.1 ARPANET** (1969): conmutación de paquetes; animación de un mensaje partido en paquetes.
 - **3.2.2 TCP/IP:** el idioma común; el 1 de enero de 1983 ARPANET cambia a TCP/IP; capas explicadas con un sobre dentro de otro.

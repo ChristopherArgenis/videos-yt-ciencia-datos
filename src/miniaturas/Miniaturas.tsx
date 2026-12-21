@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
@@ -2140,5 +2140,51 @@ export const MiniHistoria06: React.FC = () => (
         HISTORIA DE LA COMPUTACIÓN #6
       </div>
     </div>
+  </AbsoluteFill>
+);
+
+// Historia #7: el teletipo de 1969 y el primer mensaje de internet, «LO».
+export const MiniHistoria07: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#15110c" }}>
+    <Img src={staticFile("historia/h07/teletipo.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: "1.15", translate: "60px 20px" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f2 0%, #070b18cc 42%, #070b1833 75%)" }} />
+    <div style={{ position: "absolute", left: 60, top: 40, display: "flex", gap: 22 }}>
+      {["L", "O"].map((l) => (
+        <div key={l} style={{ width: 230, height: 290, borderRadius: 22, background: "#f1e6cc", border: "8px solid #070b18", boxShadow: "0 16px 0 rgba(0,0,0,0.5), 0 0 60px #ffd16655", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 230, color: "#2b1d0e" }}>
+          {l}
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 370 }}>
+      <Nombre color="#ffd166" size={84}>
+        1969
+      </Nombre>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 480,
+        rotate: "-4deg",
+        fontFamily: "Poppins, 'Inter Simbolos'",
+        fontWeight: 900,
+        fontSize: 42,
+        color: "#ffffff",
+        background: "#ff5d5d",
+        border: "6px solid #070b18",
+        borderRadius: 18,
+        padding: "0 22px",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.5)",
+        whiteSpace: "nowrap",
+      }}
+    >
+      …y el sistema se cayó
+    </div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>
+        HISTORIA DE LA COMPUTACIÓN #7
+      </div>
+    </div>
+    <div style={{ position: "absolute", right: 14, bottom: 10, fontFamily: "monospace", fontSize: 14, color: "#ffffffaa" }}>Ilustración generada con IA</div>
   </AbsoluteFill>
 );

@@ -1,0 +1,30 @@
+La historia de Internet explicada: de ARPANET y el primer mensaje «LO» a TCP/IP, la World Wide Web, la nube, el internet de las cosas (IoT), la economía digital y el blockchain con Bitcoin y los NFTs.
+Episodio 7 de Historia de la Computación: cómo funcionan los paquetes, qué es TCP/IP y por qué Internet y la Web no son lo mismo.
+
+Episodio 7 de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad III, temas 3.2 y 3.6). El 29 de octubre de 1969, el primer mensaje entre dos computadoras fue «LO»: el sistema se cayó al escribir LOGIN. Recorremos ARPANET y la conmutación de paquetes, el idioma común TCP/IP de Vint Cerf y Bob Kahn (y el 1 de enero de 1983, el cumpleaños de internet), la World Wide Web de Tim Berners-Lee en el CERN (HTML, HTTP y URL), la nube, el internet de las cosas, la economía digital y el blockchain: qué es un hash, por qué una cadena de bloques es difícil de alterar, cuánta energía consume Bitcoin y qué pasó con los NFTs. Y como plus, por qué la Web y el IoT son las fuentes de datos más grandes de la historia.
+
+Capítulos:
+00:00 LO: el primer mensaje
+00:36 Recuerda
+00:49 ARPANET y los paquetes
+01:53 TCP/IP: el idioma común
+02:47 La World Wide Web
+03:47 Nube, IoT y economía digital
+04:50 Blockchain, criptomonedas y NFTs
+06:00 Mito vs. realidad
+06:29 ¿Qué queda hoy?
+06:45 Plus: en Ciencia de Datos
+07:08 Quiz y resumen
+07:37 Cierre
+
+💻 El código (leer datos de internet con pandas) aparece en el video en el 06:45.
+🧩 Quiz: mandas un correo desde la app de correo de tu celular, sin abrir el navegador. ¿Usaste Internet, la Web, o las dos? Déjalo en los comentarios.
+
+Fuentes: L. Kleinrock, registro de la primera transmisión de ARPANET (UCLA, 29 de octubre de 1969); V. Cerf y R. Kahn, A Protocol for Packet Network Intercommunication (1974); T. Berners-Lee, Information Management: A Proposal (CERN, 1989); CERN, liberación de la Web al dominio público (1993); K. Ashton, That Internet of Things Thing (2009); S. Nakamoto, Bitcoin: A Peer-to-Peer Electronic Cash System (2008); Cambridge Bitcoin Electricity Consumption Index (Universidad de Cambridge). Los hashes que aparecen son SHA-256 reales. Las imágenes de personajes y lugares son ilustraciones generadas con IA, no fotografías; mapas, redes y la cadena de bloques son animaciones simplificadas.
+
+Episodio anterior: La historia del software | Historia de la Computación #6
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #internet #blockchain #computacion #cienciadedatos

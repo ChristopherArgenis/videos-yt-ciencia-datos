@@ -379,3 +379,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #historiadelacomputacion #programacion #software #computacion #cienciadedatos
 **Comentario fijado:** 🧩 Quiz: un proyecto va tarde, tiene 4 programadores y le agregas 4 más. ¿Cuántas líneas de comunicación hay ahora? ¿Terminará antes? Déjalo en los comentarios 👇
 **Pantalla final:** episodio 5 + lista de la serie.
+
+### H07 · La revolución de Internet (7:57)
+**Título:** La revolución de Internet | Historia de la Computación #7 (57)
+**Alternativas:** Historia de Internet | Historia de la Computación #7 (52)
+**Miniatura:** `Mini-H07-Internet` → el teletipo de 1969 (ilustración IA) + "L O" en teclas grandes + "1969" + "…y el sistema se cayó"
+**Voz:** alex_nicola · 3D solo en la cadena de bloques · Ilustraciones con IA de la cuadrícula que mandó el dueño (6 personajes + 3 objetos), con rótulo.
+**Descripción:** `videos/h07-internet/descripcion.txt` (sin código; remite al 06:45).
+**#:** #historiadelacomputacion #internet #blockchain #computacion #cienciadedatos
+**Comentario fijado:** 🧩 Quiz: mandas un correo desde la app de correo de tu celular, sin abrir el navegador. ¿Usaste Internet, la Web, o las dos? Déjalo en los comentarios 👇
+**Pantalla final:** episodio 6 + lista de la serie.
+

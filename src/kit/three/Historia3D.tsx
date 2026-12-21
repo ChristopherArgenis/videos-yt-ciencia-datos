@@ -649,3 +649,66 @@ export const PilaListados: React.FC<{ alto?: number; p?: number; pos?: [number, 
     </group>
   );
 };
+
+/**
+ * Cadena de bloques: `n` cubos translúcidos en fila sobre el eje X, unidos por eslabones.
+ * `roto`: índice del bloque editado (los eslabones y bloques desde ahí se ponen rojos, con `pRoto` 0→1).
+ * `flash` 0→1: destello del bloque editado.
+ */
+export const CadenaBloques: React.FC<{ n?: number; sep?: number; roto?: number; pRoto?: number; flash?: number; aparece?: number }> = ({
+  n = 6,
+  sep = 1.25,
+  roto = -1,
+  pRoto = 0,
+  flash = 0,
+  aparece = 1,
+}) => {
+  const sepia = new THREE.Color("#d9a45b");
+  const rojo = new THREE.Color("#ff5d5d");
+  const x0 = (-(n - 1) * sep) / 2;
+  const visibles = Math.ceil(n * aparece);
+  return (
+    <group>
+      {Array.from({ length: visibles }).map((_, i) => {
+        // un bloque roto se pinta cuando la ola roja (pRoto) lo alcanza
+        const k = roto >= 0 && i >= roto ? Math.max(0, Math.min(1, pRoto * (n - roto) - (i - roto))) : 0;
+        const col = sepia.clone().lerp(rojo, k);
+        const y = 0.6 + Math.sin(i * 1.3) * 0.05;
+        const em = i === roto ? flash : 0;
+        return (
+          <group key={i} position={[x0 + i * sep, y, 0]}>
+            <mesh castShadow>
+              <boxGeometry args={[0.72, 0.72, 0.72]} />
+              <meshPhysicalMaterial color={col} transparent opacity={0.55} roughness={0.25} metalness={0.1} emissive={col} emissiveIntensity={0.15 + em * 1.2} />
+            </mesh>
+            <lineSegments>
+              <edgesGeometry args={[new THREE.BoxGeometry(0.72, 0.72, 0.72)]} />
+              <lineBasicMaterial color={col} />
+            </lineSegments>
+            {/* núcleo: los registros del bloque */}
+            {[-0.15, 0, 0.15].map((yy) => (
+              <mesh key={yy} position={[0, yy, 0]}>
+                <boxGeometry args={[0.42, 0.06, 0.42]} />
+                <meshStandardMaterial color="#f1e6cc" roughness={0.7} />
+              </mesh>
+            ))}
+            {i < visibles - 1 && (
+              <group position={[sep / 2, 0, 0]}>
+                {[-0.16, 0.16].map((dx, j) => {
+                  const kk = roto >= 0 && i >= roto ? Math.max(0, Math.min(1, pRoto * (n - roto) - (i - roto) - 0.5)) : 0;
+                  const cc = new THREE.Color("#c9bfa3").lerp(rojo, kk);
+                  return (
+                    <mesh key={j} position={[dx, 0, 0]} rotation={[j ? Math.PI / 2 : 0, 0, 0]}>
+                      <torusGeometry args={[0.13, 0.035, 10, 24]} />
+                      <meshStandardMaterial color={cc} metalness={0.6} roughness={0.35} emissive={cc} emissiveIntensity={kk * 0.4} />
+                    </mesh>
+                  );
+                })}
+              </group>
+            )}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
