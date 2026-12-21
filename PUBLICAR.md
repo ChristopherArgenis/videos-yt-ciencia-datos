@@ -383,7 +383,7 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 ### H07 · La revolución de Internet (7:57)
 **Título:** La revolución de Internet | Historia de la Computación #7 (57)
 **Alternativas:** Historia de Internet | Historia de la Computación #7 (52)
-**Miniatura:** `Mini-H07-Internet-D` (elegida por el dueño) → pantalla dividida: "INTERNET 1969" con el teletipo en sepia y las teclas "L O" ≠ "WEB 1991" con degradado neón, ventana de navegador de vidrio, globo de red y cursor + "¿sabes la diferencia?". Descartadas: la original, A, B y C.
+**Miniatura:** `Mini-H07-Internet-D` (elegida por el dueño) → pantalla dividida: "INTERNET 1969" con el teletipo en sepia y las teclas "L O" ≠ "WEB 1991" con degradado neón, ventana de navegador de vidrio, globo de red y cursor, separados por una línea divisoria brillante con el ≠ al centro. Descartadas: la original, A, B y C.
 **Voz:** alex_nicola · 3D solo en la cadena de bloques · Ilustraciones con IA de la cuadrícula que mandó el dueño (6 personajes + 3 objetos), con rótulo.
 **Descripción:** `videos/h07-internet/descripcion.txt` (sin código; remite al 06:45).
 **#:** #historiadelacomputacion #internet #blockchain #computacion #cienciadedatos
