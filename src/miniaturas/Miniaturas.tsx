@@ -2188,3 +2188,173 @@ export const MiniHistoria07: React.FC = () => (
     <div style={{ position: "absolute", right: 14, bottom: 10, fontFamily: "monospace", fontSize: 14, color: "#ffffffaa" }}>Ilustración generada con IA</div>
   </AbsoluteFill>
 );
+
+// ── Historia #7: alternativas más llamativas (Internet) ──
+
+/** Globo de red en SVG: puntos sobre una esfera (Fibonacci), arcos brillantes y paquetes. */
+const GloboRed: React.FC<{ r?: number; rotY?: number; color?: string; arco?: string; n?: number }> = ({ r = 300, rotY = 0.6, color = "#3d9bff", arco = "#ffd166", n = 900 }) => {
+  const pts: { x: number; y: number; z: number }[] = [];
+  const inc = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (i / (n - 1)) * 2;
+    const rad = Math.sqrt(1 - y * y);
+    const a = i * inc + rotY;
+    pts.push({ x: Math.cos(a) * rad, y, z: Math.sin(a) * rad });
+  }
+  const tilt = -0.35;
+  const P = (p: { x: number; y: number; z: number }) => {
+    const y = p.y * Math.cos(tilt) - p.z * Math.sin(tilt);
+    const z = p.y * Math.sin(tilt) + p.z * Math.cos(tilt);
+    return { x: p.x * r, y: -y * r, z };
+  };
+  const pr = pts.map(P);
+  // nodos repartidos por la cara visible: una rejilla de direcciones, el punto más cercano a cada una
+  const dirs: [number, number][] = [[-0.6, -0.5], [0.1, -0.7], [0.65, -0.35], [-0.75, 0.1], [-0.15, -0.1], [0.5, 0.2], [-0.45, 0.6], [0.2, 0.65], [0.75, 0.55]];
+  const nodos = dirs.map(([dx, dy]) => pr.reduce((m, p) => (p.z > 0.2 && Math.hypot(p.x / r - dx, p.y / r - dy) < Math.hypot(m.x / r - dx, m.y / r - dy) ? p : m), pr.find((p) => p.z > 0.5)!));
+  const arcos: [number, number][] = [[0, 4], [4, 2], [1, 5], [3, 4], [4, 7], [5, 8], [6, 7], [3, 6], [2, 5], [0, 1], [4, 5], [7, 8]];
+  return (
+    <svg width={r * 2.6} height={r * 2.6} viewBox={`${-r * 1.3} ${-r * 1.3} ${r * 2.6} ${r * 2.6}`} style={{ overflow: "visible" }}>
+      <defs>
+        <radialGradient id="globoFondo" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stopColor="#173a7a" />
+          <stop offset="70%" stopColor="#0a1530" />
+          <stop offset="100%" stopColor="#050a18" />
+        </radialGradient>
+        <filter id="brilloRed" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <circle r={r * 1.18} fill={`${color}22`} />
+      <circle r={r} fill="url(#globoFondo)" stroke={`${color}aa`} strokeWidth={3} />
+      {pr.map((p, i) => (p.z > 0 ? <circle key={i} cx={p.x} cy={p.y} r={1.2 + p.z * 2.4} fill={color} opacity={0.25 + p.z * 0.75} /> : null))}
+      <g filter="url(#brilloRed)">
+        {arcos.map(([a, b], k) => {
+          const A = nodos[a];
+          const B = nodos[b];
+          const mx = (A.x + B.x) / 2;
+          const my = (A.y + B.y) / 2;
+          const d = Math.hypot(mx, my) || 1;
+          const lift = 0.35 * Math.hypot(A.x - B.x, A.y - B.y);
+          const cx = mx + (mx / d) * lift;
+          const cy = my + (my / d) * lift - lift * 0.3;
+          return <path key={k} d={`M ${A.x} ${A.y} Q ${cx} ${cy} ${B.x} ${B.y}`} stroke={arco} strokeWidth={4} fill="none" opacity={0.9} />;
+        })}
+        {nodos.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={9} fill="#ffffff" stroke={arco} strokeWidth={4} />
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+const ChipSerie7: React.FC = () => (
+  <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+    <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>HISTORIA DE LA COMPUTACIÓN #7</div>
+  </div>
+);
+
+const Etiqueta: React.FC<{ children: React.ReactNode; bg: string; top: number; left?: number; rot?: number; size?: number }> = ({ children, bg, top, left = 60, rot = -4, size = 44 }) => (
+  <div style={{ position: "absolute", left, top, rotate: `${rot}deg`, fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: size, color: "#ffffff", background: bg, border: "6px solid #070b18", borderRadius: 18, padding: "0 22px", boxShadow: "0 10px 0 rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>
+    {children}
+  </div>
+);
+
+/** A · «2 LETRAS» sobre el planeta conectado. */
+export const MiniHistoria07A: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(circle at 75% 50%, #0d2a5e 0%, #070b18 60%)" }}>
+    <div style={{ position: "absolute", right: -170, top: -40 }}>
+      <GloboRed r={330} />
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 60 }}>
+      <Nombre color="#ffffff" size={96}>
+        EMPEZÓ CON
+      </Nombre>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 190, lineHeight: 0.95, color: "#ffd166", letterSpacing: -6, textShadow: "0 0 50px #ff8a1e88, 0 10px 0 rgba(0,0,0,0.55)" }}>2 LETRAS</div>
+    </div>
+    <Etiqueta bg="#3d6cff" top={420}>
+      y hoy conecta al planeta
+    </Etiqueta>
+    <ChipSerie7 />
+  </AbsoluteFill>
+);
+
+/** B · 1969 «LO» contra hoy: el teletipo frente al celular saturado. */
+export const MiniHistoria07B: React.FC = () => {
+  const burbujas = ["📷", "💬", "❤️", "🎮", "📍", "🎵", "✉️", "📹", "🛒", "💬", "❤️", "📷"];
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 640, height: 720, overflow: "hidden" }}>
+        <Img src={staticFile("historia/h07/teletipo.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "sepia(0.6) brightness(0.55)" }} />
+      </div>
+      <div style={{ position: "absolute", left: 640, top: 0, width: 640, height: 720, background: "radial-gradient(circle at 50% 50%, #1d4ed8 0%, #0a1a4a 55%, #070b18 100%)" }} />
+      {/* celular con notificaciones */}
+      <div style={{ position: "absolute", left: 830, top: 175, width: 260, height: 470, borderRadius: 40, border: "10px solid #e8ecf5", background: "#0b1020", boxShadow: "0 0 80px #3d9bff99" }} />
+      {burbujas.map((e, i) => {
+        const a = (i / burbujas.length) * Math.PI * 2;
+        const x = 960 + Math.cos(a) * 235;
+        const y = 410 + Math.sin(a) * 245;
+        return (
+          <div key={i} style={{ position: "absolute", left: x - 42, top: y - 42, width: 84, height: 84, borderRadius: 42, background: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 46, boxShadow: "0 8px 0 rgba(0,0,0,0.4)", border: "4px solid #070b18" }}>
+            {e}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: 850, top: 200, width: 220, display: "flex", flexDirection: "column", gap: 14 }}>
+        {[150, 110, 170, 90, 140, 120].map((w, i) => (
+          <div key={i} style={{ alignSelf: i % 2 ? "flex-end" : "flex-start", width: w, height: 34, borderRadius: 17, background: i % 2 ? "#3d9bff" : "#2a3352" }} />
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 1040, top: 120, minWidth: 110, height: 70, borderRadius: 35, background: "#ff5d5d", border: "6px solid #070b18", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 40, color: "#fff", padding: "0 14px" }}>+999</div>
+      {/* lado 1969 */}
+      <div style={{ position: "absolute", left: 70, top: 150, display: "flex", gap: 18 }}>
+        {["L", "O"].map((l) => (
+          <div key={l} style={{ width: 200, height: 250, borderRadius: 20, background: "#f1e6cc", border: "8px solid #070b18", boxShadow: "0 14px 0 rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 200, color: "#2b1d0e" }}>
+            {l}
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 60, top: 34 }}>
+        <Nombre color="#ffd166" size={100}>
+          1969
+        </Nombre>
+      </div>
+      <div style={{ position: "absolute", left: 680, top: 34 }}>
+        <Nombre color="#7cc4ff" size={100}>
+          HOY
+        </Nombre>
+      </div>
+      <div style={{ position: "absolute", left: 640, top: 360, translate: "-50% -50%", width: 130, height: 130, borderRadius: 65, background: "#ff5d5d", border: "8px solid #070b18", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 56, color: "#fff", boxShadow: "0 10px 0 rgba(0,0,0,0.5)" }}>VS</div>
+      <Etiqueta bg="#ff5d5d" top={455} left={70} size={40}>
+        el 1.er mensaje… y se cayó
+      </Etiqueta>
+      <ChipSerie7 />
+      <div style={{ position: "absolute", left: 470, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "#ffffffaa" }}>Ilustración generada con IA</div>
+    </AbsoluteFill>
+  );
+};
+
+/** C · «INTERNET ≠ WEB»: la confusión que casi todos tienen. */
+export const MiniHistoria07C: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(circle at 80% 55%, #0d2a5e 0%, #070b18 62%)" }}>
+    <div style={{ position: "absolute", right: -120, top: 60, opacity: 0.95 }}>
+      <GloboRed r={270} rotY={2.1} arco="#45ff8a" />
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 70 }}>
+      <Nombre color="#ffffff" size={150}>
+        INTERNET
+      </Nombre>
+      <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 10 }}>
+        <div style={{ fontFamily: "Poppins", fontWeight: 900, fontSize: 170, lineHeight: 0.9, color: "#ff5d5d", textShadow: "0 0 40px #ff5d5d88, 0 10px 0 rgba(0,0,0,0.55)" }}>≠</div>
+        <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 170, lineHeight: 0.9, color: "#45ff8a", letterSpacing: -5, textShadow: "0 0 50px #45ff8a77, 0 10px 0 rgba(0,0,0,0.55)" }}>WEB</div>
+      </div>
+    </div>
+    <Etiqueta bg="#3d6cff" top={470}>
+      ¿sabes la diferencia?
+    </Etiqueta>
+    <ChipSerie7 />
+  </AbsoluteFill>
+);
