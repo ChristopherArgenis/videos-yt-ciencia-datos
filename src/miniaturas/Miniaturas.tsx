@@ -2401,7 +2401,9 @@ export const MiniHistoria07D: React.FC = () => (
         <path d="M 2 2 L 2 22 L 8 16 L 12 26 L 16 24 L 12 15 L 20 15 Z" fill="#ffffff" stroke="#070b18" strokeWidth={1.6} strokeLinejoin="round" />
       </svg>
     </div>
-    <div style={{ position: "absolute", left: 636, top: 0, width: 8, height: 720, background: "#070b18" }} />
+    {/* línea divisoria marcada: borde oscuro + núcleo brillante (sepia arriba → cian abajo) */}
+    <div style={{ position: "absolute", left: 640, top: 0, translate: "-50% 0", width: 34, height: 720, background: "#070b18", boxShadow: "0 0 30px #000" }} />
+    <div style={{ position: "absolute", left: 640, top: 0, translate: "-50% 0", width: 16, height: 720, background: "linear-gradient(180deg, #ffd166 0%, #ff5d5d 50%, #3dd6ff 100%)", boxShadow: "0 0 24px #ff5d5daa, 0 0 50px #3dd6ff66" }} />
     {/* títulos */}
     <div style={{ position: "absolute", left: 40, top: 40 }}>
       <Nombre color="#ffffff" size={128}>
@@ -2423,10 +2425,7 @@ export const MiniHistoria07D: React.FC = () => (
     </div>
     {/* el ≠ al centro */}
     <div style={{ position: "absolute", left: 640, top: 330, translate: "-50% -50%", width: 170, height: 170, borderRadius: 85, background: "#ff5d5d", border: "10px solid #070b18", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 130, lineHeight: 1, color: "#fff", boxShadow: "0 12px 0 rgba(0,0,0,0.5), 0 0 60px #ff5d5d88", paddingBottom: 12 }}>≠</div>
-    <Etiqueta bg="#3d6cff" top={530} left={400} rot={-3} size={46}>
-      ¿sabes la diferencia?
-    </Etiqueta>
     <ChipSerie7 />
-    <div style={{ position: "absolute", left: 470, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "#ffffffaa" }}>Ilustración generada con IA</div>
+    <div style={{ position: "absolute", left: 400, bottom: 4, fontFamily: "monospace", fontSize: 13, color: "#ffffffaa" }}>Ilustración generada con IA</div>
   </AbsoluteFill>
 );
