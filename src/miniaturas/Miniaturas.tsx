@@ -2406,7 +2406,7 @@ export const MiniHistoria07D: React.FC = () => (
     <div style={{ position: "absolute", left: 640, top: 0, translate: "-50% 0", width: 16, height: 720, background: "linear-gradient(180deg, #ffd166 0%, #ff5d5d 50%, #3dd6ff 100%)", boxShadow: "0 0 24px #ff5d5daa, 0 0 50px #3dd6ff66" }} />
     {/* títulos */}
     <div style={{ position: "absolute", left: 40, top: 40 }}>
-      <Nombre color="#ffffff" size={128}>
+      <Nombre color="#ffffff" size={112}>
         INTERNET
       </Nombre>
       <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 44, color: "#ffd166", marginTop: 8, textShadow: "0 4px 0 #000" }}>1969</div>
