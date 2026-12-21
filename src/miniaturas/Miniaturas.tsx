@@ -2358,3 +2358,47 @@ export const MiniHistoria07C: React.FC = () => (
     <ChipSerie7 />
   </AbsoluteFill>
 );
+
+/** D · fusión de B y C: Internet (1969, el teletipo y «LO») ≠ la Web (1991, la red neón). */
+export const MiniHistoria07D: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+    {/* mitad izquierda: 1969 */}
+    <div style={{ position: "absolute", left: 0, top: 0, width: 640, height: 720, overflow: "hidden" }}>
+      <Img src={staticFile("historia/h07/teletipo.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "sepia(0.65) brightness(0.5)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #070b1800 40%, #070b18cc 100%)" }} />
+    </div>
+    {/* mitad derecha: la Web */}
+    <div style={{ position: "absolute", left: 640, top: 0, width: 640, height: 720, overflow: "hidden", background: "radial-gradient(circle at 60% 60%, #0d3a2a 0%, #071a14 50%, #070b18 100%)" }}>
+      <div style={{ position: "absolute", left: 70, top: 170 }}>
+        <GloboRed r={250} rotY={2.1} arco="#45ff8a" color="#2fd27a" />
+      </div>
+    </div>
+    <div style={{ position: "absolute", left: 636, top: 0, width: 8, height: 720, background: "#070b18" }} />
+    {/* títulos */}
+    <div style={{ position: "absolute", left: 40, top: 40 }}>
+      <Nombre color="#ffffff" size={128}>
+        INTERNET
+      </Nombre>
+      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 44, color: "#ffd166", marginTop: 8, textShadow: "0 4px 0 #000" }}>1969</div>
+    </div>
+    <div style={{ position: "absolute", left: 760, top: 40 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 150, lineHeight: 0.9, color: "#45ff8a", letterSpacing: -5, WebkitTextStroke: "6px #0b1020", paintOrder: "stroke fill", textShadow: "0 0 50px #45ff8a77, 0 10px 0 rgba(0,0,0,0.55)" }}>WEB</div>
+      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 44, color: "#45ff8a", marginTop: 8, textShadow: "0 4px 0 #000" }}>1991</div>
+    </div>
+    {/* teclas LO */}
+    <div style={{ position: "absolute", left: 70, top: 270, display: "flex", gap: 16 }}>
+      {["L", "O"].map((l) => (
+        <div key={l} style={{ width: 170, height: 210, borderRadius: 18, background: "#f1e6cc", border: "8px solid #070b18", boxShadow: "0 12px 0 rgba(0,0,0,0.5), 0 0 40px #ffd16644", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 170, color: "#2b1d0e" }}>
+          {l}
+        </div>
+      ))}
+    </div>
+    {/* el ≠ al centro */}
+    <div style={{ position: "absolute", left: 640, top: 330, translate: "-50% -50%", width: 170, height: 170, borderRadius: 85, background: "#ff5d5d", border: "10px solid #070b18", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 130, lineHeight: 1, color: "#fff", boxShadow: "0 12px 0 rgba(0,0,0,0.5), 0 0 60px #ff5d5d88", paddingBottom: 12 }}>≠</div>
+    <Etiqueta bg="#3d6cff" top={530} left={400} rot={-3} size={46}>
+      ¿sabes la diferencia?
+    </Etiqueta>
+    <ChipSerie7 />
+    <div style={{ position: "absolute", left: 470, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "#ffffffaa" }}>Ilustración generada con IA</div>
+  </AbsoluteFill>
+);
