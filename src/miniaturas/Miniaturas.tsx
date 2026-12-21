@@ -2367,11 +2367,39 @@ export const MiniHistoria07D: React.FC = () => (
       <Img src={staticFile("historia/h07/teletipo.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "sepia(0.65) brightness(0.5)" }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #070b1800 40%, #070b18cc 100%)" }} />
     </div>
-    {/* mitad derecha: la Web */}
-    <div style={{ position: "absolute", left: 640, top: 0, width: 640, height: 720, overflow: "hidden", background: "radial-gradient(circle at 60% 60%, #0d3a2a 0%, #071a14 50%, #070b18 100%)" }}>
-      <div style={{ position: "absolute", left: 70, top: 170 }}>
-        <GloboRed r={250} rotY={2.1} arco="#45ff8a" color="#2fd27a" />
+    {/* mitad derecha: la Web, moderna: degradado, rejilla neón, ventana de navegador de vidrio y el globo */}
+    <div style={{ position: "absolute", left: 640, top: 0, width: 640, height: 720, overflow: "hidden", background: "radial-gradient(circle at 70% 35%, #5b2bd6 0%, #1d1460 38%, #0a0f2e 70%, #070b18 100%)" }}>
+      {/* rejilla en perspectiva */}
+      <div style={{ position: "absolute", left: -320, right: -320, bottom: -40, height: 330, transform: "perspective(420px) rotateX(62deg)", transformOrigin: "50% 100%", backgroundImage: "linear-gradient(#3dd6ff66 2px, transparent 2px), linear-gradient(90deg, #3dd6ff66 2px, transparent 2px)", backgroundSize: "60px 60px", maskImage: "linear-gradient(0deg, #000 30%, transparent 100%)" }} />
+      {/* halo */}
+      <div style={{ position: "absolute", left: 210, top: 200, width: 520, height: 520, borderRadius: 260, background: "radial-gradient(circle, #3dd6ff55 0%, #3dd6ff00 65%)" }} />
+      {/* ventana de navegador de vidrio */}
+      <div style={{ position: "absolute", left: 120, top: 215, width: 470, height: 300, borderRadius: 26, background: "linear-gradient(135deg, #ffffff30, #ffffff0c)", border: "2px solid #ffffff66", boxShadow: "0 30px 60px #0009, inset 0 1px 0 #ffffff88", backdropFilter: "blur(6px)", rotate: "-6deg" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 18px" }}>
+          {["#ff5d5d", "#ffd166", "#45ff8a"].map((c) => (
+            <span key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c, display: "inline-block" }} />
+          ))}
+          <div style={{ marginLeft: 10, flex: 1, height: 34, borderRadius: 17, background: "#0b1020aa", border: "1px solid #ffffff44", display: "flex", alignItems: "center", padding: "0 14px", fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 20, color: "#bfeeff" }}>🔒 https://www</div>
+        </div>
       </div>
+      {/* globo encima, más chico */}
+      <div style={{ position: "absolute", left: 175, top: 215 }}>
+        <GloboRed r={200} rotY={2.1} arco="#3dd6ff" color="#7cf5c4" />
+      </div>
+      {/* chips flotantes */}
+      {[
+        ["</>", 92, 455, "#c084fc", -8],
+        ["🔗 link", 470, 600, "#3dd6ff", 6],
+        ["HTTP", 500, 235, "#45ff8a", 8],
+      ].map(([t, x, y, c, r]) => (
+        <div key={t as string} style={{ position: "absolute", left: x as number, top: y as number, rotate: `${r}deg`, fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 30, color: "#ffffff", background: `${c}33`, border: `3px solid ${c}`, borderRadius: 16, padding: "4px 16px", boxShadow: `0 0 24px ${c}88` }}>
+          {t}
+        </div>
+      ))}
+      {/* cursor */}
+      <svg width={70} height={80} viewBox="0 0 24 28" style={{ position: "absolute", left: 420, top: 470, filter: "drop-shadow(0 6px 4px #0008)" }}>
+        <path d="M 2 2 L 2 22 L 8 16 L 12 26 L 16 24 L 12 15 L 20 15 Z" fill="#ffffff" stroke="#070b18" strokeWidth={1.6} strokeLinejoin="round" />
+      </svg>
     </div>
     <div style={{ position: "absolute", left: 636, top: 0, width: 8, height: 720, background: "#070b18" }} />
     {/* títulos */}
@@ -2381,9 +2409,9 @@ export const MiniHistoria07D: React.FC = () => (
       </Nombre>
       <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 44, color: "#ffd166", marginTop: 8, textShadow: "0 4px 0 #000" }}>1969</div>
     </div>
-    <div style={{ position: "absolute", left: 760, top: 40 }}>
-      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 150, lineHeight: 0.9, color: "#45ff8a", letterSpacing: -5, WebkitTextStroke: "6px #0b1020", paintOrder: "stroke fill", textShadow: "0 0 50px #45ff8a77, 0 10px 0 rgba(0,0,0,0.55)" }}>WEB</div>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 44, color: "#45ff8a", marginTop: 8, textShadow: "0 4px 0 #000" }}>1991</div>
+    <div style={{ position: "absolute", left: 770, top: 34 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 160, lineHeight: 0.9, letterSpacing: -4, color: "transparent", backgroundImage: "linear-gradient(100deg, #3dd6ff 0%, #45ff8a 45%, #c084fc 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", filter: "drop-shadow(0 8px 0 #070b18) drop-shadow(0 0 26px #3dd6ffaa)" }}>WEB</div>
+      <div style={{ display: "inline-block", fontFamily: "'JetBrains Mono', monospace", fontWeight: 900, fontSize: 36, color: "#070b18", background: "linear-gradient(90deg, #3dd6ff, #45ff8a)", borderRadius: 12, padding: "0 14px", marginTop: 10, boxShadow: "0 0 24px #3dd6ff88" }}>1991</div>
     </div>
     {/* teclas LO */}
     <div style={{ position: "absolute", left: 70, top: 270, display: "flex", gap: 16 }}>
