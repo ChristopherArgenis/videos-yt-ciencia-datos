@@ -1,0 +1,180 @@
+{
+  "_nota": "Historia de la Computación #8, FINAL DE LA SERIE (PUA Unidad III: 3.3 Inteligencia Artificial, 3.5 Bases de datos y Big Data, 3.7 Ciencia de Datos). Regla: no responde el quiz del #7 y el quiz solo dice «Déjalo en los comentarios». IMÁGENES que mandó el dueño (cuadrícula de Gemini, recortada en public/historia/h08, con rótulo de IA): hollerith, turing, dartmouth, rosenblatt, codd, tukey, ajedrez, gpu, cientifico. VIDEOS OPCIONALES de Gemini (10 s, 16:9, sin texto, rótulo «Video generado con IA»): [CLIP 1: tabuladora de Hollerith] en el capítulo de Hollerith, [CLIP 2: jugada de ajedrez de 1997] en Deep Blue, [CLIP 3: alejamiento del científico de datos] en el cierre; si no llegan, se usa la imagen con acercamiento lento. 3D en UN solo momento: la red neuronal profunda de 2012 (RedNeuronal del kit), ~15 s. Perceptrón AND verificado en Python con la regla de Rosenblatt: empieza en 0 y termina en w1 = 2, w2 = 1, sesgo = −2.",
+  "id": "h08-ia-datos",
+  "titulo": "IA y Ciencia de Datos | Historia de la Computación #8",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#d9a45b",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "La promesa de 1958",
+      "pantalla": "Recorte de periódico dibujado (papiro): '8 de julio de 1958 · The New York Times'. Se resaltan palabras que aparecen una por una: CAMINAR · HABLAR · VER · ESCRIBIR · REPRODUCIRSE · SER CONSCIENTE. Debajo: 'la máquina: el Perceptrón'. Luego un contador de años que corre de 1958 a hoy, y la frase grande: 'no cambió la idea: cambiaron los DATOS'.",
+      "voz": {
+        "g1": "En mil novecientos cincuenta y ocho, un periódico de Nueva York anunció una máquina que, según ellos, pronto podría caminar, hablar, ver, escribir… y hasta ser consciente de sí misma.",
+        "g2": "Pasaron más de sesenta años para que algo se le pareciera un poco. La idea de la inteligencia artificial casi no cambió. Lo que cambió fueron los datos, y las máquinas para procesarlos."
+      },
+      "sub": {
+        "g1": "En 1958, un periódico de Nueva York anunció una máquina que, según ellos, pronto podría caminar, hablar, ver, escribir… y hasta ser consciente de sí misma.",
+        "g2": "Pasaron más de 60 años para que algo se le pareciera un poco. La idea de la IA casi no cambió. Lo que cambió fueron los datos, y las máquinas para procesarlos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie",
+      "pantalla": "Sello 'HISTORIA DE LA COMPUTACIÓN #8' con los 8 episodios; se ilumina 'IA y Ciencia de Datos' y una cinta 'FINAL'. Chip: 'PUA · Unidad III · temas 3.3, 3.5 y 3.7'.",
+      "voz": {
+        "s1": "Esto es Historia de la Computación, episodio ocho, el final de la serie: la inteligencia artificial y la ciencia de datos."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Recuerda",
+      "pantalla": "Tarjeta 'RECUERDA': los dos ríos de datos del episodio 7 (la Web y el IoT) que desembocan en una tabla enorme. Frase: '¿y qué hacemos con tantos datos?'.",
+      "voz": {
+        "r1": "En el episodio anterior vimos que la Web y el internet de las cosas producen más datos que nunca. Pero la historia de usar máquinas para entender datos empezó mucho antes."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "hollerith",
+      "capitulo": "1890: los datos en tarjetas",
+      "pantalla": "[IMAGEN o CLIP 1: hollerith] con 'Herman Hollerith · censo de EE. UU. · 1890'. Dos barras de tiempo: 'censo de 1880: casi 8 años de conteo a mano' (larga, sepia) vs 'censo de 1890: el total en semanas' (corta, verde). Una tarjeta perforada dibujada donde cada agujero es un dato: edad, sexo, ocupación. Chip final: 'su empresa terminó siendo parte de IBM'.",
+      "voz": {
+        "k1": "El hilo empieza en mil ochocientos noventa. Estados Unidos tenía un problema: contar a mano el censo anterior había tomado casi ocho años.",
+        "k2": "Herman Hollerith inventó una máquina que leía tarjetas perforadas: cada agujero era un dato de una persona, como su edad o su ocupación. Con ella, el total de población salió en semanas. Su empresa terminó siendo parte de IBM."
+      },
+      "sub": {
+        "k1": "El hilo empieza en 1890. Estados Unidos tenía un problema: contar a mano el censo anterior había tomado casi 8 años."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "ia",
+      "capitulo": "Nace la inteligencia artificial",
+      "pantalla": "1) [IMAGEN: turing] con 'Alan Turing · 1950'. Papiro: '«¿Pueden pensar las máquinas?»' y debajo el juego de la imitación dibujado: una persona escribe a dos cortinas; detrás de una hay una persona y detrás de la otra una computadora: '¿cuál es cuál?'. 2) [IMAGEN: dartmouth] con 'Dartmouth · verano de 1956'. Chip: 'John McCarthy le pone nombre: inteligencia artificial' (McCarthy ya salió en el #6). 3) [IMAGEN: rosenblatt] con 'Frank Rosenblatt · 1958 · el Perceptrón'. Diagrama simple: entradas → pesos → suma → ¿pasa el umbral? → sí/no. Chip: 'una cámara de 20 × 20 = 400 sensores'.",
+      "voz": {
+        "i1": "En mil novecientos cincuenta, Alan Turing hizo una pregunta: ¿pueden pensar las máquinas? Y propuso una prueba: si al platicar por escrito no puedes distinguir a la máquina de una persona, algo interesante está pasando.",
+        "i2": "En el verano de mil novecientos cincuenta y seis, un grupo de científicos se reunió en la universidad de Dartmouth. John McCarthy, el creador de LISP, le dio nombre al campo: inteligencia artificial.",
+        "i3": "Y en mil novecientos cincuenta y ocho, Frank Rosenblatt construyó el Perceptrón: la máquina del periódico. Recibía datos, los multiplicaba por unos pesos, los sumaba, y si pasaban de un umbral, respondía que sí."
+      },
+      "sub": {
+        "i1": "En 1950, Alan Turing preguntó: ¿pueden pensar las máquinas? Y propuso una prueba: si al platicar por escrito no distingues a la máquina de una persona, algo interesante está pasando.",
+        "i2": "En el verano de 1956, un grupo de científicos se reunió en Dartmouth. John McCarthy, el creador de LISP, le dio nombre al campo: inteligencia artificial.",
+        "i3": "En 1958, Frank Rosenblatt construyó el Perceptrón: la máquina del periódico. Multiplicaba los datos por pesos, los sumaba, y si pasaban un umbral, respondía que sí."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "maquina",
+      "capitulo": "Hazlo como la máquina: un perceptrón",
+      "pantalla": "Chip 'HAZLO COMO LA MÁQUINA'. La compuerta AND del episodio 4 como tabla: 0 0 → 0 · 0 1 → 0 · 1 0 → 0 · 1 1 → 1. Un perceptrón dibujado: x1 y x2 con pesos w1, w2 y un sesgo. Empieza con pesos 0; cada vez que se equivoca, ajusta los pesos (la tabla marca en rojo el error). Tras unas vueltas: w1 = 2, w2 = 1, sesgo = −2, y las cuatro filas en verde. Cuenta en pantalla: 2·1 + 1·1 − 2 = 1 > 0 → 1. Enlace: 'la misma idea, con cálculo: Cálculo Diferencial #12'.",
+      "voz": {
+        "m1": "Hazlo como la máquina. Recuerda la compuerta AND del episodio cuatro: solo da uno si las dos entradas son uno. ¿Puede un perceptrón aprenderla solo?",
+        "m2": "Empieza con todos los pesos en cero. Cada vez que se equivoca, sube o baja los pesos un poquito. Después de unas cuantas vueltas, llega a pesos que aciertan las cuatro filas.",
+        "m3": "Con uno y uno: dos más uno menos dos da uno, que pasa el umbral. Con cualquier otra combinación no pasa. Nadie le escribió la regla: la aprendió de los ejemplos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "inviernos",
+      "capitulo": "Los inviernos de la IA",
+      "pantalla": "Una gráfica de 'entusiasmo' (Ejemplo simplificado) que sube y baja con nieve en los valles: 1958 promesas → años 70 primer invierno (chip: 'un perceptrón simple no puede aprender ciertas tareas sencillas') → años 80 sistemas expertos (tarjeta: SI fiebre Y tos ENTONCES …, reglas escritas a mano) → finales de los 80 segundo invierno ('miles de reglas imposibles de mantener').",
+      "voz": {
+        "n1": "Pero las promesas fueron demasiado grandes. En mil novecientos sesenta y nueve se demostró que un perceptrón simple no puede aprender ciertas tareas muy sencillas. El dinero se fue, y llegó el primer invierno de la IA.",
+        "n2": "En los ochenta volvió con los sistemas expertos: miles de reglas escritas a mano por especialistas, del tipo si pasa esto, entonces haz aquello. Funcionaban, pero eran caros y frágiles, y llegó un segundo invierno."
+      },
+      "sub": {
+        "n1": "Pero las promesas fueron demasiado grandes. En 1969 se demostró que un perceptrón simple no puede aprender ciertas tareas muy sencillas. El dinero se fue, y llegó el primer invierno de la IA.",
+        "n2": "En los 80 volvió con los sistemas expertos: miles de reglas escritas a mano, del tipo «si pasa esto, haz aquello». Funcionaban, pero eran caros y frágiles, y llegó un segundo invierno."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "datos",
+      "capitulo": "Bases de datos y Big Data",
+      "pantalla": "1) [IMAGEN: codd] con 'Edgar F. Codd · IBM · 1970 · el modelo relacional'. Antes: cajones de archivos sueltos y desordenados; después: tablas con filas y columnas unidas por una columna en común. 2) Editor corto con SQL (rótulo 'Ejemplo simplificado'): SELECT equipo, AVG(goles) / FROM partidos / GROUP BY equipo; → aparece la tabla de resultado. Chip: 'SQL · años 70, IBM'. 3) Big Data: tres fichas, Volumen (un disco que crece hasta llenar la pantalla), Velocidad (datos llegando cada segundo), Variedad (texto, fotos, sensores, clics).",
+      "voz": {
+        "d1": "Mientras tanto, los datos necesitaban dónde vivir. En mil novecientos setenta, Edgar Codd, en IBM, propuso guardarlos en tablas relacionadas entre sí: el modelo relacional.",
+        "d2": "Para preguntarle cosas a esas tablas nació SQL. Este es el código: pides el promedio de goles de cada equipo, y la base de datos lo calcula sola, aunque tenga millones de filas.",
+        "d3": "Con internet llegó el Big Data: datos con tanto volumen, tanta velocidad y tanta variedad que ya no caben en una sola computadora."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "regreso",
+      "capitulo": "El regreso: aprendizaje profundo",
+      "pantalla": "1) [IMAGEN o CLIP 2: ajedrez] con 'mayo 1997 · Deep Blue vence al campeón mundial de ajedrez'. Chip: 'fuerza bruta: millones de jugadas por segundo'. 2) 3D (único momento): red neuronal profunda de varias capas (RedNeuronal del kit) que se enciende capa por capa, la cámara la recorre; texto 2D encima con tarjeta oscura: '2012 · redes profundas + GPUs + millones de fotos'. [IMAGEN: gpu] en una esquina como tarjeta: 'la tarjeta de los videojuegos, ahora entrena redes'. 3) Línea final: 2017 transformers → 2022 asistentes de lenguaje que conversan.",
+      "voz": {
+        "e1": "En mil novecientos noventa y siete, la computadora Deep Blue de IBM le ganó un match al campeón mundial de ajedrez. No pensaba como él: revisaba millones de jugadas por segundo.",
+        "e2": "El gran regreso llegó en dos mil doce. Una red neuronal profunda, muchas capas de perceptrones, aprendió a reconocer imágenes mucho mejor que todo lo anterior.",
+        "e3": "¿Qué cambió? Tres cosas: millones de fotos etiquetadas gracias a internet, tarjetas gráficas de videojuegos que hacen millones de cuentas a la vez, y mejores formas de entrenar.",
+        "e4": "En dos mil diecisiete apareció un nuevo diseño, el transformer, y en dos mil veintidós llegaron los asistentes que conversan contigo. La misma idea de mil novecientos cincuenta y ocho, con muchísimos más datos."
+      },
+      "sub": {
+        "e1": "En 1997, la computadora Deep Blue de IBM le ganó un match al campeón mundial de ajedrez. No pensaba como él: revisaba millones de jugadas por segundo.",
+        "e2": "El gran regreso llegó en 2012. Una red neuronal profunda, muchas capas de perceptrones, aprendió a reconocer imágenes mucho mejor que todo lo anterior.",
+        "e4": "En 2017 apareció un nuevo diseño, el transformer, y en 2022 llegaron los asistentes que conversan contigo. La misma idea de 1958, con muchísimos más datos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "ciencia",
+      "capitulo": "La ciencia de datos",
+      "pantalla": "1) [IMAGEN: tukey] con 'John Tukey · 1962 · El futuro del análisis de datos'. Chip curioso: 'también inventó la palabra «bit» (1947)' con un guiño al episodio 4. 2) La ecuación de fichas: Estadística + Cómputo + Datos = Ciencia de Datos. 3) El ciclo en un círculo que gira: Pregunta → Datos → Limpieza → Modelo → Comunicación → (vuelve a Pregunta). Debajo, mini iconos del canal: fútbol, cálculo.",
+      "voz": {
+        "c1": "En mil novecientos sesenta y dos, el estadístico John Tukey escribió que analizar datos debía ser una ciencia propia. Dato curioso: Tukey también inventó la palabra bit, la que vimos en el episodio cuatro.",
+        "c2": "Hoy a eso le llamamos ciencia de datos: estadística, más cómputo, más datos. Y siempre sigue el mismo ciclo: una pregunta, conseguir datos, limpiarlos, hacer un modelo, y comunicar lo que encontraste."
+      },
+      "sub": {
+        "c1": "En 1962, el estadístico John Tukey escribió que analizar datos debía ser una ciencia propia. Dato curioso: Tukey también inventó la palabra «bit», la que vimos en el episodio 4."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito vs. realidad",
+      "pantalla": "Sello 'MITO': 'La inteligencia artificial es algo nuevo'. REALIDAD: línea de tiempo con 1950 Turing · 1956 el nombre · 1958 Perceptrón · 1997 Deep Blue · 2012 redes profundas · 2017 transformer; una flecha: 'lo nuevo son los datos y la potencia'.",
+      "voz": {
+        "x1": "Un mito: que la inteligencia artificial es algo nuevo. El nombre tiene setenta años, y el perceptrón casi los mismos. Lo nuevo es la cantidad de datos y la potencia para procesarlos."
+      },
+      "sub": {
+        "x1": "Un mito: que la IA es algo nuevo. El nombre tiene 70 años, y el perceptrón casi los mismos. Lo nuevo es la cantidad de datos y la potencia para procesarlos."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "serie_final",
+      "capitulo": "La historia completa",
+      "pantalla": "La línea del tiempo de toda la serie se enciende de punta a punta, un punto por episodio: Anticitera y ábaco · Pascal y Leibniz · Babbage y Lovelace · Boole y binario · ENIAC y Von Neumann · el software · Internet · la IA. Al final, [IMAGEN o CLIP 3: cientifico] y la frase: 'el siguiente capítulo lo escribes tú'.",
+      "voz": {
+        "f1": "Y así se cierra la historia. Del mecanismo de Anticitera y el ábaco a Pascal y Babbage; de Boole y el binario a ENIAC; del software a internet, y de ahí a la inteligencia artificial.",
+        "f2": "Cada paso fue alguien que quiso contar, calcular o entender un poco mejor. El siguiente capítulo lo escribes tú."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Quiz y resumen",
+      "pantalla": "Tarjeta 'QUIZ': 'Con las compuertas del episodio 4: ¿cuál crees que un perceptrón simple NO puede aprender: AND, OR o XOR?' Debajo solo: 'Déjalo en los comentarios'. Luego 3 tarjetas de resumen: 1. IA: Turing (1950), Dartmouth (1956), el Perceptrón (1958), inviernos y regreso en 2012 · 2. Bases de datos: el modelo relacional (1970), SQL y el Big Data · 3. Ciencia de datos: de Hollerith (1890) y Tukey (1962) al ciclo de hoy.",
+      "voz": {
+        "w1": "El último quiz de la serie: con las compuertas del episodio cuatro, ¿cuál crees que un perceptrón simple no puede aprender: AND, OR, o XOR? Déjalo en los comentarios.",
+        "w2": "En resumen: la inteligencia artificial nació en los cincuenta, tuvo inviernos, y regresó cuando hubo datos y potencia. Las bases de datos y SQL ordenaron esos datos. Y la ciencia de datos los convierte en respuestas."
+      },
+      "pausa": 1.4
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "'GRACIAS POR RECORRER LA SERIE' con la lista de reproducción de los 8 episodios; luego el cierre estándar. Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "Gracias por recorrer conmigo la historia de la computación. Los ocho episodios están en la lista de reproducción.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "min": 20
+    }
+  ]
+}
