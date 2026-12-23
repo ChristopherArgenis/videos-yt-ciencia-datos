@@ -56,6 +56,7 @@ def materials():
     _glass('dc_glass_hero', (.008, .012, .020), lit=.90, bay=2.0, storey=4.5, band=.86)
     _emit('data_cyan', CYAN, 8.0); _emit('data_amber', AMBER, 6.0); _emit('data_mag', MAG, 6.0)
     _emit('data_link', (.10, .70, 1.0), 2.5); _emit('data_beam', (.55, .92, 1.0), 25.0); _emit('data_bit', (.6, .95, 1.0), 4.0)
+    _emit('data_rise', (.20, .75, 1.0), 3.0); _emit('data_node', (.55, .9, 1.0), 6.0); _emit('data_edge', (.15, .55, 1.0), 2.0)
 
 # ------------------------------------------------------------------ piezas
 def tower(b, c, x0, y0, x1, y1, h, glass, seed, props=True):
@@ -151,3 +152,25 @@ def build():
         x = r.uniform(-1400, 1400); y = r.uniform(1500, 2500); h = r.lognormal(math.log(70), .5); w = r.uniform(30, 70)
         F.box((x, y, 0), (x+w, y+w*r.uniform(.6, 1.4), h), 'dc_glass' if k % 2 else 'dc_glass_b')
     F.obj('dc_far', c)
+    fondo()
+
+# ------------------------------------------------------------------ fondo «de datos» (noche): columnas de bits que suben
+# desde la ciudad lejana y una constelación de red (grafo) en el cielo, en lugar del cielo de atardecer
+def fondo():
+    c = collection('dc_fondo'); r = rng('fondo'); hx, hy = HERO
+    cube = MB('bitf'); cube.box((-.5, -.5, -.5), (.5, .5, .5), 'data_rise'); me = cube.mesh('bitf')
+    M = []
+    for k in range(260):
+        x = r.uniform(-1700, 1700); y = r.uniform(1250, 2600); s = r.uniform(2.5, 5.0); top = r.uniform(150, 900); z = r.uniform(0, 40)
+        while z < top:
+            if r.random() < .8: M.append(T(x, y, z) @ S(s, s, s*r.uniform(.8, 2.5)))
+            z += s*r.uniform(1.6, 4.0)
+    instances('dc_rise', [me], M, c)
+    n = 340; u = r.normal(size=(n, 3)); u[:, 1] = np.abs(u[:, 1]) + .6; u[:, 2] = np.abs(u[:, 2]) + .15; u /= np.linalg.norm(u, axis=1, keepdims=True)
+    P = np.c_[hx + u[:, 0]*4200, hy + u[:, 1]*3600, 250 + u[:, 2]*3200]; G = MB('dc_red')
+    for i, p in enumerate(P):
+        G.cbox(p, (14, 14, 14), 'data_node', rot=r.uniform(0, 90))
+        d = np.linalg.norm(P - p, axis=1)
+        for j in np.argsort(d)[1:3]:
+            if j > i: G.beam(p, P[j], 2.2, 2.2, 'data_edge')
+    G.obj('dc_red', c)

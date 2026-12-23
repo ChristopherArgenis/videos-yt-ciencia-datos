@@ -43,18 +43,18 @@
  "lens": 27,
  "ease": true,
  "sun": {
-  "elevation": 1.5,
+  "elevation": 1.0,
   "shadow_direction": -96.0,
-  "strength": 1.5,
+  "strength": 0.25,
   "color": [
-   1.0,
-   0.62,
-   0.38
+   0.6,
+   0.8,
+   1.0
   ]
  },
  "sky": {
-  "strength": 0.06,
-  "saturation": 0.75
+  "strength": 0.012,
+  "saturation": 1.0
  },
  "sunmap": {
   "center": [
