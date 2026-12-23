@@ -2464,3 +2464,91 @@ export const MiniHistoria08: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+const P8 = "Poppins, 'Inter Simbolos'";
+const M8 = "'JetBrains Mono', monospace";
+const Rotulo8: React.FC<{ children: React.ReactNode; left?: number; right?: number; bottom?: number }> = ({ children, left, right, bottom = 92 }) => (
+  <div style={{ position: "absolute", left, right, bottom, fontFamily: M8, fontSize: 18, color: "#fff", background: "#000a", padding: "2px 10px", borderRadius: 6 }}>{children}</div>
+);
+const ChipSerie8: React.FC = () => (
+  <div style={{ position: "absolute", left: 50, bottom: 26, fontFamily: P8, fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>HISTORIA DE LA COMPUTACIÓN #8 · FINAL</div>
+);
+
+/** A · «LO PROMETIERON EN 1958»: el recorte de periódico contra la burbuja de chat de hoy. */
+export const MiniHistoria08A: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(circle at 78% 55%, #2b1a6e 0%, #0b0f2a 45%, #070b18 80%)" }}>
+    <div style={{ position: "absolute", left: 60, top: 40, fontFamily: P8, fontWeight: 900, fontSize: 112, lineHeight: 0.95, color: "#fff", textShadow: "0 8px 0 #000a", WebkitTextStroke: "3px #070b18" }}>
+      LO PROMETIERON
+      <br />
+      EN <span style={{ color: "#ffd166" }}>1958</span>
+    </div>
+    {/* recorte de periódico */}
+    <div style={{ position: "absolute", left: 70, top: 300, width: 560, padding: "20px 26px", background: "#efe2c2", rotate: "-5deg", boxShadow: "0 24px 50px #000c", clipPath: "polygon(0 3%, 4% 0, 30% 2%, 60% 0, 100% 2%, 98% 40%, 100% 100%, 70% 98%, 35% 100%, 0 97%)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontFamily: M8, fontSize: 18, color: "#3b2a14" }}>
+        <span>1958</span>
+        <span>NUEVA YORK</span>
+      </div>
+      <div style={{ height: 3, background: "#3b2a14", margin: "6px 0 10px" }} />
+      <div style={{ fontFamily: "serif", fontWeight: 700, fontSize: 34, lineHeight: 1.1, color: "#1d1407" }}>Una máquina que podrá…</div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+        {["CAMINAR", "HABLAR", "VER", "ESCRIBIR"].map((p, i) => (
+          <span key={p} style={{ fontFamily: P8, fontWeight: 900, fontSize: 30, color: "#1d3f9a", border: "4px solid #1d3f9a", borderRadius: 8, padding: "0 10px", rotate: `${i % 2 ? 2 : -2}deg` }}>{p}</span>
+        ))}
+      </div>
+    </div>
+    {/* flecha */}
+    <div style={{ position: "absolute", left: 640, top: 390, fontFamily: P8, fontWeight: 900, fontSize: 110, color: "#ffd166", textShadow: "0 0 30px #ffd16688" }}>→</div>
+    {/* teléfono con chat */}
+    <div style={{ position: "absolute", left: 800, top: 200, width: 380, height: 460, borderRadius: 48, background: "#0b1020", border: "8px solid #c084fc", boxShadow: "0 0 60px #c084fc88, 0 30px 60px #000c", rotate: "5deg", padding: "50px 22px" }}>
+      <div style={{ marginLeft: "auto", width: "fit-content", maxWidth: 260, background: "#3b5bdb", color: "#fff", fontFamily: P8, fontWeight: 700, fontSize: 26, padding: "10px 16px", borderRadius: "20px 20px 4px 20px" }}>¿Me explicas la IA?</div>
+      <div style={{ marginTop: 16, width: 280, background: "#1f2a48", color: "#fff", fontFamily: P8, fontWeight: 700, fontSize: 26, padding: "10px 16px", borderRadius: "20px 20px 20px 4px", border: "2px solid #45ff8a" }}>¡Claro! Todo empezó en 1958…</div>
+      <div style={{ marginTop: 16, width: 120, background: "#1f2a48", color: "#45ff8a", fontFamily: P8, fontWeight: 900, fontSize: 34, padding: "0 16px", borderRadius: 20 }}>• • •</div>
+    </div>
+    <ChipSerie8 />
+  </AbsoluteFill>
+);
+
+/** B · «¿IA NUEVA?» con sello de MITO sobre el ajedrez contra la máquina. */
+export const MiniHistoria08B: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+    <Img src={staticFile("historia/h08/fotograma-ajedrez.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% 50%", filter: "brightness(0.8) saturate(1.2)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b18f0 0%, #070b18c0 42%, #070b1800 75%)" }} />
+    <div style={{ position: "absolute", left: 60, top: 70, fontFamily: P8, fontWeight: 900, fontSize: 170, lineHeight: 0.92, color: "#fff", textShadow: "0 10px 0 #000a", WebkitTextStroke: "4px #070b18" }}>
+      ¿IA
+      <br />
+      <span style={{ color: "#3dd6ff" }}>NUEVA?</span>
+    </div>
+    <div style={{ position: "absolute", left: 120, top: 400, rotate: "-12deg", fontFamily: P8, fontWeight: 900, fontSize: 96, color: "#ff5d5d", border: "10px solid #ff5d5d", borderRadius: 20, padding: "0 30px", background: "#070b18aa", boxShadow: "0 0 30px #ff5d5d66", letterSpacing: 6 }}>MITO</div>
+    <div style={{ position: "absolute", left: 520, top: 440, rotate: "4deg", fontFamily: P8, fontWeight: 900, fontSize: 46, color: "#070b18", background: "#ffd166", border: "6px solid #070b18", borderRadius: 18, padding: "0 22px", boxShadow: "0 10px 0 rgba(0,0,0,0.5)" }}>tiene 70 años</div>
+    <Rotulo8 right={24} bottom={26}>Imagen de video generado con IA</Rotulo8>
+    <ChipSerie8 />
+  </AbsoluteFill>
+);
+
+/** C · «DE TARJETAS A LA IA»: la tarjeta perforada de 1890 se convierte en red neuronal. */
+export const MiniHistoria08C: React.FC = () => {
+  const hoyos = [2, 5, 9, 13, 16, 20, 23, 27, 31, 34, 38, 41, 45, 48, 52, 55, 59, 62, 66, 70];
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+      <Img src={staticFile("historia/h08/fotograma-cientifico.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.45) blur(2px)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #070b18ee 0%, #070b1855 45%, #070b18dd 100%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 30, textAlign: "center", whiteSpace: "nowrap", fontFamily: P8, fontWeight: 900, fontSize: 104, lineHeight: 1, color: "#fff", textShadow: "0 10px 0 #000a", WebkitTextStroke: "4px #070b18" }}>
+        DE <span style={{ color: "#d9a45b" }}>TARJETAS</span> A LA <span style={{ color: "#3dd6ff" }}>IA</span>
+      </div>
+      {/* tarjeta perforada */}
+      <div style={{ position: "absolute", left: 60, top: 250, width: 470, height: 270, background: "#f1e6cc", borderRadius: 10, rotate: "-6deg", boxShadow: "0 24px 50px #000c", clipPath: "polygon(0 14%, 7% 0, 100% 0, 100% 100%, 0 100%)" }}>
+        {hoyos.map((h, i) => (
+          <div key={i} style={{ position: "absolute", left: 34 + (h % 10) * 42, top: 46 + Math.floor(h / 10) * 28, width: 16, height: 22, background: "#2a1d0e", borderRadius: 3 }} />
+        ))}
+        <div style={{ position: "absolute", right: 18, bottom: 10, fontFamily: M8, fontWeight: 800, fontSize: 40, color: "#7a5527" }}>1890</div>
+      </div>
+      <div style={{ position: "absolute", left: 545, top: 330, fontFamily: P8, fontWeight: 900, fontSize: 110, color: "#ffd166", textShadow: "0 0 30px #ffd16699" }}>→</div>
+      <div style={{ position: "absolute", left: 690, top: 215, width: 560, height: 420, borderRadius: 30, background: "radial-gradient(circle, #5b2bd655 0%, #070b1800 70%)" }}>
+        <RedNeon capas={[4, 5, 5, 3]} w={540} h={380} />
+      </div>
+      <div style={{ position: "absolute", left: 1010, top: 600, fontFamily: M8, fontWeight: 800, fontSize: 40, color: "#3dd6ff" }}>HOY</div>
+      <Rotulo8 right={24} bottom={26}>Fondo: video generado con IA</Rotulo8>
+      <ChipSerie8 />
+    </AbsoluteFill>
+  );
+};
