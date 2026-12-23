@@ -2552,3 +2552,129 @@ export const MiniHistoria08C: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ── Variantes de la C (avance en el tiempo con objetos representativos) ──
+const HOYOS8 = [2, 5, 9, 13, 16, 20, 23, 27, 31, 34, 38, 41, 45, 48, 52, 55, 59, 62, 66, 70];
+const Tarjeta8: React.FC<{ w: number; h: number; rot?: number; año?: string }> = ({ w, h, rot = -6, año = "1890" }) => (
+  <div style={{ position: "relative", width: w, height: h, background: "#f1e6cc", borderRadius: 10, rotate: `${rot}deg`, boxShadow: "0 24px 50px #000c", clipPath: "polygon(0 14%, 7% 0, 100% 0, 100% 100%, 0 100%)" }}>
+    {HOYOS8.map((n, i) => (
+      <div key={i} style={{ position: "absolute", left: w * 0.07 + (n % 10) * (w * 0.089), top: h * 0.17 + Math.floor(n / 10) * (h * 0.104), width: w * 0.034, height: h * 0.081, background: "#2a1d0e", borderRadius: 3 }} />
+    ))}
+    {año && <div style={{ position: "absolute", right: 16, bottom: 8, fontFamily: M8, fontWeight: 800, fontSize: h * 0.15, color: "#7a5527" }}>{año}</div>}
+  </div>
+);
+const Titulo8: React.FC<{ size?: number; top?: number }> = ({ size = 104, top = 30 }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", whiteSpace: "nowrap", fontFamily: P8, fontWeight: 900, fontSize: size, lineHeight: 1, color: "#fff", textShadow: "0 10px 0 #000a", WebkitTextStroke: "4px #070b18" }}>
+    DE <span style={{ color: "#d9a45b" }}>TARJETAS</span> A LA <span style={{ color: "#3dd6ff" }}>IA</span>
+  </div>
+);
+const Año8: React.FC<{ children: React.ReactNode; color: string; left: number; top: number }> = ({ children, color, left, top }) => (
+  <div style={{ position: "absolute", left, top, translate: "-50% 0", fontFamily: M8, fontWeight: 900, fontSize: 44, color, background: "#070b18dd", border: `3px solid ${color}`, borderRadius: 14, padding: "0 16px", boxShadow: `0 0 20px ${color}66` }}>{children}</div>
+);
+
+/** C1 · tres paradas: tarjeta 1890 → Perceptrón 1958 → red neuronal hoy, sobre una línea del tiempo que se enciende. */
+export const MiniHistoria08C1: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", background: "linear-gradient(90deg, #2a1d0e 0%, #14102a 45%, #1d1460 75%, #0a0f2e 100%)" }}>
+    <Titulo8 />
+    {/* línea del tiempo */}
+    <div style={{ position: "absolute", left: 80, right: 80, top: 560, height: 12, borderRadius: 6, background: "linear-gradient(90deg, #d9a45b, #ffd166 50%, #3dd6ff)", boxShadow: "0 0 24px #ffd16688" }} />
+    {/* 1890: tarjeta */}
+    <div style={{ position: "absolute", left: 40, top: 230 }}>
+      <Tarjeta8 w={360} h={210} año="" />
+    </div>
+    {/* 1958: el Perceptrón (ilustración) */}
+    <div style={{ position: "absolute", left: 450, top: 175, width: 360, height: 300, padding: 12, background: "#f1e6cc", rotate: "3deg", boxShadow: "0 24px 50px #000c" }}>
+      <Img src={staticFile("historia/h08/rosenblatt.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "30% 50%", filter: "sepia(0.4)" }} />
+    </div>
+    {/* hoy: red */}
+    <div style={{ position: "absolute", left: 850, top: 165, width: 400, height: 340, borderRadius: 30, background: "radial-gradient(circle, #5b2bd666 0%, #070b1800 70%)" }}>
+      <RedNeon capas={[3, 5, 5, 2]} w={400} h={330} />
+    </div>
+    <div style={{ position: "absolute", left: 410, top: 300, fontFamily: P8, fontWeight: 900, fontSize: 70, color: "#ffd166" }}>›</div>
+    <div style={{ position: "absolute", left: 818, top: 300, fontFamily: P8, fontWeight: 900, fontSize: 70, color: "#ffd166" }}>›</div>
+    <Año8 color="#d9a45b" left={220} top={535}>1890</Año8>
+    <Año8 color="#ffd166" left={630} top={535}>1958</Año8>
+    <Año8 color="#3dd6ff" left={1050} top={535}>HOY</Año8>
+    <Rotulo8 right={24} bottom={26}>Ilustración generada con IA</Rotulo8>
+    <ChipSerie8 />
+  </AbsoluteFill>
+);
+
+/** C2 · la tarjeta se convierte en red: los agujeros de la derecha se vuelven neuronas encendidas. */
+export const MiniHistoria08C2: React.FC = () => {
+  const W = 1100;
+  const H = 400;
+  const cols = 14;
+  const filas = 5;
+  const corte = 6; // columnas de papel; el resto es red
+  const nodos: [number, number, number][] = [];
+  for (let c = corte; c < cols; c++) for (let f = 0; f < filas; f++) if ((c * 7 + f * 3) % 4 !== 0 || c === cols - 1) nodos.push([90 + c * 72, 70 + f * 66, c]);
+  const neon = (c: number) => ["#ffd166", "#ffd166", "#c084fc", "#c084fc", "#3dd6ff", "#3dd6ff", "#45ff8a", "#45ff8a"][c - corte];
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+      <Img src={staticFile("historia/h08/fotograma-cientifico.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.35) blur(3px)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 70% 60%, #5b2bd644 0%, #070b18cc 70%)" }} />
+      <Titulo8 />
+      <div style={{ position: "absolute", left: 90, top: 210, width: W, height: H, rotate: "-3deg" }}>
+        {/* papel que se deshace */}
+        <div style={{ position: "absolute", left: 0, top: 0, width: 90 + corte * 72 + 40, height: H, background: "#f1e6cc", boxShadow: "0 24px 50px #000c", clipPath: "polygon(0 12%, 6% 0, 100% 0, 88% 18%, 100% 35%, 86% 52%, 100% 70%, 90% 86%, 100% 100%, 0 100%)" }}>
+          {Array.from({ length: corte * filas }).map((_, i) => {
+            const c = Math.floor(i / filas);
+            const f = i % filas;
+            return (c * 5 + f * 3) % 3 === 0 ? null : <div key={i} style={{ position: "absolute", left: 80 + c * 72, top: 52 + f * 66, width: 22, height: 34, background: "#2a1d0e", borderRadius: 3 }} />;
+          })}
+          <div style={{ position: "absolute", left: 30, bottom: 14, fontFamily: M8, fontWeight: 900, fontSize: 48, color: "#7a5527" }}>1890</div>
+        </div>
+        {/* red que nace de los agujeros */}
+        <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "drop-shadow(0 0 10px #3dd6ffaa)" }}>
+          {nodos.flatMap(([x, y, c], i) =>
+            nodos
+              .filter(([, , c2]) => c2 === c + 1)
+              .map(([x2, y2], j) => <line key={`${i}-${j}`} x1={x} y1={y} x2={x2} y2={y2} stroke={neon(c)} strokeOpacity={(i + j) % 3 ? 0.25 : 0.8} strokeWidth={(i + j) % 3 ? 1.5 : 3} />),
+          )}
+          {nodos.map(([x, y, c], i) => (
+            <circle key={i} cx={x} cy={y} r={c === corte ? 11 : 15} fill="#0b1020" stroke={neon(c)} strokeWidth={5} />
+          ))}
+        </svg>
+        <div style={{ position: "absolute", left: 960, top: H + 10, fontFamily: M8, fontWeight: 900, fontSize: 48, color: "#3dd6ff", textShadow: "0 0 20px #3dd6ff" }}>HOY</div>
+      </div>
+      <Rotulo8 right={24} bottom={26}>Fondo: video generado con IA</Rotulo8>
+      <ChipSerie8 />
+    </AbsoluteFill>
+  );
+};
+
+/** C3 · pantalla partida en diagonal: la tabuladora de 1890 en sepia contra la ciudad de datos de hoy. */
+export const MiniHistoria08C3: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+    <div style={{ position: "absolute", inset: 0, clipPath: "polygon(0 0, 58% 0, 42% 100%, 0 100%)" }}>
+      <Img src={staticFile("historia/h08/hollerith.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "30% 50%", filter: "sepia(0.8) brightness(0.55)" }} />
+    </div>
+    <div style={{ position: "absolute", inset: 0, clipPath: "polygon(58% 0, 100% 0, 100% 100%, 42% 100%)" }}>
+      <Img src={staticFile("historia/h08/fotograma-cientifico.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.5) saturate(1.3)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 75% 60%, #5b2bd655 0%, #070b1800 60%)" }} />
+    </div>
+    {/* línea diagonal brillante */}
+    <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+      <line x1={742} y1={0} x2={538} y2={720} stroke="#070b18" strokeWidth={30} />
+      <line x1={742} y1={0} x2={538} y2={720} stroke="url(#g8)" strokeWidth={12} style={{ filter: "drop-shadow(0 0 12px #ffd166)" }} />
+      <defs>
+        <linearGradient id="g8" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d9a45b" />
+          <stop offset="0.5" stopColor="#ffd166" />
+          <stop offset="1" stopColor="#3dd6ff" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <Titulo8 size={100} />
+    <div style={{ position: "absolute", left: 60, top: 230 }}>
+      <Tarjeta8 w={420} h={240} />
+    </div>
+    <div style={{ position: "absolute", left: 760, top: 190 }}>
+      <RedNeon capas={[4, 5, 5, 3]} w={480} h={360} />
+    </div>
+    <Año8 color="#3dd6ff" left={1010} top={560}>HOY</Año8>
+    <Rotulo8 left={24} bottom={92}>Imágenes generadas con IA</Rotulo8>
+    <ChipSerie8 />
+  </AbsoluteFill>
+);
