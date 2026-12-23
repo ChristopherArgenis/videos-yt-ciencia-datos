@@ -3,7 +3,7 @@ import { OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion"
 import { Card, Stage, Sticker, Words } from "../kit/kit";
 import { leerGuion, VideoLargo, type EscenaProps } from "../kit/largo";
 import { Aparece, Chip } from "../kit/futbol";
-import { CierreCurso, Nota, RetoResumen } from "../kit/curso";
+import { CierreCurso, RetoResumen } from "../kit/curso";
 import { Col, Epoca, Papiro, Retrato, SEPIA, SerieHistoria, TEMAS_HISTORIA, TINTA } from "../kit/historia";
 import { Lienzo } from "../kit/three/Lienzo";
 import { camaraEn } from "../kit/three/Camara";
@@ -631,7 +631,7 @@ const Regreso: React.FC<EscenaProps> = ({ lineas }) => {
           )}
         </div>
 
-        <Nota>Animación simplificada</Nota>
+        <div style={{ position: "absolute", right: 64, bottom: 172, fontFamily: MONO, fontSize: 22, color: C.dim }}>Animación simplificada</div>
       </>
     );
   }
