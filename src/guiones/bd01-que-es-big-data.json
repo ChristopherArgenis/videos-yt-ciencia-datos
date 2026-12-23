@@ -1,0 +1,141 @@
+{
+  "_nota": "Big Data #1 (PUA Datos Masivos, Unidad I: 1.1 Economía de los datos, 1.2 Industria 4.0, 1.3 Sectores pioneros). Serie en series/bigdata.md. FUENTES: Domo «Data Never Sleeps 12.0» (dic. 2024): 5.9 millones de búsquedas en Google y 251 millones de correos por minuto. IDC vía Statista (2025): 2 ZB creados en 2010 y ~149 ZB estimados en 2024. The Economist, 6 de mayo de 2017, «The world's most valuable resource is no longer oil, but data». Industrie 4.0: Kagermann, Lukas y Wahlster, VDI nachrichten (1 de abril de 2011) y Hannover Messe 2011. CERN: más de 115 PB nuevos escritos en cinta en 2018 (CERN Data Centre, informe 2018). Walmart: «más de 2.5 petabytes cada hora» de transacciones, estimación de McAfee y Brynjolfsson, Harvard Business Review, oct. 2012. Cuenta verificada en Python: 149 ZB / 1 TB = 149 mil millones de discos; entre 8.1 mil millones de personas = 18.4 discos por persona. 3D: globo de datos (gancho), escalera de unidades (escala), fábrica con sensores (Industria 4.0) con <Lienzo cine>; sello con el clip de Blender de la ciudad de datos.",
+  "id": "bd01-que-es-big-data",
+  "titulo": "Qué es Big Data y por qué mueve el mundo | Big Data #1",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#38c8ff",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Un minuto en internet",
+      "pantalla": "3D con look de cine: la Tierra de noche girando despacio; de cada ciudad salen puntos de luz hacia el espacio. Arriba, un reloj de 60 segundos que corre. Dos contadores 2D que suben al ritmo del reloj: «búsquedas en Google: 5 900 000» y «correos enviados: 251 000 000». Fuente: Domo, Data Never Sleeps 12.0 (2024). Al final, la pregunta grande: «¿quién guarda todo esto… y para qué?».",
+      "voz": {
+        "g1": "En un solo minuto, el mundo hace casi seis millones de búsquedas en Google y envía doscientos cincuenta y un millones de correos.",
+        "g2": "Y mañana, otra vez. Y pasado mañana, otra vez. ¿Quién guarda todo eso? ¿Y por qué hay empresas que lo consideran más valioso que el petróleo?"
+      },
+      "sub": {
+        "g1": "En un solo minuto, el mundo hace casi 6 millones de búsquedas en Google y envía 251 millones de correos.",
+        "g2": "Y mañana, otra vez. Y pasado mañana, otra vez. ¿Quién guarda todo eso? ¿Y por qué hay empresas que lo consideran más valioso que el petróleo?"
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "serie",
+      "pantalla": "Clip de Blender: la ciudad de datos de noche (acercamiento a la torre núcleo). Encima, el sello «BIG DATA #1» y la lista de 10 episodios con el #1 encendido: «Qué es Big Data». Chip: «PUA Datos Masivos · Unidad I · temas 1.1 a 1.3».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio uno. Hoy: qué son los datos masivos y por qué se volvieron el motor de la economía."
+      },
+      "pausa": 0.6
+    },
+    {
+      "id": "escala",
+      "capitulo": "¿Qué tan grande es «grande»?",
+      "pantalla": "3D: una escalera de cubos que crece hacia el cielo; cada escalón es mil veces el anterior y se rotula en 2D: byte (una letra), kilobyte (una página), megabyte (una canción), gigabyte (una película), terabyte (un disco duro), petabyte, exabyte, zettabyte. La cámara sube hasta el zettabyte. Luego una gráfica 2D de barras: 2010 → 2 ZB, 2024 → 149 ZB (estimación). Fuente: IDC vía Statista (2025). Al final, una fila de discos duros que se multiplica hasta llenar el planeta: «149 mil millones de discos de 1 TB = 18 por persona».",
+      "voz": {
+        "e1": "Para entender el tamaño, hay que subir una escalera. Un byte es una letra. Mil bytes, una página. Un millón, una canción. Mil millones, una película.",
+        "e2": "Y así, de mil en mil, llegamos al zettabyte: un uno con veintiún ceros. En dos mil diez, el mundo creó unos dos zettabytes de datos. En dos mil veinticuatro, se estima que ciento cuarenta y nueve.",
+        "e3": "Eso equivale a ciento cuarenta y nueve mil millones de discos duros de un terabyte. Unos dieciocho discos llenos por cada persona del planeta, en un solo año."
+      },
+      "sub": {
+        "e1": "Para entender el tamaño, hay que subir una escalera. 1 byte es una letra. 1 000 bytes, una página. 1 millón, una canción. 1 000 millones, una película.",
+        "e2": "Y así, de 1 000 en 1 000, llegamos al zettabyte: un 1 con 21 ceros. En 2010, el mundo creó unos 2 zettabytes de datos. En 2024, se estima que 149.",
+        "e3": "Eso equivale a 149 mil millones de discos duros de 1 TB. Unos 18 discos llenos por cada persona del planeta, en un solo año."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "economia",
+      "capitulo": "1.1 La economía de los datos",
+      "pantalla": "Una cadena 2D que se arma de izquierda a derecha: DATO («compraste pan a las 8:00») → INFORMACIÓN («el pan se vende más temprano») → CONOCIMIENTO («la gente compra pan antes del trabajo») → DECISIÓN («hornear a las 6:00») → VALOR (moneda). Chip «Ejemplo simplificado». Después, una tarjeta: «Servicio gratis = pagas con datos» con íconos de buscador, mapa y red social. Cita: The Economist, 6 de mayo de 2017: «El recurso más valioso del mundo ya no es el petróleo, sino los datos».",
+      "voz": {
+        "c1": "Un dato solo no vale casi nada. Que compraste pan a las ocho de la mañana no le dice mucho a nadie.",
+        "c2": "Pero junta miles de compras y aparece información: el pan se vende temprano. De ahí sale una decisión: hornear antes. Y esa decisión se convierte en dinero. Esa cadena, del dato a la decisión, es la economía de los datos.",
+        "c3": "Por eso tantos servicios son gratis: el buscador, el mapa, la red social. Pagas con tus datos. En dos mil diecisiete, la revista The Economist lo resumió así: el recurso más valioso del mundo ya no es el petróleo, sino los datos."
+      },
+      "sub": {
+        "c1": "Un dato solo no vale casi nada. Que compraste pan a las 8 de la mañana no le dice mucho a nadie.",
+        "c2": "Pero junta miles de compras y aparece información: el pan se vende temprano. De ahí sale una decisión: hornear antes. Y esa decisión se convierte en dinero. Esa cadena, del dato a la decisión, es la economía de los datos.",
+        "c3": "Por eso tantos servicios son gratis: el buscador, el mapa, la red social. Pagas con tus datos. En 2017, la revista The Economist lo resumió así: el recurso más valioso del mundo ya no es el petróleo, sino los datos."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito: «los datos son el nuevo petróleo»",
+      "pantalla": "Pantalla partida 2D: a la izquierda un barril de petróleo, a la derecha un cubo de datos. Tres filas que se comparan una por una: «se gasta al usarlo» ✔ / ✘ · «se puede copiar» ✘ / ✔ · «vale sin refinar» ✘ / ✘. Sello final: «MEDIO CIERTO». Frase: «el valor está en refinarlos: analizarlos».",
+      "voz": {
+        "m1": "Pero ojo, la frase es solo medio cierta. El petróleo se gasta al usarlo. Un dato no: se puede usar mil veces y copiar sin costo.",
+        "m2": "En lo que sí se parecen es en que ninguno vale mucho en bruto. El petróleo hay que refinarlo. Los datos hay que analizarlos. De eso trata esta serie."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "industria",
+      "capitulo": "1.2 Industria 4.0",
+      "pantalla": "3D con look de cine: una fábrica moderna en penumbra; brazos robóticos, una banda transportadora y sensores que parpadean; de cada máquina suben hilos de luz hacia una nube. Arriba, línea del tiempo 2D de cuatro revoluciones: 1.ª vapor (siglo XVIII) · 2.ª electricidad y producción en serie (siglo XIX) · 3.ª electrónica y automatización (siglo XX) · 4.ª máquinas conectadas (2011, «Industrie 4.0», Hannover Messe). Fuente: Kagermann, Lukas y Wahlster, VDI nachrichten, 2011. Después, cinco chips que se encienden sobre la fábrica: Sensores (IoT) · Nube · Inteligencia artificial · Robots · Gemelo digital.",
+      "voz": {
+        "i1": "Los datos también cambiaron las fábricas. Primero llegó la máquina de vapor, luego la electricidad, después la automatización con computadoras.",
+        "i2": "En dos mil once, en una feria de Alemania, se le puso nombre a la cuarta revolución: Industria cuatro punto cero. La idea es que las máquinas estén conectadas y hablen entre sí.",
+        "i3": "Cada motor tiene sensores que miden temperatura, vibración y velocidad, muchas veces por segundo. Todo eso se manda a la nube, una inteligencia artificial lo analiza, y hasta se construye un gemelo digital: una copia virtual de la fábrica para probar cambios sin detener nada."
+      },
+      "sub": {
+        "i1": "Los datos también cambiaron las fábricas. Primero llegó la máquina de vapor, luego la electricidad, después la automatización con computadoras.",
+        "i2": "En 2011, en una feria de Alemania, se le puso nombre a la cuarta revolución: Industria 4.0. La idea es que las máquinas estén conectadas y hablen entre sí.",
+        "i3": "Cada motor tiene sensores que miden temperatura, vibración y velocidad, muchas veces por segundo. Todo eso se manda a la nube, una IA lo analiza, y hasta se construye un gemelo digital: una copia virtual de la fábrica para probar cambios sin detener nada."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "sectores",
+      "capitulo": "1.3 Sectores pioneros",
+      "pantalla": "Cuatro tarjetas 2D que entran una tras otra sobre fondo de la ciudad de datos desenfocada. CIENCIA: «CERN: más de 115 PB nuevos en 2018» (fuente: CERN Data Centre). COMERCIO: «Walmart: más de 2.5 PB por hora (estimación)» (fuente: McAfee y Brynjolfsson, Harvard Business Review, 2012). INTERNET: «Google: 5.9 millones de búsquedas por minuto» (Domo, 2024). FINANZAS: «cada compra con tarjeta se revisa contra fraude en milisegundos» (sin cifra). Al final, las cuatro tarjetas se unen con líneas: «los primeros en no caber en una sola computadora».",
+      "voz": {
+        "p1": "¿Quiénes se toparon primero con este problema? La ciencia, por ejemplo. El laboratorio de física CERN, en Suiza, guardó en dos mil dieciocho más de ciento quince petabytes nuevos.",
+        "p2": "El comercio también. Un estudio de Harvard estimó en dos mil doce que Walmart recogía más de dos punto cinco petabytes cada hora de sus ventas.",
+        "p3": "Y claro, los buscadores y los bancos: cada compra con tarjeta se revisa contra fraude en milésimas de segundo. Todos tuvieron el mismo problema: sus datos ya no cabían en una sola computadora. Ahí nació el Big Data."
+      },
+      "sub": {
+        "p1": "¿Quiénes se toparon primero con este problema? La ciencia, por ejemplo. El laboratorio de física CERN, en Suiza, guardó en 2018 más de 115 petabytes nuevos.",
+        "p2": "El comercio también. Un estudio de Harvard estimó en 2012 que Walmart recogía más de 2.5 petabytes cada hora de sus ventas.",
+        "p3": "Y claro, los buscadores y los bancos: cada compra con tarjeta se revisa contra fraude en milésimas de segundo. Todos tuvieron el mismo problema: sus datos ya no cabían en una sola computadora. Ahí nació el Big Data."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "retos",
+      "capitulo": "Problemas y oportunidades",
+      "pantalla": "Dos columnas 2D. PROBLEMAS (rojo tenue): Privacidad · Pocas empresas con muchos datos · Sesgos · Datos basura. OPORTUNIDADES (cian): una tiendita de barrio con una gráfica de ventas por hora que le dice cuándo resurtir (chip «Ejemplo simplificado»), un hospital que predice cuántas camas necesitará, una ciudad que ajusta semáforos según el tráfico.",
+      "voz": {
+        "r1": "Claro, también hay problemas. ¿Quién es dueño de tus datos? ¿Qué pasa si pocas empresas tienen casi todos? ¿Y si los datos vienen sucios o con sesgos?",
+        "r2": "Pero también hay oportunidades en todas partes: una tienda que sabe cuándo resurtir, un hospital que anticipa cuántas camas va a necesitar, una ciudad que ajusta sus semáforos según el tráfico. Encontrar esas oportunidades es el trabajo de quien sabe de datos."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Tarjeta RETO: «¿Cuántos datos crees que generas tú en un día? Piensa en fotos, mensajes, mapas, videos…». Debajo, «Déjalo en los comentarios». Luego RESUMEN con 3 ideas: 1) el mundo crea zettabytes de datos cada año · 2) el valor está en la cadena dato → decisión · 3) Industria 4.0 = máquinas que generan y comparten datos.",
+      "voz": {
+        "q1": "Un reto para ti: ¿cuántos datos crees que generas en un día? Piensa en fotos, mensajes, mapas y videos. Déjalo en los comentarios.",
+        "q2": "En resumen: el mundo crea zettabytes de datos cada año, el valor está en convertirlos en decisiones, y con la Industria cuatro punto cero hasta las máquinas producen datos sin parar."
+      },
+      "sub": {
+        "q1": "Un reto para ti: ¿cuántos datos crees que generas en un día? Piensa en fotos, mensajes, mapas y videos. Déjalo en los comentarios.",
+        "q2": "En resumen: el mundo crea zettabytes de datos cada año, el valor está en convertirlos en decisiones, y con la Industria 4.0 hasta las máquinas producen datos sin parar."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Cierre de la serie: «Próximo: Big Data #2 · De los archivos al data lake», con la ciudad de datos de fondo. Luego el cierre estándar: «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo».",
+      "voz": {
+        "x1": "En el próximo episodio vamos a ver cómo se guardaban los datos antes, desde los archiveros hasta los lagos de datos.",
+        "x2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "pausa": 1.5
+    }
+  ]
+}
