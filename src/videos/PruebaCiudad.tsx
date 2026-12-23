@@ -25,7 +25,7 @@ export const PruebaCiudad: React.FC = () => (
         </Aparece>
       ))}
     </div>
-    <div style={{ position: "absolute", right: 40, bottom: 28, fontFamily: MONO, fontSize: 22, color: "rgba(255,255,255,.7)" }}>
+    <div style={{ position: "absolute", right: 40, bottom: 28, fontFamily: MONO, fontSize: 22, color: "rgba(255,255,255,.85)", background: "rgba(0,0,0,.6)", padding: "6px 14px", borderRadius: 8 }}>
       Escena 3D renderizada con Blender
     </div>
   </AbsoluteFill>

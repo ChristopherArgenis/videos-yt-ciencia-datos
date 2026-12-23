@@ -2,7 +2,7 @@
 
 Títulos: «Tema | Big Data #N», máximo 60 caracteres (verificar con `scripts/titulo.py`).
 Lista de reproducción: «Big Data: de los datos masivos a las decisiones».
-**Estado: PROPUESTA, en espera de aprobación del dueño.**
+**Estado: APROBADO, en espera de aprobación del dueño.**
 
 ## Decisión: 10 episodios de 5–6 min (~55 min en total)
 El PUA tiene 5 unidades (32 h) y unos 40 temas. Si se agrupan por **idea**, salen 10 episodios cortos, en la media del
