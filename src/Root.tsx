@@ -1,3 +1,4 @@
+import { PruebaCine, PruebaCineSin } from "./videos/PruebaCine";
 import { Composition, Folder, Still } from "remotion";
 import { FPS, H, W } from "./kit/theme";
 import { planificar } from "./kit/largo";
@@ -285,6 +286,8 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
+      <Composition id="PruebaCine" component={PruebaCine} durationInFrames={180} fps={FPS} width={W} height={H} />
+      <Composition id="PruebaCineSin" component={PruebaCineSin} durationInFrames={180} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Especiales">
       <Composition

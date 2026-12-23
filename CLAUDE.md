@@ -28,8 +28,14 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
   (maniquí sin rostro, poses y `caminar`), `Camara.ts` (`camaraEn` por claves, `orbita`, `temblor`), `Fisica.ts`
   (fórmulas cerradas: cada cuadro se renderiza suelto), `Escenario.tsx` (`Multitud`, `Sala`, `Puerta`, `Reflector`),
   `Espacio.tsx` (`azar` mulberry32, estrellas, planetas, galaxia, `RedNeuronal`). Prueba: composición `PruebaKit3D`.
-- Usarlo cuando el 3D explique mejor que el 2D (máquinas, personas, objetos, espacio). Números, fórmulas,
+- **Usar el 3D a menudo** (el dueño cambió la regla: ya no «poco»): en cada video, siempre que una escena gane con
+  profundidad, luz o escala (superficies, campos, máquinas, lugares, objetos, datos en el espacio). Números, fórmulas,
   gráficas y textos siguen en 2D encima; texto sobre 3D con tarjeta o degradado oscuro detrás.
+- **Look de cine** (skill `threejs-cinematic-scenes`, MIT, ver `experimentos/isla-flotante/`): `<Lienzo cine>` o
+  `cine={{ exposicion, rayos, sol, franjas, fundido, ... }}` en `src/kit/three/Cine.tsx` (bloom, rayos de sol, Hable,
+  grade cálido/frío, viñeta, grano, franjas 21:9 opcionales) y `bruma={{ color, densidad }}`. Usarlo por defecto en
+  escenas 3D nuevas. La escena va en lineal: un `ShaderMaterial` propio debe dar colores con `pow(c, 2.2)`.
+  Prueba antes/después: composiciones `PruebaCine` / `PruebaCineSin`.
 - WebGL por software (`swangle` en `remotion.config.ts`): ~1 cuadro/s en 1920×1080. Un solo `Lienzo` por
   escena (cada lienzo extra casi duplica el tiempo).
 - **Render de un video con 3D:** `bash scripts/render_partes.sh <Comp> out/<Comp>.mp4 [partes]` (partes sin

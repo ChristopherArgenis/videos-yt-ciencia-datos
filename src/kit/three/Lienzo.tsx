@@ -5,6 +5,7 @@ import { getInputProps, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { V3 } from "./Humanoide";
+import { Cine, type CineOpciones } from "./Cine";
 
 export type Camara = { pos: V3; mira: V3; fov?: number };
 
@@ -56,12 +57,18 @@ export const Lienzo: React.FC<{
   fondo?: string;
   luz?: { pos: V3; color?: string; intensidad?: number };
   ambiente?: number;
+  /** Look de cine (skill threejs-cinematic-scenes): `true` o ajustes. Ver `Cine.tsx`. */
+  cine?: boolean | CineOpciones;
+  /** Bruma de distancia (niebla exponencial) del color dado. */
+  bruma?: { color: string; densidad: number };
   children: React.ReactNode;
 }> = ({
   cam,
   fondo = "#e9e3da",
   luz = { pos: [2.5, 4.5, 3] },
   ambiente = 0.55,
+  cine,
+  bruma,
   children,
 }) => {
   // Toma el tamaño de la composición: 1920×1080 en los videos largos (en el repo de Shorts era 1080×1920 fijo).
@@ -81,6 +88,8 @@ export const Lienzo: React.FC<{
     <Rig cam={cam} />
     <Ambiente intensidad={ambiente} />
     <color attach="background" args={[fondo]} />
+    {bruma && <fogExp2 attach="fog" args={[bruma.color, bruma.densidad]} />}
+    {cine && <Cine opciones={cine === true ? {} : cine} solPorDefecto={luz.pos} />}
     <hemisphereLight args={["#fff8ee", "#b9a58f", 0.45]} />
     <directionalLight
       castShadow
