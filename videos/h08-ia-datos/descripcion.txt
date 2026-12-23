@@ -18,7 +18,7 @@ Capítulos:
 05:21 Quiz y resumen
 05:48 Cierre
 
-💻 El código (una consulta SQL: promedio de goles por equipo) aparece en el video en el 03:08.
+💻 El código (una consulta SQL: promedio de goles por equipo) aparece en el video en el 03:09.
 🧩 Quiz: con las compuertas del episodio 4, ¿cuál crees que un perceptrón simple no puede aprender: AND, OR o XOR? Déjalo en los comentarios.
 
 Fuentes: Oficina del Censo de EE. UU., historia de la tabuladora de Hollerith (censos de 1880 y 1890); A. M. Turing, Computing Machinery and Intelligence (1950); J. McCarthy y otros, propuesta del Dartmouth Summer Research Project on Artificial Intelligence (1955); F. Rosenblatt, The Perceptron (1958) y nota de The New York Times del 8 de julio de 1958; M. Minsky y S. Papert, Perceptrons (1969); E. F. Codd, A Relational Model of Data for Large Shared Data Banks (1970); IBM, Deep Blue (1997); A. Krizhevsky, I. Sutskever y G. Hinton, ImageNet Classification with Deep Convolutional Neural Networks (2012); A. Vaswani y otros, Attention Is All You Need (2017); J. W. Tukey, The Future of Data Analysis (1962). Las imágenes de personajes y objetos son ilustraciones generadas con IA, no fotografías, y los clips de la tabuladora, el ajedrez y el escritorio son videos generados con IA; la red neuronal, las gráficas y la tabla de goles son animaciones y ejemplos simplificados.
