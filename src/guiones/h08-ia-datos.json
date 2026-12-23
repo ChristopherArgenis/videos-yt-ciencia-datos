@@ -2,7 +2,7 @@
   "_nota": "Historia de la Computación #8, FINAL DE LA SERIE (PUA Unidad III: 3.3 Inteligencia Artificial, 3.5 Bases de datos y Big Data, 3.7 Ciencia de Datos). Regla: no responde el quiz del #7 y el quiz solo dice «Déjalo en los comentarios». IMÁGENES que mandó el dueño (cuadrícula de Gemini, recortada en public/historia/h08, con rótulo de IA): hollerith, turing, dartmouth, rosenblatt, codd, tukey, ajedrez, gpu, cientifico. VIDEOS OPCIONALES de Gemini (10 s, 16:9, sin texto, rótulo «Video generado con IA»): [CLIP 1: tabuladora de Hollerith] en el capítulo de Hollerith, [CLIP 2: jugada de ajedrez de 1997] en Deep Blue, [CLIP 3: alejamiento del científico de datos] en el cierre; si no llegan, se usa la imagen con acercamiento lento. 3D en UN solo momento: la red neuronal profunda de 2012 (RedNeuronal del kit), ~15 s. Perceptrón AND verificado en Python con la regla de Rosenblatt: empieza en 0 y termina en w1 = 2, w2 = 1, sesgo = −2.",
   "id": "h08-ia-datos",
   "titulo": "IA y Ciencia de Datos | Historia de la Computación #8",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#d9a45b",

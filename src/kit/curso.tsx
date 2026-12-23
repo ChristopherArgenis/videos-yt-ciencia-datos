@@ -383,7 +383,7 @@ export const RetoResumen: React.FC<{ reto: React.ReactNode; ideas: string[]; atR
 };
 
 /** Cierre del episodio: próximo tema mientras habla de él; luego el cierre del canal. */
-export const CierreCurso: React.FC<EscenaProps & { n: number; titulo: string; sub: string }> = ({ n, titulo, sub, ...props }) => {
+export const CierreCurso: React.FC<EscenaProps & { n: number; titulo: string; sub: string; etiqueta?: string }> = ({ n, titulo, sub, etiqueta, ...props }) => {
   const [, z2] = props.lineas;
   return (
     <>
@@ -391,7 +391,7 @@ export const CierreCurso: React.FC<EscenaProps & { n: number; titulo: string; su
         <AbsoluteFill style={{ padding: "150px 120px 230px 120px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
           <Aparece at={0}>
             <Chip bg={C.blue} color={C.ink}>
-              PRÓXIMO EPISODIO · #{n}
+              {etiqueta ?? `PRÓXIMO EPISODIO · #${n}`}
             </Chip>
           </Aparece>
           <Words text={titulo} size={110} align="left" accent={C.blue} delay={6} />
