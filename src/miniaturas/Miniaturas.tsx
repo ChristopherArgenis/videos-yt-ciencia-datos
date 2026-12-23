@@ -2429,3 +2429,38 @@ export const MiniHistoria07D: React.FC = () => (
     <div style={{ position: "absolute", left: 400, bottom: 4, fontFamily: "monospace", fontSize: 13, color: "#ffffffaa" }}>Ilustración generada con IA</div>
   </AbsoluteFill>
 );
+
+/** Red neuronal en SVG con brillo neón (miniatura del #8). */
+const RedNeon: React.FC<{ capas: number[]; w: number; h: number }> = ({ capas, w, h }) => {
+  const pts = capas.map((n, c) => Array.from({ length: n }).map((_, i) => [40 + (c / (capas.length - 1)) * (w - 80), h / 2 + (i - (n - 1) / 2) * (h / (Math.max(...capas) + 0.5))]));
+  const col = ["#3dd6ff", "#c084fc", "#ffd166", "#c084fc", "#45ff8a"];
+  return (
+    <svg width={w} height={h} style={{ filter: "drop-shadow(0 0 10px #3dd6ffaa)" }}>
+      {pts.slice(0, -1).flatMap((capa, c) => capa.flatMap((a, i) => pts[c + 1].map((b, j) => <line key={`${c}-${i}-${j}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={col[c]} strokeOpacity={(i + j) % 3 === 0 ? 0.85 : 0.25} strokeWidth={(i + j) % 3 === 0 ? 3 : 1.5} />)))}
+      {pts.flatMap((capa, c) => capa.map(([x, y], i) => <circle key={`n${c}-${i}`} cx={x} cy={y} r={15} fill="#0b1020" stroke={col[c]} strokeWidth={5} />))}
+    </svg>
+  );
+};
+
+/** Historia #8: «IA DE 1958» · el Perceptrón en sepia contra la red neón de hoy. */
+export const MiniHistoria08: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#070b18" }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: 640, height: 720, overflow: "hidden" }}>
+      <Img src={staticFile("historia/h08/rosenblatt.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 50%", filter: "sepia(0.7) brightness(0.55)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #070b1800 55%, #070b18 100%), linear-gradient(180deg, #070b1800 45%, #070b18dd 100%)" }} />
+    </div>
+    <div style={{ position: "absolute", left: 560, top: 0, width: 720, height: 720, background: "radial-gradient(circle at 60% 55%, #5b2bd6aa 0%, #1d146066 40%, #070b1800 75%)" }} />
+    <div style={{ position: "absolute", left: 640, top: 250 }}>
+      <RedNeon capas={[4, 6, 6, 6, 3]} w={600} h={430} />
+    </div>
+    <div style={{ position: "absolute", left: 56, top: 40, display: "flex", alignItems: "baseline", gap: 30 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 250, lineHeight: 0.9, color: "#ffffff", textShadow: "0 10px 0 #000a, 0 0 40px #3dd6ff88", WebkitTextStroke: "4px #070b18" }}>IA</div>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 150, lineHeight: 0.9, color: "#ffd166", textShadow: "0 10px 0 #000a", WebkitTextStroke: "4px #070b18" }}>DE 1958</div>
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 300, rotate: "-4deg", fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 900, fontSize: 44, color: "#ffffff", background: "#ff5d5d", border: "6px solid #070b18", borderRadius: 18, padding: "0 22px", boxShadow: "0 10px 0 rgba(0,0,0,0.5)" }}>¿por qué tardó tanto?</div>
+    <div style={{ position: "absolute", left: 24, bottom: 92, fontFamily: "'JetBrains Mono', monospace", fontSize: 18, color: "#fff", background: "#000a", padding: "2px 10px", borderRadius: 6 }}>Ilustración generada con IA</div>
+    <div style={{ position: "absolute", left: 50, bottom: 26 }}>
+      <div style={{ fontFamily: "Poppins, 'Inter Simbolos'", fontWeight: 800, fontSize: 30, color: "#070b18", background: "#d9a45b", borderRadius: 14, padding: "4px 22px" }}>HISTORIA DE LA COMPUTACIÓN #8 · FINAL</div>
+    </div>
+  </AbsoluteFill>
+);

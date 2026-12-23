@@ -151,7 +151,8 @@ Código solo en pantalla, corto (#4, #6, #8).
 - **Hazlo como la máquina:** un perceptrón que aprende la compuerta AND (enlaza con el #4 y con Cálculo #12).
 - **Mito:** "La IA es nueva."
 - **Cierre de la serie:** la línea del tiempo completa se enciende de punta a punta.
-- **Quiz final** (respuesta fijada en comentarios).
+- **Quiz final:** ¿qué compuerta no puede aprender un perceptrón simple: AND, OR o XOR? (no se responde).
+- **Estado:** ✅ hecho (6:08, `out/H08-IA-Datos.mp4`). Guion: `src/guiones/h08-ia-datos.json`. Ilustraciones con IA en `public/historia/h08/` y 3 clips de video con IA (Hollerith, ajedrez, científico de datos) en `public/historia/h08/clips/`, con rótulo.
 
 ## Enlaces entre videos
 - Pantalla final: episodio anterior + lista. Tarjeta del "Recuerda" al episodio anterior.

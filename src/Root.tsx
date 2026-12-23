@@ -34,6 +34,7 @@ import {
   MiniHistoria06,
   MiniHistoria07,
   MiniHistoria07A,
+  MiniHistoria08,
   MiniHistoria07B,
   MiniHistoria07C,
   MiniHistoria07D,
@@ -480,6 +481,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-H07-Internet-B" component={MiniHistoria07B} width={MINI_W} height={MINI_H} />
       <Still id="Mini-H07-Internet-C" component={MiniHistoria07C} width={MINI_W} height={MINI_H} />
       <Still id="Mini-H07-Internet-D" component={MiniHistoria07D} width={MINI_W} height={MINI_H} />
+      <Still id="Mini-H08-IA-Datos" component={MiniHistoria08} width={MINI_W} height={MINI_H} />
     </Folder>
   </>
 );

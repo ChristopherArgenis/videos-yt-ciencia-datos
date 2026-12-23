@@ -1,0 +1,32 @@
+Historia de la inteligencia artificial y la ciencia de datos explicada: de las tarjetas perforadas de Hollerith y el Perceptrón de 1958 al aprendizaje profundo, las bases de datos, SQL y el Big Data.
+Episodio final de Historia de la Computación: por qué la IA tiene 70 años y despegó hasta hoy, y cómo nació la ciencia de datos.
+
+Episodio 8 y final de "Historia de la Computación", una serie que sigue el temario de la materia Historia e Impacto de la Computación (Unidad III, temas 3.3, 3.5 y 3.7). En 1958 un periódico prometió una máquina que pronto podría caminar, hablar, ver y escribir. Recorremos el censo de 1890 con las tarjetas de Herman Hollerith, la pregunta de Alan Turing (1950), el taller de Dartmouth donde nació el nombre "inteligencia artificial" (1956) y el Perceptrón de Frank Rosenblatt, con un ejemplo paso a paso de cómo aprende la compuerta AND. Después, los inviernos de la IA, el modelo relacional de Edgar F. Codd (1970), SQL y el Big Data; el regreso con Deep Blue (1997), las redes profundas de 2012, las tarjetas gráficas, el transformer (2017) y los asistentes que conversan (2022). Cerramos con John Tukey, que en 1962 pidió que analizar datos fuera una ciencia, y con el ciclo de la ciencia de datos: pregunta, datos, limpieza, modelo y comunicación.
+
+Capítulos:
+00:00 La promesa de 1958
+00:33 Recuerda
+00:45 1890: los datos en tarjetas
+01:11 Nace la inteligencia artificial
+01:53 Hazlo como la máquina: un perceptrón
+02:26 Los inviernos de la IA
+02:56 Bases de datos y Big Data
+03:30 El regreso: aprendizaje profundo
+04:19 La ciencia de datos
+04:47 Mito vs. realidad
+05:01 La historia completa
+05:21 Quiz y resumen
+05:48 Cierre
+
+💻 El código (una consulta SQL: promedio de goles por equipo) aparece en el video en el 03:08.
+🧩 Quiz: con las compuertas del episodio 4, ¿cuál crees que un perceptrón simple no puede aprender: AND, OR o XOR? Déjalo en los comentarios.
+
+Fuentes: Oficina del Censo de EE. UU., historia de la tabuladora de Hollerith (censos de 1880 y 1890); A. M. Turing, Computing Machinery and Intelligence (1950); J. McCarthy y otros, propuesta del Dartmouth Summer Research Project on Artificial Intelligence (1955); F. Rosenblatt, The Perceptron (1958) y nota de The New York Times del 8 de julio de 1958; M. Minsky y S. Papert, Perceptrons (1969); E. F. Codd, A Relational Model of Data for Large Shared Data Banks (1970); IBM, Deep Blue (1997); A. Krizhevsky, I. Sutskever y G. Hinton, ImageNet Classification with Deep Convolutional Neural Networks (2012); A. Vaswani y otros, Attention Is All You Need (2017); J. W. Tukey, The Future of Data Analysis (1962). Las imágenes de personajes y objetos son ilustraciones generadas con IA, no fotografías, y los clips de la tabuladora, el ajedrez y el escritorio son videos generados con IA; la red neuronal, las gráficas y la tabla de goles son animaciones y ejemplos simplificados.
+
+Episodio anterior: La revolución de Internet | Historia de la Computación #7
+Serie completa: lista de reproducción "Historia de la Computación".
+
+Suscríbete a @UniversoCienciaDatos para más historia, matemáticas y ciencia de datos.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#historiadelacomputacion #inteligenciaartificial #cienciadedatos #machinelearning #computacion

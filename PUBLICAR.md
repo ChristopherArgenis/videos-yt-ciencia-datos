@@ -390,3 +390,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **Comentario fijado:** 🧩 Quiz: mandas un correo desde la app de correo de tu celular, sin abrir el navegador. ¿Usaste Internet, la Web, o las dos? Déjalo en los comentarios 👇
 **Pantalla final:** episodio 6 + lista de la serie.
 
+
+### H08 · IA y Ciencia de Datos (6:08) · final de la serie
+**Título:** IA y Ciencia de Datos | Historia de la Computación #8 (53)
+**Alternativas:** La historia de la IA | Historia de la Computación #8 (52)
+**Miniatura:** `Mini-H08-IA-Datos` → "IA DE 1958" gigante sobre el Perceptrón en sepia, contra una red neuronal neón; chip "¿por qué tardó tanto?" y "HISTORIA DE LA COMPUTACIÓN #8 · FINAL".
+**Voz:** alex_nicola · 3D solo en la red profunda de 2012 · Ilustraciones con IA (cuadrícula del dueño) y 3 clips de video con IA de Gemini (tabuladora de Hollerith, ajedrez 1997, científico de datos frente a la ciudad), sin audio y con rótulo «Video generado con IA».
+**Descripción:** `videos/h08-ia-datos/descripcion.txt` (sin código; remite al minuto de la consulta SQL).
+**#:** #historiadelacomputacion #inteligenciaartificial #cienciadedatos #machinelearning #computacion
+**Comentario fijado:** 🧩 Quiz final: con las compuertas del episodio 4, ¿cuál crees que un perceptrón simple NO puede aprender: AND, OR o XOR? Déjalo en los comentarios 👇 Y gracias por recorrer la serie completa: ¿qué tema te gustaría ver después?
+**Pantalla final:** episodio 7 + lista de la serie.
