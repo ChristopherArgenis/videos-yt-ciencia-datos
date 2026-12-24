@@ -400,3 +400,15 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #historiadelacomputacion #inteligenciaartificial #cienciadedatos #machinelearning #computacion
 **Comentario fijado:** 🧩 Quiz final: con las compuertas del episodio 4, ¿cuál crees que un perceptrón simple NO puede aprender: AND, OR o XOR? Déjalo en los comentarios 👇 Y gracias por recorrer la serie completa: ¿qué tema te gustaría ver después?
 **Pantalla final:** episodio 7 + lista de la serie.
+
+## Serie Big Data (materia Datos Masivos) · plan en `series/bigdata.md`
+
+### BD01 · Qué es Big Data (4:17)
+**Título:** Qué es Big Data y por qué mueve el mundo | Big Data #1 (54)
+**Alternativas:** Qué es Big Data | Big Data #1 (29) · Big Data explicado fácil | Big Data #1 (38)
+**Miniatura:** `Mini-BD01-Que-Es-Big-Data` → ciudad de datos de Blender + «149 ZB» gigante en cian + «en 1 año» en amarillo + chip «BIG DATA #1»
+**Voz:** alex_nicola · 3D con look de cine: Tierra de noche (gancho), escalera de unidades byte→zettabyte, fábrica 4.0 con gemelo digital · Sello y fondos con la ciudad de datos renderizada en Blender (rótulo en pantalla).
+**Descripción:** `videos/bd01-que-es-big-data/descripcion.txt` (sin código; este episodio no lleva código).
+**#:** #bigdata #datosmasivos #cienciadedatos #industria40 #datos
+**Comentario fijado:** 🧩 Reto: ¿cuántos datos crees que generas tú en un día? Piensa en fotos, mensajes, mapas y videos. Déjalo en los comentarios 👇
+**Pantalla final:** Historia de la Computación #8 (IA y Ciencia de Datos) + lista «Big Data». Historia #8 enlaza a este episodio.
