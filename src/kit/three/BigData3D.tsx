@@ -184,10 +184,44 @@ export const EscaleraDatos: React.FC<{ encendidos: number; s: number }> = ({ enc
 
 // ───────────── Fábrica 4.0 ─────────────
 
-const Brazo: React.FC<{ pos: [number, number, number]; s: number; fase: number; color?: string }> = ({ pos, s, fase, color = "#ff8a3d" }) => {
-  const g = Math.sin(s * 0.9 + fase) * 0.9;
-  const h = -0.6 + Math.sin(s * 1.3 + fase) * 0.35;
-  const c = 1.2 + Math.sin(s * 1.7 + fase) * 0.4;
+// Banda: una caja pasa por cada punto cada 1/(CAJAS·VEL_BANDA) s. Todo lo que se mueve en la fábrica
+// sigue ese mismo ritmo (coherencia: nada se mueve "porque sí").
+const LARGO_BANDA = 9;
+const CAJAS = 7;
+const VEL_BANDA = 0.12; // vueltas por segundo
+/** Fase de la caja más cercana al punto x de la banda: 0 = la caja está justo ahí (−0.5…0.5). */
+const faseCaja = (s: number, x: number) => {
+  const u = (x + LARGO_BANDA / 2) / LARGO_BANDA;
+  const q = (s * VEL_BANDA - u) * CAJAS + 0.5;
+  return q - Math.floor(q) - 0.5;
+};
+
+/** Cinemática inversa de 2 segmentos (codo arriba): ángulos medidos desde la vertical, hacia +x. */
+const ik = (x: number, y: number, l1: number, l2: number) => {
+  const d = Math.min(l1 + l2 - 1e-3, Math.hypot(x, y));
+  const cb = (d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2);
+  const t2 = Math.acos(Math.max(-1, Math.min(1, cb)));
+  const phi = Math.atan2(y, x);
+  const a1 = phi + Math.atan2(l2 * Math.sin(t2), l1 + l2 * Math.cos(t2));
+  const a2 = a1 - t2;
+  return [Math.PI / 2 - a1, Math.PI / 2 - a2] as const;
+};
+
+/** Brazo que trabaja en ciclo: baja a sellar cada caja justo cuando pasa debajo, y vuelve a reposo. */
+const Brazo: React.FC<{ pos: [number, number, number]; s: number; color?: string }> = ({ pos, s, color = "#ff8a3d" }) => {
+  // mira hacia la banda (z = 0)
+  const g = pos[2] > 0 ? Math.PI / 2 : -Math.PI / 2;
+  const q = faseCaja(s, pos[0]);
+  const k0 = Math.max(0, 1 - Math.abs(q) / 0.3);
+  const k = k0 * k0 * (3 - 2 * k0);
+  const dz = Math.abs(pos[2]);
+  // reposo (arriba, recogido) → contacto (punta sobre la caja)
+  const tx = 0.45 + (dz - 0.45) * k;
+  const ty = 1.35 + (0.66 - 1.35) * k;
+  const [th1, th2] = ik(tx, ty, 1.1, 0.95);
+  const h = -th1;
+  const c = -(th2 - th1);
+  const chispa = k > 0.85 ? (k - 0.85) / 0.15 : 0;
   const metal = <meshStandardMaterial color={color} roughness={0.35} metalness={0.5} />;
   return (
     <group position={pos}>
@@ -211,8 +245,8 @@ const Brazo: React.FC<{ pos: [number, number, number]; s: number; fase: number; 
               {metal}
             </mesh>
             <mesh position={[0, 0.95, 0]}>
-              <sphereGeometry args={[0.07, 12, 10]} />
-              <meshBasicMaterial color={[4, 2.2, 0.8]} toneMapped={false} />
+              <sphereGeometry args={[0.07 + 0.05 * chispa, 12, 10]} />
+              <meshBasicMaterial color={[1 + 5 * chispa, 0.8 + 3 * chispa, 0.4 + 1.5 * chispa]} toneMapped={false} />
             </mesh>
           </group>
         </group>
@@ -222,7 +256,7 @@ const Brazo: React.FC<{ pos: [number, number, number]; s: number; fase: number; 
 };
 
 const Maquina: React.FC<{ pos: [number, number, number]; s: number; fase: number; tam?: [number, number, number] }> = ({ pos, s, fase, tam = [1.2, 1.0, 1.0] }) => {
-  const parpadeo = (k: number) => (Math.sin(s * 6 + fase + k * 2.1) > 0.2 ? 1 : 0.15);
+  const parpadeo = (k: number) => (Math.abs(faseCaja(s, pos[0] + k * 0.3)) < 0.12 ? 1 : 0.15);
   return (
     <group position={pos}>
       <mesh castShadow receiveShadow position={[0, tam[1] / 2, 0]}>
@@ -244,7 +278,7 @@ const Maquina: React.FC<{ pos: [number, number, number]; s: number; fase: number
 };
 
 /** Banda transportadora a lo largo de x con cajas que avanzan. */
-const Banda: React.FC<{ s: number; largo?: number }> = ({ s, largo = 9 }) => (
+const Banda: React.FC<{ s: number; largo?: number }> = ({ s, largo = LARGO_BANDA }) => (
   <group position={[0, 0, 0]}>
     <mesh receiveShadow castShadow position={[0, 0.45, 0]}>
       <boxGeometry args={[largo, 0.1, 0.8]} />
@@ -256,8 +290,8 @@ const Banda: React.FC<{ s: number; largo?: number }> = ({ s, largo = 9 }) => (
         <meshStandardMaterial color="#c9a227" roughness={0.4} metalness={0.5} />
       </mesh>
     ))}
-    {Array.from({ length: 7 }).map((_, i) => {
-      const x = ((((s * 0.45 + i / 7) % 1) + 1) % 1) * largo - largo / 2;
+    {Array.from({ length: CAJAS }).map((_, i) => {
+      const x = ((((s * VEL_BANDA + i / CAJAS) % 1) + 1) % 1) * largo - largo / 2;
       return (
         <mesh key={i} castShadow position={[x, 0.68, 0]}>
           <boxGeometry args={[0.38, 0.32, 0.38]} />
@@ -376,7 +410,7 @@ export const Fabrica: React.FC<{ s: number; datos: number; gemelo: number }> = (
         <Maquina key={i} pos={m} s={s} fase={i * 1.7} tam={i === 3 ? [1.0, 1.6, 1.0] : [1.3, 1.0, 1.0]} />
       ))}
       {brazos.map((b, i) => (
-        <Brazo key={i} pos={b} s={s} fase={i * 1.3} />
+        <Brazo key={i} pos={b} s={s} />
       ))}
       {/* columnas y lámparas del techo */}
       {[-5, 5].map((x) =>

@@ -125,6 +125,9 @@ def main():
     json.dump(dur, open(dur_path, "w"), indent=1, ensure_ascii=False)
     total = sum(dur[video].values())
     print(f"Voz total: {total / 60:.1f} min ({len(frases)} frases)")
+    # Tiempos por palabra para los subtítulos karaoke.
+    import karaoke
+    karaoke.main(video)
 
 
 if __name__ == "__main__":

@@ -64,6 +64,16 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
   `src/kit/historia.tsx`, que pone el rótulo «Retrato ilustrado con IA», y la descripción lo aclara.
 
 ## Formato del video largo
+- **Desde Big Data #2, todo guion nuevo lleva `"fondo": "rejilla"` y `"karaoke": true`** (pedido del dueño):
+  - Rejilla: piso de cuadrícula en perspectiva que avanza hacia la cámara, con brillo en el horizonte (`Rejilla` de
+    `src/kit/kit.tsx`), del color de `acento` (azul/cian del canal). Fondo de las escenas 2D.
+  - Karaoke: la palabra que dice Alex se ilumina con el acento; lo ya dicho en blanco, lo que falta en gris.
+    Tiempos por palabra en `src/karaoke.json`, que `make_voice.py` genera solo (o `python3 scripts/karaoke.py <video>`).
+  - Los videos ya publicados no se cambian.
+- **Coherencia de las escenas** (pedido del dueño): todo lo que se mueve tiene una razón y un ritmo. Máquinas, robots,
+  luces y partículas siguen un ciclo de trabajo sistemático y sincronizado con lo que pasa en la escena (p. ej. los
+  brazos de la fábrica bajan a sellar cada caja justo cuando pasa, al ritmo de la banda; los LED parpadean con cada
+  caja). Nada de senos al azar ni movimientos "por llenar". Revisar esto en los fotogramas antes del render.
 - 1920×1080, 30 fps. **Duración media: ~5 min** (rango permitido 3–10). Subtítulos en pantalla. Capítulos claros.
 - Medir la duración con la voz real (`make_voice.py` + `capitulos.py`): Alex habla más rápido que la estimación.
 - Cifras: Alex las dice con letra (`voz`); el subtítulo las muestra con números (`sub`).

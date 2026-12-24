@@ -9,8 +9,9 @@ import {
 } from "remotion";
 import { Audio } from "@remotion/media";
 import duracionesJson from "../voz-duraciones.json";
+import karaokeJson from "../karaoke.json";
 import tiempos from "./tiempos.json";
-import { Bg, Handle, Sfx, Stage, useIn, Words } from "./kit";
+import { Bg, Handle, Rejilla, Sfx, Stage, useIn, Words } from "./kit";
 import { C, FONT, MONO } from "./theme";
 
 // Motor de videos largos.
@@ -41,6 +42,10 @@ export type Guion = {
   musica: string;
   acento?: string;
   subtitulos?: boolean;
+  /** Subtítulos karaoke: la palabra que dice Alex se ilumina con el acento (tiempos de scripts/karaoke.py). */
+  karaoke?: boolean;
+  /** Fondo de las escenas 2D: "puntos" (el de siempre) o "rejilla" (piso de cuadrícula en perspectiva que avanza). */
+  fondo?: "puntos" | "rejilla";
   escenas: EscenaGuion[];
 };
 
@@ -54,6 +59,8 @@ export type LineaPlan = {
   frames: number;
   /** true si ya existe el audio de Alex (si no, la duración es estimada). */
   real: boolean;
+  /** [inicio, fin] en segundos de cada palabra del subtítulo (karaoke), si existen. */
+  palabras?: [number, number][];
 };
 
 export type EscenaPlan = {
@@ -67,6 +74,7 @@ export type EscenaPlan = {
 export type Plan = { escenas: EscenaPlan[]; total: number; vozCompleta: boolean };
 
 const duraciones = duracionesJson as Record<string, Record<string, number>>;
+const karaokeT = karaokeJson as unknown as Record<string, Record<string, [number, number][]>>;
 
 const segAFrames = (s: number) => Math.ceil(s * tiempos.fps);
 
@@ -88,7 +96,10 @@ export const planificar = (g: Guion): Plan => {
       const real = dur[id] !== undefined;
       if (!real) vozCompleta = false;
       const frames = segAFrames(real ? dur[id] : estimar(e.voz[id]));
-      const l: LineaPlan = { id, texto: e.voz[id], subtitulo: e.sub?.[id] ?? e.voz[id], at: t, frames, real };
+      const subtitulo = e.sub?.[id] ?? e.voz[id];
+      const pal = karaokeT[g.id]?.[id];
+      const palabras = real && pal && pal.length === subtitulo.split(/\s+/).filter(Boolean).length ? pal : undefined;
+      const l: LineaPlan = { id, texto: e.voz[id], subtitulo, at: t, frames, real, palabras };
       t += frames + (i < ids.length - 1 ? segAFrames(tiempos.entre) : 0);
       return l;
     });
@@ -179,15 +190,44 @@ const trozos = (texto: string, max = 8) => {
   return out;
 };
 
-const Subtitulos: React.FC<{ plan: Plan }> = ({ plan }) => {
+const estiloSub: React.CSSProperties = {
+  maxWidth: 1500,
+  textAlign: "center",
+  fontFamily: FONT,
+  fontWeight: 800,
+  fontSize: 46,
+  lineHeight: 1.2,
+  color: "#ffffff",
+  WebkitTextStroke: "8px #000000",
+  paintOrder: "stroke fill",
+};
+
+const Subtitulos: React.FC<{ plan: Plan; karaoke?: boolean; acento: string }> = ({ plan, karaoke, acento }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   let texto = "";
+  let kar: { ps: string[]; t: [number, number][]; s: number } | null = null;
   for (const e of plan.escenas) {
     if (frame < e.from || frame >= e.from + e.frames) continue;
     for (const l of e.lineas) {
       const a = e.from + l.at;
       if (frame < a || frame >= a + l.frames) continue;
       const partes = trozos(l.subtitulo);
+      if (karaoke && l.palabras) {
+        // el trozo es el de la palabra que suena (o la última que sonó)
+        const s = (frame - a) / fps;
+        let i0 = 0;
+        for (const p of partes) {
+          const n = p.split(/\s+/).filter(Boolean).length;
+          const fin = l.palabras[i0 + n - 1][1];
+          if (s < fin + 0.05 || i0 + n >= l.palabras.length) {
+            kar = { ps: p.split(/\s+/).filter(Boolean), t: l.palabras.slice(i0, i0 + n), s };
+            break;
+          }
+          i0 += n;
+        }
+        continue;
+      }
       const total = partes.reduce((s, p) => s + p.length, 0);
       let acc = 0;
       for (const p of partes) {
@@ -199,33 +239,34 @@ const Subtitulos: React.FC<{ plan: Plan }> = ({ plan }) => {
       }
     }
   }
-  if (!texto) return null;
+  if (!texto && !kar) return null;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 58,
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: 1500,
-          textAlign: "center",
-          fontFamily: FONT,
-          fontWeight: 800,
-          fontSize: 46,
-          lineHeight: 1.2,
-          color: "#ffffff",
-          WebkitTextStroke: "8px #000000",
-          paintOrder: "stroke fill",
-        }}
-      >
-        {texto}
-      </div>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 58, display: "flex", justifyContent: "center" }}>
+      {kar ? (
+        <div style={estiloSub}>
+          {kar.ps.map((p, i) => {
+            const [t0, t1] = kar!.t[i];
+            const ahora = kar!.s >= t0 && kar!.s < t1 + 0.04;
+            const dicha = kar!.s >= t1 + 0.04;
+            return (
+              <React.Fragment key={i}>
+                <span
+                  style={{
+                    margin: "0 0.13em",
+                    color: ahora ? acento : dicha ? "#ffffff" : "#9aa3c2",
+                    display: "inline-block",
+                    scale: ahora ? "1.08" : "1",
+                  }}
+                >
+                  {p}
+                </span>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      ) : (
+        <div style={estiloSub}>{texto}</div>
+      )}
     </div>
   );
 };
@@ -376,7 +417,7 @@ export const VideoLargo: React.FC<{
   const acento = guion.acento ?? C.blue;
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
-      <Bg accent={acento} />
+      {guion.fondo === "rejilla" ? <Rejilla accent={acento} /> : <Bg accent={acento} />}
       {plan.escenas.map((e) => {
         const Comp = escenas[e.id];
         if (!Comp) throw new Error(`Falta el componente de la escena "${e.id}" en ${guion.id}`);
@@ -391,7 +432,7 @@ export const VideoLargo: React.FC<{
       {extra}
       <Handle />
       <BarraCapitulos plan={plan} acento={acento} />
-      {guion.subtitulos !== false && <Subtitulos plan={plan} />}
+      {guion.subtitulos !== false && <Subtitulos plan={plan} karaoke={guion.karaoke} acento={acento} />}
       <Narracion id={guion.id} plan={plan} />
       <MusicaFondo src={guion.musica} plan={plan} />
     </AbsoluteFill>

@@ -48,6 +48,51 @@ export const Bg: React.FC<{ accent?: string }> = ({ accent = C.blue }) => {
   );
 };
 
+/**
+ * Fondo "rejilla": piso de cuadrícula en perspectiva que avanza hacia la cámara,
+ * con brillo en el horizonte (look tech / videojuego). Color = acento del video.
+ */
+export const Rejilla: React.FC<{ accent?: string; horizonte?: number; vel?: number }> = ({
+  accent = C.blue,
+  horizonte = 0.5,
+  vel = 1.6,
+}) => {
+  const frame = useCurrentFrame();
+  const paso = 70;
+  const y = `${horizonte * 100}%`;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#03060f", overflow: "hidden" }}>
+      {/* cielo: oscuro arriba, se tiñe del acento hacia el horizonte */}
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, #03060f 0%, #050a1a ${horizonte * 55}%, ${accent}38 ${horizonte * 100}%, #03060f ${horizonte * 100 + 0.2}%)` }} />
+      {/* piso en perspectiva */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: y, bottom: 0, perspective: 700, perspectiveOrigin: "50% 0%" }}>
+        <div
+          style={{
+            position: "absolute",
+            left: "-150%",
+            width: "400%",
+            top: 0,
+            height: 2600,
+            transformOrigin: "50% 0%",
+            transform: "rotateX(76deg)",
+            backgroundImage: `linear-gradient(${accent} 2px, transparent 2px), linear-gradient(90deg, ${accent} 2px, transparent 2px)`,
+            backgroundSize: `${paso}px ${paso}px`,
+            backgroundPosition: `50% ${(frame * vel) % paso}px`,
+            opacity: 0.55,
+            maskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 100%)",
+            WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 100%)",
+          }}
+        />
+      </div>
+      {/* brillo del horizonte */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: `calc(${y} - 160px)`, height: 320, background: `radial-gradient(ellipse 55% 50% at 50% 50%, ${accent}66 0%, ${accent}22 40%, transparent 72%)` }} />
+      <div style={{ position: "absolute", left: "8%", right: "8%", top: `calc(${y} - 1px)`, height: 3, background: `linear-gradient(90deg, transparent, ${accent}, #ffffff, ${accent}, transparent)`, boxShadow: `0 0 24px ${accent}, 0 0 60px ${accent}` }} />
+      {/* velo para que el texto encima se lea */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, #03060f66 0%, transparent 80%)" }} />
+    </AbsoluteFill>
+  );
+};
+
 /** Nombre del canal, discreto, arriba a la derecha. */
 export const Handle: React.FC = () => (
   <div
