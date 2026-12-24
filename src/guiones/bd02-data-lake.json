@@ -1,0 +1,117 @@
+{
+  "id": "bd02-data-lake",
+  "titulo": "De los archivos al data lake | Big Data #2",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Una tonelada por 5 megas",
+      "pantalla": "3D con look de cine: el disco IBM 350 (RAMAC) de 1956 reconstruido: una pila de 50 platos que gira y un brazo lector que salta de pista en pista con un ritmo fijo (busca, lee, vuelve). Rótulos 2D: «1956 · 5 millones de caracteres ≈ 3.75 MB · casi 1 tonelada». Luego entra junto a él una microSD diminuta: «hoy: 1 TB · menos de 1 g». Pregunta final: «¿cómo pasamos del archivero al lago de datos?». Fuente: IBM y Computer History Museum.",
+      "voz": {
+        "r1": "En mil novecientos cincuenta y seis, IBM vendió el primer disco duro. Guardaba cinco millones de caracteres, unos tres punto siete megabytes, y pesaba casi una tonelada.",
+        "r2": "Hoy, una tarjeta microSD de un terabyte pesa menos de un gramo. Pero el gran cambio no fue el tamaño: fue cómo organizamos los datos. ¿Cómo pasamos de los archiveros de papel a los lagos de datos?"
+      },
+      "sub": {
+        "r1": "En 1956, IBM vendió el primer disco duro. Guardaba 5 millones de caracteres, unos 3.7 megabytes, y pesaba casi una tonelada.",
+        "r2": "Hoy, una tarjeta microSD de 1 terabyte pesa menos de 1 gramo. Pero el gran cambio no fue el tamaño: fue cómo organizamos los datos. ¿Cómo pasamos de los archiveros de papel a los lagos de datos?"
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Clip de Blender de la ciudad de datos + sello «BIG DATA #2» con el #2 encendido: «Data lake». Chip: «PUA Datos Masivos · Unidad I · tema 1.4».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio dos. Hoy: cómo evolucionaron los sistemas para guardar y manejar datos."
+      }
+    },
+    {
+      "id": "archivos",
+      "capitulo": "Antes: papel y archivos",
+      "pantalla": "2D sobre la rejilla: un archivero de cajones que se convierte en carretes de cinta; tres programas (Ventas, Cobranza, Envíos), cada uno con su propio archivo. Luego el mismo cliente «Ana López» aparece en dos archivos; Ana se muda: un archivo se actualiza (Calle Nueva 12) y el otro no (Calle Vieja 3). Sello rojo «NO COINCIDEN». Palabras: REDUNDANCIA · INCONSISTENCIA. Chip «Ejemplo simplificado».",
+      "voz": {
+        "a1": "Durante siglos, los datos vivieron en papel: libros de cuentas, fichas y archiveros. Con las primeras computadoras pasaron a archivos en cinta, y cada programa tenía los suyos.",
+        "a2": "El problema: el mismo cliente aparecía en el archivo de ventas y en el de cobranza. Si se mudaba, había que cambiarlo en todos lados, y si se olvidaba uno, los datos ya no coincidían. A eso se le llama redundancia e inconsistencia."
+      }
+    },
+    {
+      "id": "arboles",
+      "capitulo": "Bases de datos: árboles y redes",
+      "pantalla": "2D: varios programas conectados a un solo bloque «BASE DE DATOS». Luego un árbol que crece hacia abajo: Cohete → Etapa → Motor → Válvula (modelo jerárquico, IMS de IBM para el programa Apolo, 1968). Después un grafo donde un nodo tiene dos padres (modelo de red, Charles Bachman). Al final, una flecha que recorre un camino fijo del árbol: «para preguntar algo nuevo, había que programar el camino».",
+      "voz": {
+        "j1": "La solución fue la base de datos: un solo lugar para los datos, que varios programas comparten. En los años sesenta, IBM creó IMS para el programa Apolo, para seguir las piezas del cohete que llevó al ser humano a la Luna.",
+        "j2": "IMS organizaba los datos como un árbol: cada pieza tiene subpiezas. Otro modelo, el de red, de Charles Bachman, permitía que un dato tuviera varios padres. Funcionaban, pero para hacer una pregunta nueva había que programar el camino exacto."
+      }
+    },
+    {
+      "id": "relacional",
+      "capitulo": "El modelo relacional",
+      "pantalla": "2D: dos tablas que se dibujan fila por fila: CLIENTES (id, nombre, ciudad) y VENTAS (id_venta, id_cliente, total). Una línea brillante une id con id_cliente: «llave». Ficha: «Edgar F. Codd · IBM · 1970». Línea del tiempo corta: 1970 modelo relacional · 1974 SQL · 1979 primera base relacional comercial (Oracle). Íconos: banco, tienda, escuela. Chip «Ejemplo simplificado» en las tablas.",
+      "voz": {
+        "l1": "En mil novecientos setenta, Edgar Codd, de IBM, propuso algo más simple: guardar todo en tablas, con filas y columnas, y unirlas con llaves.",
+        "l2": "Ya no importaba cómo estaba guardado cada dato: bastaba con decir qué querías. Así nació el lenguaje SQL en mil novecientos setenta y cuatro, y en mil novecientos setenta y nueve salió la primera base de datos relacional comercial, la de la empresa que hoy conocemos como Oracle.",
+        "l3": "Hoy, bancos, tiendas y escuelas siguen guardando sus operaciones del día a día en bases relacionales."
+      },
+      "sub": {
+        "l1": "En 1970, Edgar Codd, de IBM, propuso algo más simple: guardar todo en tablas, con filas y columnas, y unirlas con llaves.",
+        "l2": "Ya no importaba cómo estaba guardado cada dato: bastaba con decir qué querías. Así nació el lenguaje SQL en 1974, y en 1979 salió la primera base de datos relacional comercial, la de la empresa que hoy conocemos como Oracle.",
+        "l3": "Hoy, bancos, tiendas y escuelas siguen guardando sus operaciones del día a día en bases relacionales."
+      }
+    },
+    {
+      "id": "almacen",
+      "capitulo": "El almacén de datos",
+      "pantalla": "3D con look de cine: un almacén con estantes ordenados por colores. Por tres bandas entran cajas desde tres sistemas (Ventas, Inventario, Clientes); en una estación cada caja se «limpia» (cambia a su color de categoría) y un montacargas la lleva a su estante. Todo al mismo ritmo: una caja, una limpieza, un viaje. Rótulos 2D: «EXTRAER → LIMPIAR → ORDENAR», «estructura primero (esquema al escribir)», pregunta ejemplo «¿ventas por región, últimos 5 años?». Ficha: «Bill Inmon · Building the Data Warehouse · 1992».",
+      "voz": {
+        "w1": "Pero esas bases están hechas para registrar operaciones rápido, no para analizar años de historia. En los noventa se popularizó el almacén de datos, o data warehouse, con autores como Bill Inmon.",
+        "w2": "La idea: copiar los datos de todos los sistemas, limpiarlos, ponerlos en el mismo formato y ordenarlos para responder preguntas como: ¿cuánto vendimos por región en los últimos cinco años? Primero se define la estructura, y después se cargan los datos."
+      },
+      "sub": {
+        "w2": "La idea: copiar los datos de todos los sistemas, limpiarlos, ponerlos en el mismo formato y ordenarlos para responder preguntas como: ¿cuánto vendimos por región en los últimos 5 años? Primero se define la estructura, y después se cargan los datos."
+      }
+    },
+    {
+      "id": "lago",
+      "capitulo": "El lago de datos",
+      "pantalla": "3D con look de cine: un lago de noche con superficie brillante; desde cuatro ríos llegan, a ritmo constante, distintos tipos de datos en bruto: cubos azules (tablas), hojas blancas (documentos), cuadros morados (imágenes) y puntos verdes (sensores). Rótulos 2D: «2006 · Hadoop», cita de James Dixon (2010) en tarjeta: agua embotellada (almacén) vs. agua en su estado natural (lago). Al final: «todo en bruto · la estructura se decide al leer (esquema al leer)». Comparación corta almacén vs. lago.",
+      "voz": {
+        "k1": "Luego llegó el Big Data: fotos, videos, mensajes, sensores y registros de páginas web. Mucho de eso no cabe en tablas. En dos mil seis apareció Hadoop, para guardar y procesar archivos enormes en muchas computadoras baratas.",
+        "k2": "En dos mil diez, James Dixon, de la empresa Pentaho, hizo una comparación: un almacén de datos es como agua embotellada, limpia y lista para tomar. Un lago de datos es el agua en su estado natural: llega de muchos ríos y cada quien la toma como la necesita.",
+        "k3": "En un lago se guarda todo en bruto, en su formato original, y la estructura se decide al leerlo. Es más barato y flexible, pero exige orden."
+      },
+      "sub": {
+        "k1": "Luego llegó el Big Data: fotos, videos, mensajes, sensores y registros de páginas web. Mucho de eso no cabe en tablas. En 2006 apareció Hadoop, para guardar y procesar archivos enormes en muchas computadoras baratas.",
+        "k2": "En 2010, James Dixon, de la empresa Pentaho, hizo una comparación: un almacén de datos es como agua embotellada, limpia y lista para tomar. Un lago de datos es el agua en su estado natural: llega de muchos ríos y cada quien la toma como la necesita."
+      }
+    },
+    {
+      "id": "mito",
+      "capitulo": "Mito: «un data lake es guardar todo y ya»",
+      "pantalla": "2D: sticker MITO + «Un data lake es guardar todo y ya» tachado. El lago se enturbia: archivos sin nombre, duplicados, «¿qué es esto?» → «PANTANO DE DATOS». Luego tres piezas que lo arreglan: Catálogo · Metadatos · Permisos. Final: LAGO + ALMACÉN = LAKEHOUSE (Databricks, 2020).",
+      "voz": {
+        "m1": "Mito: un lago de datos es guardar todo y ya. Falso. Si nadie sabe qué hay, de dónde viene ni qué significa, el lago se vuelve un pantano de datos.",
+        "m2": "Para que sirva, necesita un catálogo, metadatos y reglas de quién puede usar qué. Por eso hoy muchas empresas combinan las dos ideas en lo que llaman un lakehouse: la flexibilidad del lago con el orden del almacén."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Tarjeta RETO: «Una tienda en línea guarda: ventas del día · fotos de productos · comentarios de clientes. ¿Qué va en una base relacional, qué en un almacén y qué en un lago?» + «Déjalo en los comentarios». Luego RESUMEN en línea del tiempo: papel → archivos → árbol y red → relacional (1970) → almacén (90s) → lago (2010) → lakehouse (2020).",
+      "voz": {
+        "q1": "Un reto para ti: una tienda en línea guarda sus ventas del día, las fotos de sus productos y los comentarios de sus clientes. ¿Qué pondrías en una base relacional, qué en un almacén y qué en un lago? Déjalo en los comentarios.",
+        "q2": "En resumen: las bases de datos acabaron con los archivos repetidos, el modelo relacional ordenó todo en tablas, el almacén sirve para analizar la historia, y el lago guarda todo en bruto, pero con orden."
+      }
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Próximo: «Big Data #3 · Las V del Big Data» sobre la ciudad de datos; luego el cierre estándar.",
+      "voz": {
+        "x1": "En el próximo episodio vamos a ver las famosas V del Big Data: volumen, velocidad, variedad y algunas más, con sus verdades y sus mitos.",
+        "x2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
