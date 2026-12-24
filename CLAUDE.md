@@ -7,9 +7,18 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
 `video-show` (el dueño pidió no usarla).
 - **Remotion 4.0.541**. Guion en `src/guiones/<video>.json` (única fuente del texto), escenas en
   `src/videos/<Video>.tsx`, motor en `src/kit/largo.tsx`, piezas en `src/kit/kit.tsx`.
-- **Voz:** Kokoro local: `python3 scripts/make_voice.py <video>`. Narración con números escritos con letra.
-  **Voz del canal desde el episodio 3: `alex_nicola`** (70 % Alex + 30 % Nicola, pausas naturales). Cada guion
-  nuevo lleva `"voz": "alex_nicola"`; si falta el campo, también se usa esa. Los episodios 1, 2 y la plantilla
+- **Voz:** `python3 scripts/make_voice.py <video>`. Narración con números escritos con letra.
+  **Voz del canal desde Big Data #3: `voz_c`** (pedido del dueño, dic 2026): la voz "C" de `shorts-ciencia-datos`, hecha
+  con **VoxCPM2** (`openbmb/VoxCPM2`, pesos Apache-2.0, local y gratis en CPU; aprobado por el dueño tras revisar
+  VoiceStudio, del que solo se toma la idea: no se copia su código ni se usa OmniVoice, que es no comercial). Es una
+  voz diseñada con texto (no clonada de una persona) y aquí se fija con su toma original de «Errores #5» como audio de
+  referencia: `voces/voz_c_referencia.wav`, semilla 7, cfg 2.0, 10 pasos. Motor en `scripts/voz_vox.py` (entorno
+  `~/.venvs/vox`, modelo en `~/.cache/voxcpm/VoxCPM2`; instalación en su cabecera). Tarda ~30 × la duración del audio
+  (4 min de voz ≈ 2 h): lanzarlo en segundo plano; si se corta, se relanza y sigue donde iba. Cada guion nuevo lleva
+  `"voz": "voz_c"` (y es la de por defecto). Nunca clonar voces de otras personas. Nombres extranjeros escritos como
+  se dicen si suenan mal. Los videos ya publicados no se cambian.
+  Antes (Big Data #1 y #2, Historia, cursos): Kokoro **`alex_nicola`** (70 % Alex + 30 % Nicola, pausas naturales); los guiones viejos
+  tienen su `"voz"` fijado y no cambian. Los episodios 1, 2 y la plantilla
   quedan fijados en `"voz": "alex"` (el Alex original). Perfiles en `PERFILES` de `make_voice.py`:
   `alex` (em_alex), variantes de Alex para sonar menos robótico (`alex_pausas`, `alex_nicola`,
   `alex_portugues`, `alex_santa`, `alex_michael`, `alex_calido`: mezclas de estilo + pausas naturales) y
@@ -46,7 +55,7 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
   `render_partes.sh` ya las borra al final.
 - Errores típicos: puntos "en filas" (usar `azar`, no un hash); sprites con `depthTest={false}` se ven a través
   de los objetos; caras u ojos sobre una esfera hundidos (colocar con azimut/elevación y empujar hacia fuera).
-- La voz NO cambia: Kokoro `alex_nicola` de este repo. `scripts/boca.py` (apertura de boca por cuadro) solo
+- La voz del canal es `voz_c` (VoxCPM2, ver arriba). `scripts/boca.py` (apertura de boca por cuadro) solo
   sirve si algún día hay un personaje que habla.
 
 ## Reglas del dueño (heredadas)

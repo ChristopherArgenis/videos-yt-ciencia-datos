@@ -8,8 +8,7 @@ frase por frase con pausas cortas, como suena en un video.
 import os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_voice import PERFILES, ROOT, modelo, sintetizar  # noqa: E402
-from kokoro_onnx import Kokoro  # noqa: E402
+from make_voice import PERFILES, ROOT, modelo, sintetizar, sintetizar_vox  # noqa: E402
 
 FRASES = [
     "Minuto ochenta y uno de la final del Mundial. Mbappé remata de volea y empata el partido.",
@@ -24,16 +23,26 @@ PAUSA = 0.45  # segundos entre frases
 
 def main():
     perfiles = sys.argv[1:] or [p for p in PERFILES if p != "alex"]
-    k = Kokoro(*modelo())
+    k = None
     salida = os.path.join(ROOT, "muestras", "voz")
     os.makedirs(salida, exist_ok=True)
     for perfil in perfiles:
         with tempfile.TemporaryDirectory() as tmp:
             partes = []
+            vox = PERFILES[perfil].get("motor") == "voxcpm"
+            if not vox and k is None:
+                from kokoro_onnx import Kokoro
+                k = Kokoro(*modelo())
+            lista_vox = []
             for i, f in enumerate(FRASES):
                 w = os.path.join(tmp, f"{i}.wav")
-                sintetizar(k, f, perfil, w)
+                if vox:
+                    lista_vox.append((str(i), f, w))
+                else:
+                    sintetizar(k, f, perfil, w)
                 partes.append(w)
+            if lista_vox:
+                sintetizar_vox(lista_vox, perfil)
             silencio = os.path.join(tmp, "pausa.wav")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
                             "-t", str(PAUSA), silencio], check=True)

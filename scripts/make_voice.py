@@ -3,7 +3,8 @@
     python3 scripts/make_voice.py plantilla          # todo el video
     python3 scripts/make_voice.py plantilla g1 c2    # solo esas frases
 
-La voz sale del campo "voz" del guion (un perfil de PERFILES); si no está, se usa alex_nicola (la voz del canal).
+La voz sale del campo "voz" del guion (un perfil de PERFILES); si no está, se usa voz_c (la voz del canal desde
+Big Data #3: VoxCPM2 local, ver scripts/voz_vox.py). Los perfiles alex* usan Kokoro.
 
 Lee src/guiones/<video>.json y escribe public/voz/<video>/<frase>.wav más
 src/voz-duraciones.json (segundos de cada frase; el video se acomoda a ellos).
@@ -14,7 +15,6 @@ Descarga: https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v
 """
 import json, os, subprocess, sys
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -40,6 +40,11 @@ FILTRO_ALEX_CALIDO = ("highpass=f=70,equalizer=f=170:t=q:w=1:g=2,highshelf=f=150
                       "lowpass=f=7500,acompressor=threshold=-22dB:ratio=2:attack=15:release=200,"
                       "aecho=0.8:0.4:25:0.05,loudnorm=I=-16:TP=-1.5")
 
+# Filtro para VoxCPM2: ya suena natural; solo recorta silencios de los bordes, limpia graves y normaliza.
+FILTRO_VOXCPM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
+                 "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,"
+                 "highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=12:release=180,loudnorm=I=-16:TP=-1.5")
+
 # Perfiles de voz. lang: "es" = España (z de "cinco"), "es-419" = Latinoamérica (s).
 # "voz" puede ser un nombre de Kokoro o una mezcla {voz: peso}: mezclar el estilo de Alex con otra
 # voz masculina cambia la entonación (suena menos plana) sin dejar de leer en español.
@@ -59,6 +64,9 @@ PERFILES = {
                      "filtro": FILTRO_ALEX_LIMPIO, "pausas": PAUSAS_NATURALES},
     "alex_calido": {"voz": {"em_alex": 0.7, "im_nicola": 0.15, "em_santa": 0.15}, "lang": "es", "velocidad": 0.88,
                     "filtro": FILTRO_ALEX_CALIDO, "pausas": PAUSAS_NATURALES},
+    # Voz del canal desde Big Data #3: la "C" de shorts-ciencia-datos (VoxCPM2, ver scripts/voz_vox.py).
+    "voz_c": {"motor": "voxcpm", "referencia": "voces/voz_c_referencia.wav", "semilla": 7, "cfg": 2.0, "pasos": 10,
+              "filtro": FILTRO_VOXCPM},
     "dora_latino_suave_calida": {"voz": "ef_dora", "lang": "es-419", "velocidad": 0.91, "filtro": FILTRO_CALIDO},
     "dora_espana_suave_calida": {"voz": "ef_dora", "lang": "es", "velocidad": 0.91, "filtro": FILTRO_CALIDO},
 }
@@ -72,17 +80,39 @@ def estilo(k, voz):
     return sum(k.get_voice_style(n) * (w / total) for n, w in voz.items())
 
 
+def filtrar(crudo, destino, filtro):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", crudo, "-af", filtro, "-ar", "44100", destino], check=True)
+    info = sf.info(destino)
+    return info.frames / info.samplerate
+
+
 def sintetizar(k, texto, perfil, destino):
-    """Escribe `destino` (wav 44.1 kHz) con `texto` dicho por el perfil dado. Devuelve los segundos."""
+    """Escribe `destino` (wav 44.1 kHz) con `texto` dicho por el perfil dado (Kokoro). Devuelve los segundos."""
     pf = PERFILES[perfil]
     s, sr = k.create(texto, voice=estilo(k, pf["voz"]), speed=pf["velocidad"], lang=pf["lang"],
                      **pf.get("pausas", {}))
     crudo = destino + ".raw.wav"
     sf.write(crudo, s, sr)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", crudo, "-af", pf["filtro"], "-ar", "44100", destino], check=True)
+    seg = filtrar(crudo, destino, pf["filtro"])
     os.remove(crudo)
-    info = sf.info(destino)
-    return info.frames / info.samplerate
+    return seg
+
+
+def sintetizar_vox(lista, perfil):
+    """VoxCPM2 en el entorno ~/.venvs/vox (un solo proceso para todas las frases). lista: [(id, texto, destino)]."""
+    pf = PERFILES[perfil]
+    py = os.environ.get("VOX_PY", os.path.expanduser("~/.venvs/vox/bin/python"))
+    trabajos = {"referencia": os.path.join(ROOT, pf["referencia"]), "semilla": pf["semilla"], "cfg": pf["cfg"],
+                "pasos": pf["pasos"], "frases": [[t, d + ".raw.wav"] for _, t, d in lista]}
+    tj = os.path.join(ROOT, "out", "vox-trabajos.json")
+    os.makedirs(os.path.dirname(tj), exist_ok=True)
+    json.dump(trabajos, open(tj, "w", encoding="utf-8"), ensure_ascii=False)
+    subprocess.run([py, os.path.join(ROOT, "scripts", "voz_vox.py"), tj], check=True)
+    seg = {}
+    for id_, _, d in lista:
+        seg[id_] = filtrar(d + ".raw.wav", d, pf["filtro"])
+        os.remove(d + ".raw.wav")
+    return seg
 
 
 def modelo():
@@ -100,24 +130,36 @@ def main():
     video, solo = sys.argv[1], set(sys.argv[2:])
     guion = json.load(open(os.path.join(ROOT, "src", "guiones", video + ".json"), encoding="utf-8"))
     frases = {k: v for e in guion["escenas"] for k, v in e["voz"].items()}
-    perfil = guion.get("voz", "alex_nicola")
+    perfil = guion.get("voz", "voz_c")
     if perfil not in PERFILES:
         sys.exit(f"Voz desconocida: {perfil}. Opciones: {', '.join(PERFILES)}")
     print(f"Voz: {perfil}")
-    k = Kokoro(*modelo())
+    vox = PERFILES[perfil].get("motor") == "voxcpm"
+    if not vox:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(*modelo())
     carpeta = os.path.join(ROOT, "public", "voz", video)
     os.makedirs(carpeta, exist_ok=True)
     dur_path = os.path.join(ROOT, "src", "voz-duraciones.json")
     dur = json.load(open(dur_path)) if os.path.exists(dur_path) else {}
     previas = dur.get(video, {})
     dur[video] = {}
+    pendientes = []
     for id_, texto in frases.items():
         final = os.path.join(carpeta, id_ + ".wav")
         if solo and id_ not in solo and id_ in previas and os.path.exists(final):
             dur[video][id_] = previas[id_]
             continue
+        if vox:
+            pendientes.append((id_, texto, final))
+            continue
         dur[video][id_] = round(sintetizar(k, texto, perfil, final), 3)
         print(f"{id_}: {dur[video][id_]:.2f}s  {texto}")
+    if pendientes:
+        for id_, s_ in sintetizar_vox(pendientes, perfil).items():
+            dur[video][id_] = round(s_, 3)
+            print(f"{id_}: {s_:.2f}s  {frases[id_]}")
+    dur[video] = {i: dur[video][i] for i in frases if i in dur[video]}
     # Borra audios de frases que ya no están en el guion.
     for f in os.listdir(carpeta):
         if f.endswith(".wav") and f[:-4] not in frases:
