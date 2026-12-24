@@ -317,7 +317,13 @@ const Dimension: React.FC<EscenaProps> = ({ lineas, frames }) => {
   // la cámara gira a ritmo constante alrededor del espacio
   const ang = 0.5 + s * 0.06;
   const r = 12.5 - 1.5 * p0(frame, 0, frames);
-  const cam = { pos: [Math.sin(ang) * r, 2.6 + 1.5 * z, Math.cos(ang) * r] as [number, number, number], mira: [0, 0, 0] as [number, number, number], fov: 40 };
+  // mientras está la tabla de casillas (izquierda), el cubo se ve a la derecha
+  const k = 2.4 * (1 - suave(p0(frame, d3.at - 10, 30)));
+  const cam = {
+    pos: [Math.sin(ang) * r - Math.cos(ang) * k, 2.6 + 1.5 * z, Math.cos(ang) * r + Math.sin(ang) * k] as [number, number, number],
+    mira: [-Math.cos(ang) * k, 0, Math.sin(ang) * k] as [number, number, number],
+    fov: 40,
+  };
   const pasos: [string, string, number][] = [
     ["1 dimensión", "10", atUna],
     ["2 dimensiones", "100", atDos],
