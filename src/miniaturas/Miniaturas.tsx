@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { C } from "../kit/theme";
+import { C, FONT, MONO } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
 import { Anticitera, CircuitoShannon, MotorDiferencias, PilaListados, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
@@ -2676,5 +2676,21 @@ export const MiniHistoria08C3: React.FC = () => (
     <Año8 color="#3dd6ff" left={1010} top={560}>HOY</Año8>
     <Rotulo8 left={24} bottom={92}>Imágenes generadas con IA</Rotulo8>
     <ChipSerie8 />
+  </AbsoluteFill>
+);
+
+// ───────── Big Data #1 · Qué es Big Data ─────────
+// Ciudad de datos (Blender) + una sola cifra gigante: 149 ZB en un año.
+export const MiniBigData01: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.8) saturate(1.2)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #050913f2 0%, #050913b0 45%, #05091320 75%)" }} />
+    <div style={{ position: "absolute", left: 56, top: 40, fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: "#38c8ff", borderRadius: 12, padding: "6px 18px" }}>BIG DATA #1</div>
+    <div style={{ position: "absolute", left: 48, top: 150, fontFamily: FONT, fontWeight: 900, fontSize: 250, lineHeight: 0.95, color: "#38c8ff", textShadow: "0 0 50px #38c8ffaa, 0 10px 30px #000" }}>
+      149
+      <span style={{ fontSize: 170, color: "#ffffff" }}> ZB</span>
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 420, fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#ffd166", textShadow: "0 8px 30px #000", rotate: "-2deg" }}>en 1 año</div>
+    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>datos creados en el mundo · IDC (estimación 2024)</div>
   </AbsoluteFill>
 );

@@ -1,0 +1,26 @@
+Qué es Big Data explicado fácil: cuántos datos crea el mundo, por qué los datos mueven la economía y cómo la Industria 4.0 llena las fábricas de sensores.
+Primer episodio de la serie Big Data: del byte al zettabyte, la economía de los datos y los sectores que los usaron primero.
+
+Episodio 1 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad I, temas 1.1 a 1.3). En un solo minuto el mundo hace casi 6 millones de búsquedas en Google y envía 251 millones de correos. Subimos la escalera de unidades, del byte al zettabyte, y comparamos los 2 ZB creados en 2010 con los 149 ZB estimados para 2024: unos 18 discos duros de 1 TB por persona en un solo año. Vemos la economía de los datos con un ejemplo sencillo (del dato a la decisión), por qué tantos servicios son gratis y qué tan cierta es la frase "los datos son el nuevo petróleo". Después, la Industria 4.0: las cuatro revoluciones industriales, los sensores, la nube, la inteligencia artificial y el gemelo digital. Terminamos con los sectores pioneros (ciencia, comercio, internet y finanzas) y con los problemas y oportunidades del Big Data.
+
+Capítulos:
+00:00 Un minuto en internet
+00:26 ¿Qué tan grande es "grande"?
+01:01 1.1 La economía de los datos
+01:38 Mito: "los datos son el nuevo petróleo"
+01:58 1.2 Industria 4.0
+02:37 1.3 Sectores pioneros
+03:13 Problemas y oportunidades
+03:41 Reto y resumen
+
+🧩 Reto: ¿cuántos datos crees que generas tú en un día? Piensa en fotos, mensajes, mapas y videos. Déjalo en los comentarios.
+
+Fuentes: Domo, Data Never Sleeps 12.0 (2024); IDC vía Statista, volumen de datos creados en el mundo 2010-2024 (2024 es una estimación); The Economist, "The world's most valuable resource is no longer oil, but data" (6 de mayo de 2017); H. Kagermann, W.-D. Lukas y W. Wahlster, "Industrie 4.0", VDI nachrichten (abril de 2011, Hannover Messe); CERN, Data Centre (más de 115 PB nuevos en 2018); A. McAfee y E. Brynjolfsson, "Big Data: The Management Revolution", Harvard Business Review (octubre de 2012). La Tierra, la escalera de unidades y la fábrica son animaciones 3D; la ciudad de datos es una escena 3D renderizada con Blender; el ejemplo del pan, la tienda, el hospital y los sensores son ejemplos simplificados.
+
+Próximo episodio (muy pronto): De los archivos al data lake | Big Data #2
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#bigdata #datosmasivos #cienciadedatos #industria40 #datos
