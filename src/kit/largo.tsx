@@ -245,17 +245,22 @@ const Subtitulos: React.FC<{ plan: Plan; karaoke?: boolean; acento: string }> = 
       {kar ? (
         <div style={estiloSub}>
           {kar.ps.map((p, i) => {
-            const [t0, t1] = kar!.t[i];
-            const ahora = kar!.s >= t0 && kar!.s < t1 + 0.04;
-            const dicha = kar!.s >= t1 + 0.04;
+            // una sola palabra encendida: la última que empezó a sonar (hasta 0.3 s después de terminar)
+            let idx = -1;
+            kar!.t.forEach(([t0], j) => {
+              if (kar!.s >= t0) idx = j;
+            });
+            const t1 = kar!.t[i][1];
+            const ahora = i === idx && kar!.s < t1 + 0.3;
+            const dicha = i < idx || (i === idx && !ahora);
             return (
               <React.Fragment key={i}>
                 <span
                   style={{
-                    margin: "0 0.13em",
+                    margin: "0 0.17em",
                     color: ahora ? acento : dicha ? "#ffffff" : "#9aa3c2",
                     display: "inline-block",
-                    scale: ahora ? "1.08" : "1",
+                    scale: ahora ? "1.05" : "1",
                   }}
                 >
                   {p}
@@ -441,3 +446,25 @@ export const VideoLargo: React.FC<{
 
 /** Convierte el JSON importado de src/guiones/ al tipo Guion. */
 export const leerGuion = (json: unknown) => json as Guion;
+
+/**
+ * Frame (relativo a la escena) en que Alex empieza a decir la palabra del subtítulo que contiene `palabra`
+ * (sin mayúsculas ni signos; `n` = cuál aparición). Usa los tiempos del karaoke; si no hay, estima por posición.
+ * Sirve para que lo que aparece en pantalla coincida con lo que se dice.
+ */
+export const enPalabra = (l: LineaPlan, palabra: string, n = 0): number => {
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]/g, "");
+  const ps = l.subtitulo.split(/\s+/).filter(Boolean);
+  const buscada = norm(palabra);
+  let vistos = 0;
+  for (let i = 0; i < ps.length; i++) {
+    if (norm(ps[i]).includes(buscada)) {
+      if (vistos === n) {
+        if (l.palabras) return l.at + Math.round(l.palabras[i][0] * 30);
+        return l.at + Math.round((i / ps.length) * l.frames);
+      }
+      vistos++;
+    }
+  }
+  return l.at;
+};

@@ -437,3 +437,334 @@ export const Fabrica: React.FC<{ s: number; datos: number; gemelo: number }> = (
     </group>
   );
 };
+
+// ───────────── Disco IBM 350 (RAMAC, 1956), reconstrucción simplificada ─────────────
+
+/** Ciclo del brazo lector: cada `T` s elige un plato (secuencia fija), sube/baja, entra, lee y sale. */
+const T_RAMAC = 2.4;
+const PLATOS = 50;
+const platoDelCiclo = (k: number) => {
+  const r = azar(1000 + k);
+  return Math.floor(r() * PLATOS);
+};
+
+export const DiscoRAMAC: React.FC<{ s: number }> = ({ s }) => {
+  const R = 1.0;
+  const paso = 0.045;
+  const y0 = 0.35;
+  // rayas radiales para que se note el giro
+  const tex = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#6b3a22";
+    g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 24; i++) {
+      g.strokeStyle = i % 6 === 0 ? "#c98a5a" : "#55301c";
+      g.lineWidth = i % 6 === 0 ? 5 : 2;
+      g.beginPath();
+      g.moveTo(128, 128);
+      g.lineTo(128 + 128 * Math.cos((i / 24) * Math.PI * 2), 128 + 128 * Math.sin((i / 24) * Math.PI * 2));
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  const k = Math.floor(s / T_RAMAC);
+  const f = s / T_RAMAC - k;
+  const actual = platoDelCiclo(k);
+  const previo = platoDelCiclo(k - 1);
+  // 0–0.35: busca (vertical) · 0.35–0.5: entra · 0.5–0.8: lee · 0.8–1: sale
+  const suave = (t: number) => t * t * (3 - 2 * t);
+  const yBusca = previo + (actual - previo) * suave(Math.min(1, f / 0.35));
+  const dentro = f < 0.35 ? 0 : f < 0.5 ? suave((f - 0.35) / 0.15) : f < 0.8 ? 1 : 1 - suave((f - 0.8) / 0.2);
+  const leyendo = f >= 0.5 && f < 0.8 ? 1 : 0;
+  const yBrazo = y0 + yBusca * paso + 0.02;
+  return (
+    <group>
+      {/* gabinete (base) */}
+      <mesh position={[0.3, 0.15, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.2, 0.3, 2.4]} />
+        <meshStandardMaterial color="#2b4a6b" roughness={0.6} metalness={0.2} />
+      </mesh>
+      {/* pila de platos que gira */}
+      <group position={[0, 0, 0]} rotation={[0, s * 3.0, 0]}>
+        <mesh position={[0, y0 + (PLATOS * paso) / 2, 0]}>
+          <cylinderGeometry args={[0.12, 0.12, PLATOS * paso + 0.1, 24]} />
+          <meshStandardMaterial color="#9aa3ad" metalness={0.8} roughness={0.3} />
+        </mesh>
+        {Array.from({ length: PLATOS }).map((_, i) => (
+          <mesh key={i} position={[0, y0 + i * paso, 0]} castShadow>
+            <cylinderGeometry args={[R, R, 0.012, 64]} />
+            <meshStandardMaterial map={tex} color={i === actual && leyendo ? "#ffb98a" : "#ffffff"} metalness={0.55} roughness={0.35} />
+          </mesh>
+        ))}
+      </group>
+      {/* columna del brazo lector */}
+      <mesh position={[1.45, y0 + (PLATOS * paso) / 2, 0]} castShadow>
+        <boxGeometry args={[0.16, PLATOS * paso + 0.4, 0.16]} />
+        <meshStandardMaterial color="#3d4450" metalness={0.6} roughness={0.4} />
+      </mesh>
+      <group position={[1.45, yBrazo, 0]}>
+        <mesh position={[-0.3 - 0.55 * dentro, 0, 0]} castShadow>
+          <boxGeometry args={[0.7, 0.03, 0.08]} />
+          <meshStandardMaterial color="#c9ced6" metalness={0.8} roughness={0.25} />
+        </mesh>
+        <mesh position={[-0.65 - 0.55 * dentro, 0, 0]}>
+          <sphereGeometry args={[0.035, 12, 10]} />
+          <meshBasicMaterial color={leyendo ? [4, 2.4, 0.8] : [0.6, 0.6, 0.7]} toneMapped={false} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+/** Tarjeta microSD (agrandada para que se vea; la real mide 15 × 11 mm). */
+export const MicroSD: React.FC<{ pos: [number, number, number]; brillo?: number }> = ({ pos, brillo = 1 }) => (
+  <group position={pos} rotation={[-0.35, 0.5, 0]}>
+    <mesh castShadow>
+      <boxGeometry args={[0.22, 0.3, 0.02]} />
+      <meshStandardMaterial color="#1b1f2a" roughness={0.4} metalness={0.3} />
+    </mesh>
+    <mesh position={[0, 0.05, 0.011]}>
+      <planeGeometry args={[0.18, 0.12]} />
+      <meshBasicMaterial color={[0.2 * brillo * 3, 0.75 * brillo * 3, 1.0 * brillo * 3]} toneMapped={false} />
+    </mesh>
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <mesh key={i} position={[-0.075 + i * 0.03, -0.12, 0.011]}>
+        <planeGeometry args={[0.018, 0.05]} />
+        <meshStandardMaterial color="#d4a83a" metalness={0.9} roughness={0.25} />
+      </mesh>
+    ))}
+  </group>
+);
+
+// ───────────── Almacén de datos: extraer → limpiar → ordenar ─────────────
+
+export const T_ALMACEN = 2.0;
+export const COLORES_ALMACEN = ["#38c8ff", "#ffd166", "#3ddc84"]; // ventas, inventario, clientes
+const PREVIAS = 12; // cajas ya guardadas al empezar
+/** Hueco de la caja n: categoría c = n % 3; cada categoría tiene su estante (3 columnas × 4 niveles), en fila al fondo. */
+const slot = (n: number) => {
+  const c = n % 3;
+  const j = Math.floor(n / 3);
+  return { c, pos: [1.0 + c * 2.4 + (j % 3) * 0.62, 0.42 + Math.floor(j / 3) * 0.62, -1.2] as [number, number, number] };
+};
+
+const Caja: React.FC<{ pos: [number, number, number]; color: string; brillo?: number }> = ({ pos, color, brillo = 0 }) => (
+  <mesh position={pos} castShadow>
+    <boxGeometry args={[0.42, 0.36, 0.42]} />
+    <meshStandardMaterial color={color} roughness={0.55} emissive={color} emissiveIntensity={0.15 + brillo * 1.5} />
+  </mesh>
+);
+
+/** Cada ciclo: una caja gris llega por su banda (ventas, inventario o clientes), se limpia y un carro la lleva a su estante. */
+export const AlmacenDatos: React.FC<{ s: number }> = ({ s }) => {
+  const kAct = Math.floor(s / T_ALMACEN);
+  const f = s / T_ALMACEN - kAct;
+  const suave = (t: number) => t * t * (3 - 2 * t);
+  const lerp3 = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t] as [number, number, number];
+  const estacion: [number, number, number] = [-1.2, 0.68, 0];
+  // caja en curso: n = PREVIAS + kAct
+  const n = PREVIAS + kAct;
+  const { c, pos: destino } = slot(n);
+  const zBanda = (c - 1) * 1.3;
+  let p: [number, number, number];
+  let color = "#7d8597";
+  let flash = 0;
+  if (f < 0.4) {
+    // por su banda hasta la estación
+    const t = f / 0.4;
+    p = t < 0.75 ? [-6.5 + 4.6 * (t / 0.75), 0.68, zBanda] : lerp3([-1.9, 0.68, zBanda], estacion, suave((t - 0.75) / 0.25));
+  } else if (f < 0.55) {
+    p = estacion;
+    flash = Math.sin(((f - 0.4) / 0.15) * Math.PI);
+    if (f > 0.47) color = COLORES_ALMACEN[c];
+  } else {
+    color = COLORES_ALMACEN[c];
+    const t = suave((f - 0.55) / 0.45);
+    // primero a lo largo (x), luego hacia su estante (z) y sube a su nivel
+    const a = Math.min(1, t / 0.5);
+    const b = Math.max(0, (t - 0.5) / 0.5);
+    const p1 = lerp3(estacion, [destino[0], 0.68, 0], a);
+    p = lerp3(p1, destino, b);
+  }
+  // cajas de las bandas que esperan (una por banda, en fila, para que se vea el flujo)
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[30, 30]} />
+        <meshStandardMaterial color="#141925" roughness={0.6} metalness={0.2} />
+      </mesh>
+      <gridHelper args={[30, 60, "#22406a", "#162238"]} position={[0, 0.003, 0]} />
+      {/* bandas de entrada */}
+      {[0, 1, 2].map((i) => (
+        <group key={i}>
+          <mesh position={[-4.2, 0.45, (i - 1) * 1.3]} receiveShadow>
+            <boxGeometry args={[5.2, 0.1, 0.6]} />
+            <meshStandardMaterial color="#1c2230" roughness={0.8} />
+          </mesh>
+          <mesh position={[-4.2, 0.51, (i - 1) * 1.3 + 0.32]}>
+            <boxGeometry args={[5.2, 0.04, 0.04]} />
+            <meshBasicMaterial color={COLORES_ALMACEN[i]} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      {/* estación de limpieza: arco con escáner */}
+      <group position={[-1.2, 0, 0]}>
+        {[-0.45, 0.45].map((z) => (
+          <mesh key={z} position={[0, 0.7, z]}>
+            <boxGeometry args={[0.12, 1.4, 0.12]} />
+            <meshStandardMaterial color="#5a6a85" emissive="#1c5a96" emissiveIntensity={0.8} metalness={0.5} roughness={0.4} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.4, 0]}>
+          <boxGeometry args={[0.14, 0.12, 1.02]} />
+          <meshStandardMaterial color="#5a6a85" emissive="#1c5a96" emissiveIntensity={0.8} metalness={0.5} roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 1.33, 0]}>
+          <boxGeometry args={[0.06, 0.03, 0.9]} />
+          <meshBasicMaterial color={[0.3 + 4 * flash, 1 + 4 * flash, 2 + 4 * flash]} toneMapped={false} />
+        </mesh>
+        {flash > 0 && <pointLight color="#7fe3ff" intensity={6 * flash} distance={3} position={[0, 1.2, 0]} />}
+        <mesh position={[0, 0.45, 0]}>
+          <boxGeometry args={[0.9, 0.1, 0.9]} />
+          <meshStandardMaterial color="#1c2230" roughness={0.8} />
+        </mesh>
+      </group>
+      {/* estantes (uno por categoría), en fila al fondo */}
+      {[0, 1, 2].map((i) => (
+        <group key={i} position={[1.62 + i * 2.4, 0, -1.2]}>
+          {[0, 1, 2, 3].map((lv) => (
+            <mesh key={lv} position={[0, 0.2 + lv * 0.62, 0]} receiveShadow castShadow>
+              <boxGeometry args={[2.1, 0.05, 0.6]} />
+              <meshStandardMaterial color="#2b3242" roughness={0.6} metalness={0.4} />
+            </mesh>
+          ))}
+          {[-1.07, 1.07].map((x) => (
+            <mesh key={x} position={[x, 1.2, 0]}>
+              <boxGeometry args={[0.06, 2.4, 0.6]} />
+              <meshStandardMaterial color="#3d4450" roughness={0.5} metalness={0.5} />
+            </mesh>
+          ))}
+          <mesh position={[0, 2.45, 0.31]}>
+            <boxGeometry args={[2.1, 0.06, 0.02]} />
+            <meshBasicMaterial color={COLORES_ALMACEN[i]} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      {/* cajas ya guardadas (todas las anteriores a la actual) */}
+      {Array.from({ length: n }).map((_, m) => {
+        const sl = slot(m);
+        return <Caja key={m} pos={sl.pos} color={COLORES_ALMACEN[sl.c]} />;
+      })}
+      {/* la caja del ciclo actual */}
+      <Caja pos={p} color={color} brillo={flash} />
+      {/* las siguientes, esperando en su banda */}
+      {[1, 2, 3].map((d) => {
+        const cc = slot(n + d).c;
+        return <Caja key={d} pos={[d === 3 ? -7.1 : -6.5, 0.68, (cc - 1) * 1.3]} color="#7d8597" />;
+      })}
+    </group>
+  );
+};
+
+// ───────────── Lago de datos ─────────────
+
+export const TIPOS_LAGO = [
+  { nombre: "tablas", color: "#38c8ff" },
+  { nombre: "documentos", color: "#f4f4f4" },
+  { nombre: "imágenes", color: "#c792ea" },
+  { nombre: "sensores", color: "#3ddc84" },
+];
+const R_LAGO = 3.2;
+const N_RIO = 9;
+const VEL_RIO = 0.16;
+
+const matAgua = () =>
+  new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, ondas: { value: new Array(16).fill(0).map(() => new THREE.Vector3()) }, turbio: { value: 0 } },
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform float t; uniform vec3 ondas[16]; uniform float turbio; varying vec2 vP;
+      void main(){
+        float r = length(vP);
+        vec3 c = mix(vec3(0.02,0.10,0.22), vec3(0.01,0.03,0.08), r/${R_LAGO.toFixed(1)});
+        float w = 0.0;
+        for (int i=0;i<16;i++){ vec3 o = ondas[i]; if (o.z <= 0.0) continue; float d = length(vP - o.xy); float a = o.z; w += smoothstep(0.06,0.0,abs(d - (1.0-a)*1.4)) * a; }
+        float brillo = 0.5 + 0.5*sin(r*9.0 - t*1.5);
+        c += vec3(0.1,0.5,1.0) * (w*1.2 + brillo*0.04);
+        c = mix(c, vec3(0.10,0.09,0.05), turbio*0.8);
+        float borde = smoothstep(${(R_LAGO - 0.08).toFixed(2)}, ${R_LAGO.toFixed(2)}, r);
+        c += vec3(0.2,0.7,1.0) * borde * 1.5;
+        gl_FragColor = vec4(pow(c, vec3(2.2)) * 3.0, 1.0);
+      }`,
+  });
+
+/** Ríos: cuatro direcciones; cada objeto avanza a velocidad fija y cae al lago (con su onda). */
+export const LagoDatos: React.FC<{ s: number; turbio?: number }> = ({ s, turbio = 0 }) => {
+  const agua = useMemo(matAgua, []);
+  const dirs = [Math.PI * 0.75, Math.PI * 0.25, -Math.PI * 0.25, -Math.PI * 0.75];
+  // ondas: cada llegada crea una onda que crece 1 s
+  const ondas: THREE.Vector3[] = [];
+  dirs.forEach((a, rio) => {
+    for (let i = 0; i < N_RIO; i++) {
+      const u = s * VEL_RIO + i / N_RIO + rio * 0.11;
+      const k = u - Math.floor(u);
+      // llega al borde en k = 0.8; la onda dura de 0.8 a 1
+      if (k > 0.8) ondas.push(new THREE.Vector3(Math.cos(a) * (R_LAGO - 0.5), Math.sin(a) * (R_LAGO - 0.5), 1 - (k - 0.8) / 0.2));
+    }
+  });
+  const arr = agua.uniforms.ondas.value as THREE.Vector3[];
+  for (let i = 0; i < 16; i++) arr[i].copy(ondas[i] ?? new THREE.Vector3(0, 0, 0));
+  agua.uniforms.t.value = s;
+  agua.uniforms.turbio.value = turbio;
+  return (
+    <group>
+      <Cielo n={700} radio={40} />
+      {/* terreno alrededor */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
+        <ringGeometry args={[R_LAGO, 30, 96]} />
+        <meshStandardMaterial color="#0b1220" roughness={0.9} />
+      </mesh>
+      <gridHelper args={[60, 120, "#11305a", "#0c1a30"]} position={[0, 0.001, 0]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} material={agua}>
+        <circleGeometry args={[R_LAGO, 128]} />
+      </mesh>
+      {dirs.map((a, rio) => {
+        const tipo = TIPOS_LAGO[rio];
+        const cx = Math.cos(a);
+        const cz = -Math.sin(a);
+        return (
+          <group key={rio}>
+            {/* cauce brillante */}
+            <mesh position={[cx * (R_LAGO + 3.2), 0.005, cz * (R_LAGO + 3.2)]} rotation={[-Math.PI / 2, 0, a]}>
+              <planeGeometry args={[6.6, 0.5]} />
+              <meshBasicMaterial color={tipo.color} transparent opacity={0.18} toneMapped={false} />
+            </mesh>
+            {Array.from({ length: N_RIO }).map((_, i) => {
+              const u = s * VEL_RIO + i / N_RIO + rio * 0.11;
+              const k = u - Math.floor(u);
+              // de r = R+6.5 a R-0.5 (k 0→0.8); después se hunde (0.8→1)
+              const r = k < 0.8 ? R_LAGO + 6.5 - (7 * k) / 0.8 : R_LAGO - 0.5;
+              const y = k < 0.8 ? 0.25 : 0.25 - (k - 0.8) * 3;
+              const op = k < 0.8 ? Math.min(1, k * 8) : 1 - (k - 0.8) / 0.2;
+              const pos: [number, number, number] = [cx * r, y, cz * r];
+              const giro = s * 1.2 + i;
+              return (
+                <mesh key={i} position={pos} rotation={[0.3, giro, 0]}>
+                  {rio === 0 && <boxGeometry args={[0.32, 0.32, 0.32]} />}
+                  {rio === 1 && <boxGeometry args={[0.32, 0.42, 0.02]} />}
+                  {rio === 2 && <boxGeometry args={[0.4, 0.3, 0.03]} />}
+                  {rio === 3 && <sphereGeometry args={[0.12, 14, 10]} />}
+                  <meshStandardMaterial color={tipo.color} emissive={tipo.color} emissiveIntensity={0.9} transparent opacity={op} />
+                </mesh>
+              );
+            })}
+          </group>
+        );
+      })}
+      <pointLight color="#4fb8ff" intensity={10} distance={12} position={[0, 2.5, 0]} />
+    </group>
+  );
+};

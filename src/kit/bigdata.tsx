@@ -94,3 +94,16 @@ export const FondoCiudad: React.FC<{ blur?: number; oscuro?: number }> = ({ blur
     </>
   );
 };
+
+/** Fuente arriba de los subtítulos, con fondo para leerse sobre 3D. */
+export const FuenteBD: React.FC<{ children: React.ReactNode; right?: boolean }> = ({ children, right }) => (
+  <div style={{ position: "absolute", [right ? "right" : "left"]: 64, bottom: 170, fontFamily: MONO, fontSize: 22, color: "#dfe6ff", background: "#050913c0", padding: "4px 12px", borderRadius: 8 }}>
+    {children}
+  </div>
+);
+
+/** Tarjeta oscura con borde de color (se lee sobre 3D y sobre la rejilla). */
+export const Panel: React.FC<{ children: React.ReactNode; color?: string; style?: React.CSSProperties }> = ({ children, color = CIAN, style }) => (
+  <div style={{ background: "#070d1cd9", border: `3px solid ${color}88`, borderRadius: 22, padding: "16px 26px", boxShadow: "0 18px 40px #0008", ...style }}>{children}</div>
+);
+
