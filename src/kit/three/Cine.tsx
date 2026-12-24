@@ -37,6 +37,8 @@ export type CineOpciones = {
   franjas?: boolean;
   /** Fundido (0 = negro, 1 = imagen). */
   fundido?: number;
+  /** Levantamiento de negros del grade (1 = el de la skill, gris de película; 0 = negro puro, para escenas de noche). */
+  negros?: number;
 };
 
 const DEF: Required<Omit<CineOpciones, "sol">> = {
@@ -51,6 +53,7 @@ const DEF: Required<Omit<CineOpciones, "sol">> = {
   aberracion: 0.0028,
   franjas: false,
   fundido: 1,
+  negros: 1,
 };
 
 const VS = "in vec3 position; out vec2 vUv; void main(){ vUv = position.xy*0.5+0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }";
@@ -60,7 +63,7 @@ const RAYS = `uniform sampler2D t; uniform vec2 sun; uniform float on;
   void main(){ vec2 d = (vUv - sun) / 48.0 * 0.92; vec2 uv = vUv; float w = 1.0; vec3 s = vec3(0.0);
     for (int i=0;i<48;i++){ uv -= d; s += texture(t, uv).rgb * w; w *= 0.955; }
     o = vec4(s / 20.0 * on, 1.0); }`;
-const FINAL = `uniform sampler2D tS, b0, b1, b2, b3, b4, tR; uniform float bar, exposure, fade, frame, rays, bloom, grade, vig, grain, ca;
+const FINAL = `uniform sampler2D tS, b0, b1, b2, b3, b4, tR; uniform float bar, exposure, fade, frame, rays, bloom, grade, vig, grain, ca, lift;
   uniform vec3 sunCol; uniform vec2 res;
   vec3 hable(vec3 x){ const float A=0.15,B=0.50,C=0.10,D=0.20,E=0.02,F=0.30; return ((x*(A*x+C*B)+D*E)/(x*(A*x+B)+D*F))-E/F; }
   float h12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -80,7 +83,7 @@ const FINAL = `uniform sampler2D tS, b0, b1, b2, b3, b4, tR; uniform float bar, 
     float l = dot(g, vec3(0.2126,0.7152,0.0722));
     g *= mix(vec3(0.98,1.0,1.03), vec3(1.045,1.0,0.91), smoothstep(0.12,0.70,l));
     g  = mix(g, g*vec3(0.90,0.985,1.10), (1.0-smoothstep(0.0,0.38,l))*0.65);
-    g  = g*(1.0-0.012) + vec3(0.009,0.010,0.012);
+    g  = g*(1.0-0.012*lift) + vec3(0.009,0.010,0.012)*lift;
     g  = clamp(g, 0.0, 1.0);
     g  = mix(g, g*g*(3.0-2.0*g), 0.50);
     g  = mix(vec3(l), g, 1.12);
@@ -160,6 +163,7 @@ export const Cine: React.FC<{ opciones: CineOpciones; solPorDefecto: V3 }> = ({ 
       vig: { value: 0.38 },
       grain: { value: 0.045 },
       ca: { value: 0.0028 },
+      lift: { value: 1 },
       sunCol: { value: new THREE.Vector3(1, 0.8, 0.55) },
       res: { value: new THREE.Vector2(W, H) },
     });
@@ -232,6 +236,7 @@ export const Cine: React.FC<{ opciones: CineOpciones; solPorDefecto: V3 }> = ({ 
     u.vig.value = o.vineta;
     u.grain.value = o.grano;
     u.ca.value = o.aberracion;
+    u.lift.value = o.negros;
     (u.sunCol.value as THREE.Vector3).set(colSol.r, colSol.g, colSol.b);
     gl.setRenderTarget(null);
     P.final.run(null); // las franjas (si las hay) las pinta el shader

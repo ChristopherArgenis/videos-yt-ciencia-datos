@@ -2,7 +2,7 @@
   "_nota": "Big Data #1 (PUA Datos Masivos, Unidad I: 1.1 Economía de los datos, 1.2 Industria 4.0, 1.3 Sectores pioneros). Serie en series/bigdata.md. FUENTES: Domo «Data Never Sleeps 12.0» (dic. 2024): 5.9 millones de búsquedas en Google y 251 millones de correos por minuto. IDC vía Statista (2025): 2 ZB creados en 2010 y ~149 ZB estimados en 2024. The Economist, 6 de mayo de 2017, «The world's most valuable resource is no longer oil, but data». Industrie 4.0: Kagermann, Lukas y Wahlster, VDI nachrichten (1 de abril de 2011) y Hannover Messe 2011. CERN: más de 115 PB nuevos escritos en cinta en 2018 (CERN Data Centre, informe 2018). Walmart: «más de 2.5 petabytes cada hora» de transacciones, estimación de McAfee y Brynjolfsson, Harvard Business Review, oct. 2012. Cuenta verificada en Python: 149 ZB / 1 TB = 149 mil millones de discos; entre 8.1 mil millones de personas = 18.4 discos por persona. 3D: globo de datos (gancho), escalera de unidades (escala), fábrica con sensores (Industria 4.0) con <Lienzo cine>; sello con el clip de Blender de la ciudad de datos.",
   "id": "bd01-que-es-big-data",
   "titulo": "Qué es Big Data y por qué mueve el mundo | Big Data #1",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#38c8ff",
