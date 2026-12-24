@@ -1,0 +1,26 @@
+Las 5 V del Big Data explicadas fácil: volumen, velocidad, variedad, veracidad y valor, con el caso real de Google Flu Trends.
+Episodio 3 de la serie Big Data: qué significa cada V, la maldición de la dimensionalidad y tres mitos del Big Data.
+
+Episodio 3 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad II, temas 2.1 y 2.4: características del Big Data, verdades y mitos). En 2008 Google lanzó un servicio que estimaba la gripe con miles de millones de búsquedas, y en el invierno de 2013 estimó más del doble de lo que reportaban los médicos. ¿Cómo se equivoca alguien con tantos datos? Vemos las 3 V originales de Doug Laney (META Group, 2001), las dos que se agregaron después (veracidad y valor), por qué con muchas columnas los datos quedan dispersos (la maldición de la dimensionalidad), tres mitos del Big Data y las tendencias de hoy: tiempo real, nube e inteligencia artificial.
+
+Capítulos:
+00:00 Google y la gripe
+00:26 Las 3 V originales
+00:50 Veracidad y valor
+01:25 Dimensionalidad
+01:53 Verdades y mitos
+02:31 Estado del arte
+02:48 Reto y resumen
+
+🧩 Reto: una app de mapas recibe la ubicación de millones de autos cada segundo para calcular el tráfico. ¿Cuál de las V es su mayor reto? Déjalo en los comentarios.
+
+Fuentes: D. Butler, "When Google got flu wrong", Nature 494 (febrero de 2013); D. Lazer, R. Kennedy, G. King y A. Vespignani, "The Parable of Google Flu: Traps in Big Data Analysis", Science 343 (2014); D. Laney, "3-D Data Management: Controlling Data Volume, Velocity and Variety", META Group (6 de febrero de 2001). Las curvas de la gripe están simplificadas; los monolitos de las V, el sensor de temperatura y el cubo de casillas son ilustraciones y ejemplos simplificados.
+
+Episodio anterior: Qué es un data lake y de dónde viene | Big Data #2
+Próximo episodio (muy pronto): SQL vs NoSQL | Big Data #4
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#bigdata #las5v #datosmasivos #cienciadedatos #googleflutrends

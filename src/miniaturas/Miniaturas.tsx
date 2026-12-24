@@ -2705,3 +2705,36 @@ export const MiniBigData02: React.FC = () => (
     <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>IBM 350 (1956): 5 millones de caracteres · casi 1 tonelada · IBM / Computer History Museum</div>
   </AbsoluteFill>
 );
+
+// Big Data #3: Google Flu Trends estimó más del doble que los médicos (Nature, 2013)
+const curvaGripe = (alto: number) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const x = i / 60;
+    const y = 0.08 * Math.exp(-((x - 0.3) ** 2) / 0.006) + alto * Math.exp(-((x - 0.78) ** 2) / 0.004);
+    pts.push(`${(40 + x * 560).toFixed(1)},${(470 - y * 380).toFixed(1)}`);
+  }
+  return pts.join(" ");
+};
+export const MiniBigData03: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(ellipse at 75% 60%, #0b2a44 0%, #050913 65%)" }}>
+    <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
+      {Array.from({ length: 14 }, (_, i) => (
+        <line key={i} x1={640 + (i - 6.5) * 60} y1={560} x2={640 + (i - 6.5) * 260} y2={720} stroke="#38c8ff" strokeOpacity={0.25} strokeWidth={2} />
+      ))}
+      {[560, 585, 620, 670].map((y) => (
+        <line key={y} x1={0} y1={y} x2={1280} y2={y} stroke="#38c8ff" strokeOpacity={0.2} strokeWidth={2} />
+      ))}
+      <g transform="translate(640,40)">
+        <polyline points={curvaGripe(0.45)} fill="none" stroke="#ffffff" strokeWidth={8} strokeLinejoin="round" />
+        <polyline points={curvaGripe(0.95)} fill="none" stroke="#38c8ff" strokeWidth={10} strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 14px #38c8ff)" }} />
+        <line x1={477} y1={110} x2={477} y2={300} stroke="#ff6b6b" strokeWidth={5} strokeDasharray="12 10" />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", left: 56, top: 40, fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: "#38c8ff", borderRadius: 12, padding: "6px 18px" }}>BIG DATA #3</div>
+    <div style={{ position: "absolute", left: 50, top: 130, fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 0.95, color: "#ffffff", textShadow: "0 10px 30px #000" }}>Google</div>
+    <div style={{ position: "absolute", left: 50, top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 0.95, color: "#ff6b6b", textShadow: "0 0 40px #ff6b6b88, 0 10px 30px #000" }}>falló</div>
+    <div style={{ position: "absolute", left: 860, top: 150, fontFamily: FONT, fontWeight: 900, fontSize: 130, color: "#ffd166", textShadow: "0 0 40px #ffd16688, 0 8px 24px #000", rotate: "-4deg" }}>× 2</div>
+    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>Google Flu Trends vs. médicos (CDC), 2013 · curvas simplificadas · Nature (2013)</div>
+  </AbsoluteFill>
+);

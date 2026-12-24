@@ -422,3 +422,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #datalake #bigdata #datosmasivos #basesdedatos #cienciadedatos
 **Comentario fijado:** 🧩 Reto: una tienda en línea guarda sus ventas del día, las fotos de sus productos y los comentarios de sus clientes. ¿Qué pondrías en una base relacional, qué en un almacén y qué en un lago? Déjalo en los comentarios 👇
 **Pantalla final:** Big Data #1 + lista «Big Data». Al publicar, poner en BD01 una tarjeta hacia este episodio.
+
+### BD03 · Las V del Big Data (3:20)
+**Título:** Las 5 V del Big Data y sus mitos | Big Data #3 (46)
+**Alternativas:** Las V del Big Data | Big Data #3 (32) · Las 5 V del Big Data: el error de Google | Big Data #3 (54)
+**Miniatura:** `Mini-BD03-Las-V` → «Google» en blanco + «falló» en coral + «× 2» en amarillo sobre las curvas de la gripe (Google en cian, médicos en blanco) + chip «BIG DATA #3»
+**Voz:** voz_c (VoxCPM2), la primera vez en el canal · Rejilla + karaoke · 3D con look de cine: cinco monolitos de las V, cada uno con su ciclo fijo (volumen: un bloque cada 0.6 s; velocidad: una vuelta cada 1.5 s; variedad: una vuelta cada 4 s; veracidad: un dato cada 1.2 s y uno de cada cuatro descartado; valor: convergen cada 2 s), y un cubo de 1 000 casillas para la dimensionalidad.
+**Descripción:** `videos/bd03-las-v/descripcion.txt` (sin código; este episodio no lleva código).
+**#:** #bigdata #las5v #datosmasivos #cienciadedatos #googleflutrends
+**Comentario fijado:** 🧩 Reto: una app de mapas recibe la ubicación de millones de autos cada segundo para calcular el tráfico. ¿Cuál de las V es su mayor reto: volumen, velocidad, variedad, veracidad o valor? Déjalo en los comentarios 👇
+**Pantalla final:** Big Data #2 + lista «Big Data». Al publicar, poner en BD02 una tarjeta hacia este episodio.
