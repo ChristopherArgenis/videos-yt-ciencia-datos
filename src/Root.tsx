@@ -83,6 +83,7 @@ import { H07, H07Internet } from "./videos/H07Internet";
 import { H08, H08IADatos } from "./videos/H08IADatos";
 import { BD01, BD01QueEsBigData } from "./videos/BD01QueEsBigData";
 import { BD02, BD02DataLake } from "./videos/BD02DataLake";
+import { BD03, BD03LasV } from "./videos/BD03LasV";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -289,6 +290,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="H08-IA-Datos" component={H08IADatos} durationInFrames={planificar(H08).total} fps={FPS} width={W} height={H} />
       <Composition id="BD01-Que-Es-Big-Data" component={BD01QueEsBigData} durationInFrames={planificar(BD01).total} fps={FPS} width={W} height={H} />
       <Composition id="BD02-Data-Lake" component={BD02DataLake} durationInFrames={planificar(BD02).total} fps={FPS} width={W} height={H} />
+      <Composition id="BD03-Las-V" component={BD03LasV} durationInFrames={planificar(BD03).total} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />

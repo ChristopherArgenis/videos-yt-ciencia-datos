@@ -768,3 +768,220 @@ export const LagoDatos: React.FC<{ s: number; turbio?: number }> = ({ s, turbio 
     </group>
   );
 };
+
+// ───────────── Las 5 V: monolitos de luz, cada uno con su ciclo de trabajo ─────────────
+
+export const NOMBRES_V = ["VOLUMEN", "VELOCIDAD", "VARIEDAD", "VERACIDAD", "VALOR"];
+export const COLORES_V = ["#38c8ff", "#ffd166", "#c792ea", "#ff6b6b", "#3ddc84"];
+/** Posición de cada monolito: arco frente a la cámara. */
+export const POS_V: [number, number, number][] = [-4.4, -2.2, 0, 2.2, 4.4].map((x, i) => [x, 0, -Math.abs(i - 2) * 0.9]);
+
+const suaveV = (t: number) => {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+};
+
+/** Emblema de cada V. `s` en segundos; `on` de 0 a 1 (encendido). Ciclos fijos: nada al azar. */
+const EmblemaV: React.FC<{ i: number; s: number; on: number }> = ({ i, s, on }) => {
+  const col = COLORES_V[i];
+  const em = 0.3 + 1.6 * on;
+  if (i === 0) {
+    // VOLUMEN: un bloque nuevo cada 0.6 s; la pila llega a 12 y vuelve a empezar.
+    const n = Math.floor(s / 0.6) % 13;
+    const frac = (s / 0.6) % 1;
+    return (
+      <group>
+        {Array.from({ length: n }).map((_, k) => (
+          <mesh key={k} position={[((k % 3) - 1) * 0.3, 0.15 + Math.floor(k / 3) * 0.3, 0]}>
+            <boxGeometry args={[0.26, 0.26, 0.26]} />
+            <meshStandardMaterial color={col} emissive={col} emissiveIntensity={em} />
+          </mesh>
+        ))}
+        {n < 12 && (
+          <mesh position={[((n % 3) - 1) * 0.3, 0.15 + Math.floor(n / 3) * 0.3 + (1 - suaveV(frac)) * 0.8, 0]}>
+            <boxGeometry args={[0.26, 0.26, 0.26]} />
+            <meshStandardMaterial color={col} emissive={col} emissiveIntensity={em} transparent opacity={suaveV(frac * 2)} />
+          </mesh>
+        )}
+      </group>
+    );
+  }
+  if (i === 1) {
+    // VELOCIDAD: 12 paquetes recorren un anillo a velocidad constante (una vuelta cada 1.5 s).
+    return (
+      <group position={[0, 0.7, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.6, 0.015, 8, 64]} />
+          <meshBasicMaterial color={col} transparent opacity={0.4} />
+        </mesh>
+        {Array.from({ length: 12 }).map((_, k) => {
+          const a = (s / 1.5) * Math.PI * 2 + (k / 12) * Math.PI * 2;
+          return (
+            <mesh key={k} position={[Math.cos(a) * 0.6, 0, Math.sin(a) * 0.6]}>
+              <sphereGeometry args={[0.06, 10, 8]} />
+              <meshStandardMaterial color={col} emissive={col} emissiveIntensity={em} />
+            </mesh>
+          );
+        })}
+      </group>
+    );
+  }
+  if (i === 2) {
+    // VARIEDAD: tabla, documento, imagen y sensor giran juntos (una vuelta cada 4 s).
+    const a0 = (s / 4) * Math.PI * 2;
+    const formas = ["#38c8ff", "#f4f4f4", "#c792ea", "#3ddc84"];
+    return (
+      <group position={[0, 0.7, 0]}>
+        {formas.map((c, k) => {
+          const a = a0 + (k / 4) * Math.PI * 2;
+          return (
+            <mesh key={k} position={[Math.cos(a) * 0.5, Math.sin(a * 2) * 0.05, Math.sin(a) * 0.5]} rotation={[0.3, a, 0]}>
+              {k === 0 && <boxGeometry args={[0.24, 0.24, 0.24]} />}
+              {k === 1 && <boxGeometry args={[0.22, 0.3, 0.02]} />}
+              {k === 2 && <boxGeometry args={[0.3, 0.22, 0.02]} />}
+              {k === 3 && <sphereGeometry args={[0.11, 12, 10]} />}
+              <meshStandardMaterial color={c} emissive={c} emissiveIntensity={em} />
+            </mesh>
+          );
+        })}
+      </group>
+    );
+  }
+  if (i === 3) {
+    // VERACIDAD: un dato sube cada 1.2 s por el escáner; cada cuarto dato es falso (rojo) y se descarta a un lado.
+    const k = Math.floor(s / 1.2);
+    const f = (s / 1.2) % 1;
+    const falso = k % 4 === 3;
+    const y = 0.1 + suaveV(f / 0.5) * 0.6;
+    const x = falso && f > 0.55 ? suaveV((f - 0.55) / 0.45) * 0.7 : 0;
+    const yy = falso && f > 0.55 ? y - suaveV((f - 0.55) / 0.45) * 0.6 : f > 0.55 ? y + suaveV((f - 0.55) / 0.45) * 0.6 : y;
+    const scan = f > 0.45 && f < 0.6 ? 1 : 0;
+    const c = f > 0.5 && falso ? "#ff3b3b" : f > 0.5 ? "#3ddc84" : "#9aa3b8";
+    return (
+      <group>
+        <mesh position={[0, 0.72, 0]}>
+          <boxGeometry args={[0.7, 0.03, 0.7]} />
+          <meshBasicMaterial color={scan ? [3, 1.2 + (falso ? 0 : 2), 1.2] : col} toneMapped={!scan} transparent opacity={0.85} />
+        </mesh>
+        <mesh position={[x, yy, 0]}>
+          <boxGeometry args={[0.22, 0.22, 0.22]} />
+          <meshStandardMaterial color={c} emissive={c} emissiveIntensity={em} />
+        </mesh>
+      </group>
+    );
+  }
+  // VALOR: 10 puntos convergen al centro en 1.6 s y se funden en un destello; luego se reparten de nuevo.
+  const f = (s / 2.0) % 1;
+  const g = suaveV(f / 0.8);
+  const destello = f > 0.8 ? Math.sin(((f - 0.8) / 0.2) * Math.PI) : 0;
+  return (
+    <group position={[0, 0.7, 0]}>
+      {Array.from({ length: 10 }).map((_, k) => {
+        const a = (k / 10) * Math.PI * 2;
+        const r = 0.7 * (1 - g);
+        return (
+          <mesh key={k} position={[Math.cos(a) * r, Math.sin(a * 3) * 0.2 * (1 - g), Math.sin(a) * r]}>
+            <sphereGeometry args={[0.05, 8, 6]} />
+            <meshStandardMaterial color={col} emissive={col} emissiveIntensity={em} transparent opacity={f > 0.85 ? 0 : 1} />
+          </mesh>
+        );
+      })}
+      <mesh>
+        <sphereGeometry args={[0.1 + 0.12 * destello, 16, 12]} />
+        <meshBasicMaterial color={[0.6 + 4 * destello * on, 2.4 * (0.3 + destello) * on + 0.3, 1 + destello]} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Los cinco monolitos; `on[i]` (0–1) enciende cada uno. Los apagados quedan casi invisibles. */
+export const MonolitosV: React.FC<{ s: number; on: number[] }> = ({ s, on }) => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[60, 60]} />
+      <meshStandardMaterial color="#070b16" roughness={0.5} metalness={0.4} />
+    </mesh>
+    <gridHelper args={[60, 60, "#1d5a8a", "#0f2a48"]} position={[0, 0.002, 0]} />
+    {POS_V.map((p, i) => {
+      const o = on[i] ?? 0;
+      const col = COLORES_V[i];
+      return (
+        <group key={i} position={p}>
+          {/* pedestal */}
+          <mesh position={[0, 0.05, 0]}>
+            <cylinderGeometry args={[0.7, 0.78, 0.1, 48]} />
+            <meshStandardMaterial color="#141c2e" emissive={col} emissiveIntensity={0.05 + 0.5 * o} metalness={0.6} roughness={0.35} />
+          </mesh>
+          {/* columna de vidrio */}
+          <mesh position={[0, 1.4, 0]}>
+            <boxGeometry args={[1.0, 2.8, 1.0]} />
+            <meshStandardMaterial color={col} transparent opacity={0.04 + 0.1 * o} emissive={col} emissiveIntensity={0.05 + 0.35 * o} depthWrite={false} />
+          </mesh>
+          {/* arista superior brillante */}
+          <mesh position={[0, 2.8, 0]}>
+            <boxGeometry args={[1.02, 0.04, 1.02]} />
+            <meshBasicMaterial color={new THREE.Color(col).multiplyScalar(0.2 + 2.5 * o)} toneMapped={false} />
+          </mesh>
+          <group position={[0, 0.15, 0]} scale={0.6 + 0.4 * o}>
+            {o > 0.02 && <EmblemaV i={i} s={s} on={o} />}
+          </group>
+          {o > 0.02 && <pointLight color={col} intensity={4 * o} distance={4} position={[0, 1.4, 0.9]} />}
+        </group>
+      );
+    })}
+  </group>
+);
+
+// ───────────── Dimensionalidad: 10 → 100 → 1000 casillas ─────────────
+
+/**
+ * Rejilla de 10 × 10 × 10 que se despliega: `y` (0–1) abre la segunda dimensión y `z` (0–1) la tercera.
+ * Con `disperso` (0–1) las casillas se apagan y quedan solo 100 datos "reales" repartidos: casi todo vacío.
+ */
+export const CuboDimension: React.FC<{ y: number; z: number; disperso: number }> = ({ y, z, disperso }) => {
+  const N = 1000;
+  const paso = 0.42;
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  const datos = useMemo(() => {
+    const r = azar(42);
+    const set = new Set<number>();
+    while (set.size < 100) set.add(Math.floor(r() * N));
+    return set;
+  }, []);
+  const m = useMemo(() => new THREE.Matrix4(), []);
+  const c = useMemo(() => new THREE.Color(), []);
+  React.useLayoutEffect(() => {
+    const im = ref.current;
+    if (!im) return;
+    for (let i = 0; i < N; i++) {
+      const ix = i % 10;
+      const iy = Math.floor(i / 10) % 10;
+      const iz = Math.floor(i / 100);
+      const visible = (iy === 0 || y > 0) && (iz === 0 || z > 0);
+      const esDato = datos.has(i);
+      let esc = visible ? 1 : 0;
+      if (disperso > 0 && !esDato) esc *= 1 - 0.75 * disperso;
+      m.makeScale(esc, esc, esc);
+      m.setPosition((ix - 4.5) * paso, (iy - 4.5) * paso * y, (iz - 4.5) * paso * z);
+      im.setMatrixAt(i, m);
+      if (esDato && disperso > 0) c.set("#ffd166").lerp(new THREE.Color("#ffd166"), 1).multiplyScalar(1 + 2 * disperso);
+      else c.set("#38c8ff").multiplyScalar(1 - 0.8 * disperso);
+      im.setColorAt(i, c);
+    }
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  });
+  return (
+    <group>
+      <instancedMesh ref={ref} args={[undefined, undefined, N]}>
+        <sphereGeometry args={[0.07, 10, 8]} />
+        <meshBasicMaterial toneMapped={false} />
+      </instancedMesh>
+      {/* aristas del espacio */}
+      <mesh scale={[10 * paso, Math.max(0.02, 10 * paso * y), Math.max(0.02, 10 * paso * z)]}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial color="#38c8ff" wireframe transparent opacity={0.25} />
+      </mesh>
+    </group>
+  );
+};

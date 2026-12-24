@@ -458,7 +458,8 @@ export const enPalabra = (l: LineaPlan, palabra: string, n = 0): number => {
   const buscada = norm(palabra);
   let vistos = 0;
   for (let i = 0; i < ps.length; i++) {
-    if (norm(ps[i]).includes(buscada)) {
+    // los números se comparan exactos ("1" no debe encontrar "10")
+    if (/^[0-9]+$/.test(buscada) ? norm(ps[i]) === buscada : norm(ps[i]).includes(buscada)) {
       if (vistos === n) {
         if (l.palabras) return l.at + Math.round(l.palabras[i][0] * 30);
         return l.at + Math.round((i / ps.length) * l.frames);
