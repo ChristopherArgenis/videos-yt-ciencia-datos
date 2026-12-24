@@ -1,0 +1,27 @@
+Qué es un data lake y en qué se diferencia de una base de datos y de un data warehouse (almacén de datos), explicado fácil con la historia de cómo guardamos los datos.
+Episodio 2 de la serie Big Data: de los archivos de papel al modelo relacional, el almacén de datos, el lago de datos y el lakehouse.
+
+Episodio 2 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad I, tema 1.4: evolución de los sistemas de gestión de datos). En 1956 el primer disco duro de IBM guardaba 5 millones de caracteres y pesaba casi una tonelada; hoy una microSD de 1 TB pesa menos de un gramo. Pero el gran cambio fue cómo organizamos los datos. Vemos por qué los archivos separados causaban redundancia e inconsistencia, las primeras bases de datos (IMS de IBM para el programa Apolo y el modelo de red de Charles Bachman), el modelo relacional de Edgar Codd (1970), SQL y las bases relacionales comerciales. Después, el almacén de datos (data warehouse) para analizar la historia, el data lake para guardar todo en bruto (esquema al leer contra esquema al escribir), el mito del pantano de datos y el lakehouse.
+
+Capítulos:
+00:00 Una tonelada por 5 megas
+00:32 Antes: papel y archivos
+01:00 Bases de datos: árboles y redes
+01:31 El modelo relacional
+02:05 El almacén de datos
+02:34 El lago de datos
+03:16 Mito: "un data lake es guardar todo y ya"
+03:40 Reto y resumen
+
+🧩 Reto: una tienda en línea guarda sus ventas del día, las fotos de sus productos y los comentarios de sus clientes. ¿Qué pondrías en una base relacional, qué en un almacén y qué en un lago? Déjalo en los comentarios.
+
+Fuentes: IBM y Computer History Museum (IBM 350 RAMAC, 1956; IMS para el programa Apolo); E. F. Codd, "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM (1970); D. Chamberlin y R. Boyce, SEQUEL (1974); Oracle (1979); W. H. Inmon, "Building the Data Warehouse" (1992); Apache Hadoop (2006); J. Dixon, "Pentaho, Hadoop, and Data Lakes" (14 de octubre de 2010); Databricks, lakehouse (2020). El disco, el almacén y el lago son animaciones 3D simplificadas; los archivos de clientes, las tablas y el árbol de piezas son ejemplos simplificados.
+
+Episodio anterior: Qué es Big Data y por qué mueve el mundo | Big Data #1
+Próximo episodio (muy pronto): Las V del Big Data | Big Data #3
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#datalake #bigdata #datosmasivos #basesdedatos #cienciadedatos

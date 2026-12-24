@@ -2694,3 +2694,14 @@ export const MiniBigData01: React.FC = () => (
     <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>datos creados en el mundo · IDC (estimación 2024)</div>
   </AbsoluteFill>
 );
+
+export const MiniBigData02: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.7) saturate(1.2) hue-rotate(-10deg)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #050913f2 0%, #050913b8 50%, #05091330 80%)" }} />
+    <div style={{ position: "absolute", left: 56, top: 40, fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: "#38c8ff", borderRadius: 12, padding: "6px 18px" }}>BIG DATA #2</div>
+    <div style={{ position: "absolute", left: 50, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 260, lineHeight: 0.95, color: "#38c8ff", textShadow: "0 0 50px #38c8ffaa, 0 10px 30px #000" }}>5 MB</div>
+    <div style={{ position: "absolute", left: 60, top: 410, fontFamily: FONT, fontWeight: 900, fontSize: 110, color: "#ffd166", textShadow: "0 8px 30px #000", rotate: "-2deg" }}>≈ 1 tonelada</div>
+    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>IBM 350 (1956): 5 millones de caracteres · casi 1 tonelada · IBM / Computer History Museum</div>
+  </AbsoluteFill>
+);

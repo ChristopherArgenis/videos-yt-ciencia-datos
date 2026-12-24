@@ -412,3 +412,13 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #bigdata #datosmasivos #cienciadedatos #industria40 #datos
 **Comentario fijado:** 🧩 Reto: ¿cuántos datos crees que generas tú en un día? Piensa en fotos, mensajes, mapas y videos. Déjalo en los comentarios 👇
 **Pantalla final:** Historia de la Computación #8 (IA y Ciencia de Datos) + lista «Big Data». Historia #8 enlaza a este episodio.
+
+### BD02 · De los archivos al data lake (4:22)
+**Título:** Qué es un data lake y de dónde viene | Big Data #2 (50)
+**Alternativas:** De los archivos al data lake | Big Data #2 (42) · Data lake vs data warehouse | Big Data #2 (41)
+**Miniatura:** `Mini-BD02-Data-Lake` → ciudad de datos + «5 MB» gigante en cian + «≈ 1 tonelada» en amarillo + chip «BIG DATA #2»
+**Voz:** alex_nicola · Primer video con fondo rejilla y subtítulos karaoke · 3D con look de cine: disco IBM 350 (brazo lector en ciclo fijo), almacén de datos (una caja por ciclo: banda → limpieza → estante) y lago de datos (cuatro ríos a ritmo constante, una onda por llegada).
+**Descripción:** `videos/bd02-data-lake/descripcion.txt` (sin código; este episodio no lleva código).
+**#:** #datalake #bigdata #datosmasivos #basesdedatos #cienciadedatos
+**Comentario fijado:** 🧩 Reto: una tienda en línea guarda sus ventas del día, las fotos de sus productos y los comentarios de sus clientes. ¿Qué pondrías en una base relacional, qué en un almacén y qué en un lago? Déjalo en los comentarios 👇
+**Pantalla final:** Big Data #1 + lista «Big Data». Al publicar, poner en BD01 una tarjeta hacia este episodio.
