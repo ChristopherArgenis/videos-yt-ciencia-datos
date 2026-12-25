@@ -432,3 +432,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #bigdata #las5v #datosmasivos #cienciadedatos #googleflutrends
 **Comentario fijado:** 🧩 Reto: una app de mapas recibe la ubicación de millones de autos cada segundo para calcular el tráfico. ¿Cuál de las V es su mayor reto: volumen, velocidad, variedad, veracidad o valor? Déjalo en los comentarios 👇
 **Pantalla final:** Big Data #2 + lista «Big Data». Al publicar, poner en BD02 una tarjeta hacia este episodio.
+
+### BD04 · SQL vs NoSQL (4:36)
+**Título:** SQL vs NoSQL: 4 formas de guardar datos | Big Data #4 (53)
+**Alternativas:** SQL vs NoSQL: cuál base de datos usar | Big Data #4 (51) · SQL vs NoSQL explicado fácil | Big Data #4 (42)
+**Miniatura:** `Mini-BD04` «¿Solo tablas? ¡Hay 4 más!» con la tabla SQL al centro y un anillo de las 4 familias NoSQL con iconos (llave, documento, columnas, grafo) sobre la ciudad de datos.
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · 3D con look de cine: torre de consultas (una llave cada 0.5 s, una fila de salida), tablas CLIENTES y PEDIDOS con haces del JOIN cada 0.5 s desde «unir», y 4 estaciones NoSQL (casilleros: una llave por segundo; documentos: una carpeta cada 2 s; columnas anchas: una celda cada 0.5 s; grafo: un salto por segundo).
+**Código:** en 02:34 (la misma consulta en SQL, Redis, MongoDB y Cypher). No va en la descripción.
+**Descripción:** `videos/bd04-sql-nosql/descripcion.txt`.
+**#:** #sqlvsnosql #bigdata #nosql #basesdedatos #datosmasivos
+**Comentario fijado:** 🧩 Reto: una app de música guarda la sesión de cada usuario, las canciones con todos sus datos y quién sigue a quién. ¿Qué modelo usarías para cada cosa: SQL, llave-valor, documentos, columnas anchas o grafos? Déjalo en los comentarios 👇
+**Pantalla final:** Big Data #3 + lista «Big Data». Al publicar, poner en BD03 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.

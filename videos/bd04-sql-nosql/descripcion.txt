@@ -1,0 +1,29 @@
+SQL vs NoSQL explicado fácil: qué es una base de datos relacional y las 4 familias NoSQL (llave-valor, documentos, columnas anchas y grafos), con ejemplos reales.
+Episodio 4 de la serie Big Data: tipos de datos, cuándo conviene cada base de datos y tres mitos de NoSQL.
+
+Episodio 4 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad II, tema 2.2: tipos de datos; Unidad IV, tema 4.1: modelos NoSQL). En la temporada navideña de 2004, Amazon tuvo fallas en su base de datos y descubrió que cerca del 70 % de las operaciones solo buscaban una llave y devolvían una fila. Vemos los datos estructurados, semiestructurados y no estructurados; cómo funcionan las bases SQL (tablas, uniones y transacciones de todo o nada) y por qué les cuesta crecer hacia los lados; las cuatro familias NoSQL con ejemplos (Redis, DynamoDB, MongoDB, Bigtable, Cassandra y Neo4j); la misma consulta escrita en cuatro bases distintas; tres mitos de NoSQL y una guía para elegir.
+
+Capítulos:
+00:00 El carrito de Amazon
+00:28 Tipos de datos
+00:58 Cómo funciona SQL
+01:32 Las 4 familias NoSQL
+02:34 La misma pregunta, 4 veces (código)
+02:53 Mitos de NoSQL
+03:33 ¿Cuál conviene?
+04:00 Reto y resumen
+
+💻 El código (la misma consulta en SQL, llave-valor, documentos y grafos) aparece en el minuto 02:34.
+
+🧩 Reto: una app de música guarda la sesión de cada usuario, las canciones con todos sus datos y quién sigue a quién. ¿Qué modelo usarías para cada cosa? Déjalo en los comentarios.
+
+Fuentes: W. Vogels, "A Decade of Dynamo: Powering the next wave of high-performance, internet-scale applications", All Things Distributed (2 de octubre de 2017); M. Fowler, "NosqlDefinition", martinfowler.com (2012), sobre la reunión organizada por Johan Oskarsson en San Francisco (11 de junio de 2009); Stack Overflow Developer Survey 2024, bases de datos más usadas (PostgreSQL 48.7 %, MySQL 40.3 %). Las tablas, la torre, los casilleros, las carpetas, las columnas y el grafo son ilustraciones y ejemplos simplificados.
+
+Episodio anterior: Las 5 V del Big Data y sus mitos | Big Data #3
+Próximo episodio (muy pronto): Sistemas distribuidos y HDFS | Big Data #5
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#sqlvsnosql #bigdata #nosql #basesdedatos #datosmasivos

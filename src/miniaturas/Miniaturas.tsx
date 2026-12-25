@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C, FONT, MONO } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { COLORES_V, CuboDimension } from "../kit/three/BigData3D";
+import { COLORES_NOSQL, COLORES_V, CuboDimension } from "../kit/three/BigData3D";
 import { Anticitera, CircuitoShannon, MotorDiferencias, PilaListados, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
 import { Humanoide } from "../kit/three/Humanoide";
 import { DE_PIE, SENALA_FRENTE } from "../kit/three/poses";
@@ -2889,3 +2889,103 @@ export const MiniBigData03C: React.FC = () => (
     <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>maldición de la dimensionalidad · ejemplo simplificado</div>
   </AbsoluteFill>
 );
+
+// ---------- Big Data #4 · SQL vs NoSQL ----------
+const ICONOS_NOSQL: React.FC<{ i: number; c: string }> = ({ i, c }) => {
+  const st = { fill: "none", stroke: c, strokeWidth: 5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (i === 0)
+    // llave-valor: llave
+    return (
+      <g {...st}>
+        <circle cx={-14} cy={0} r={13} />
+        <path d="M-1 0 H26 M16 0 V10 M24 0 V8" />
+      </g>
+    );
+  if (i === 1)
+    // documentos: hoja con esquina doblada y renglones
+    return (
+      <g {...st}>
+        <path d="M-16 -24 H8 L18 -14 V24 H-16 Z M8 -24 V-14 H18" />
+        <path d="M-9 -4 H11 M-9 6 H11 M-9 16 H4" />
+      </g>
+    );
+  if (i === 2)
+    // columnas anchas: filas de largo distinto
+    return (
+      <g {...st}>
+        <path d="M-24 -16 H4 M-24 -4 H24 M-24 8 H12 M-24 20 H20" strokeWidth={7} />
+      </g>
+    );
+  // grafos: nodos unidos
+  return (
+    <g {...st}>
+      <path d="M-16 12 L0 -14 L18 8 Z M0 -14 L-2 22" strokeWidth={3} />
+      {[[-16, 12], [0, -14], [18, 8], [-2, 22]].map(([x, y], k) => (
+        <circle key={k} cx={x} cy={y} r={6} fill={c} stroke="none" />
+      ))}
+    </g>
+  );
+};
+
+export const MiniBigData04: React.FC = () => {
+  const cx = 930, cy = 385, R = 215;
+  const nombres = ["LLAVE-VALOR", "DOCUMENTOS", "COLUMNAS", "GRAFOS"];
+  const pts = nombres.map((_, i) => {
+    const a = (-135 + i * 90) * (Math.PI / 180);
+    return [cx + R * Math.cos(a), cy + R * Math.sin(a)] as const;
+  });
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at ${cx}px ${cy}px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brilloN" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke={BD_CIAN} strokeOpacity={0.5} strokeWidth={3} filter="url(#brilloN)" />
+        <circle cx={cx} cy={cy} r={R + 34} fill="none" stroke={BD_CIAN} strokeOpacity={0.25} strokeWidth={2} strokeDasharray="4 12" />
+        <circle cx={cx} cy={cy} r={R - 75} fill="none" stroke={BD_CIAN} strokeOpacity={0.2} strokeWidth={2} strokeDasharray="30 14" />
+        {pts.map(([x, y], i) => (
+          <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={COLORES_NOSQL[i]} strokeOpacity={0.5} strokeWidth={2} strokeDasharray="6 8" />
+        ))}
+        {/* núcleo: la tabla de SQL */}
+        <g transform={`translate(${cx},${cy})`}>
+          <rect x={-92} y={-74} width={184} height={148} rx={16} fill="#050913" stroke={BD_CIAN} strokeWidth={4} filter="url(#brilloN)" />
+          <rect x={-70} y={-50} width={140} height={22} rx={4} fill={BD_CIAN} />
+          {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
+            <rect key={`${r}${c}`} x={-70 + c * 48} y={-20 + r * 22} width={44} height={18} rx={3} fill={BD_CIAN} fillOpacity={0.28} />
+          )))}
+          <text x={0} y={-33} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={17} fill="#050913">SQL</text>
+        </g>
+        {pts.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x},${y})`}>
+            <circle r={58} fill="#071022" stroke={COLORES_NOSQL[i]} strokeWidth={5} filter="url(#brilloN)" />
+            <circle r={58} fill={COLORES_NOSQL[i]} fillOpacity={0.1} />
+            <ICONOS_NOSQL i={i} c={COLORES_NOSQL[i]} />
+          </g>
+        ))}
+        {pts.map(([x, y], i) => {
+          const abajo = y > cy;
+          return (
+            <g key={`t${i}`} transform={`translate(${x},${y + (abajo ? 88 : -74)})`}>
+              <rect x={-80} y={-20} width={160} height={30} rx={8} fill={COLORES_NOSQL[i]} />
+              <text x={0} y={3} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={19} fill="#050913">{nombres[i]}</text>
+            </g>
+          );
+        })}
+        <text x={cx} y={cy + R + 112} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={20} fill="#dfe6ff" fillOpacity={0.85}>NoSQL · 4 familias</text>
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #4</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 168, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>¿Solo<br />tablas?</div>
+      <div style={{ position: "absolute", left: 56, top: 495, fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#ffd166", textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>¡Hay 4 más!</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>SQL vs NoSQL · ilustración</div>
+    </AbsoluteFill>
+  );
+};
