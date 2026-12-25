@@ -1,0 +1,124 @@
+{
+  "id": "bd04-sql-nosql",
+  "titulo": "SQL vs NoSQL: 4 formas de guardar datos | Big Data #4",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "El carrito de Amazon",
+      "pantalla": "3D con look de cine: un gran servidor de base de datos relacional (torre de vidrio con tablas que giran dentro) recibe un río de peticiones. Cada petición es una llave pequeña («carrito:42») que entra y sale con una sola fila. Contador 2D: «70 % de las operaciones: una llave → una fila». Ficha: «Amazon · temporada navideña 2004». Fuente: W. Vogels, «A Decade of Dynamo», All Things Distributed (2017).",
+      "voz": {
+        "g1": "En la temporada navideña de dos mil cuatro, Amazon tuvo fallas en su base de datos justo cuando más gente compraba. Al revisar cómo la usaban, encontraron algo curioso.",
+        "g2": "Cerca del setenta por ciento de las operaciones solo buscaban una llave y devolvían una sola fila. Usaban una base de datos capaz de todo para un trabajo de casillero. ¿Hay una forma mejor de guardar cada tipo de dato?"
+      },
+      "sub": {
+        "g1": "En la temporada navideña de 2004, Amazon tuvo fallas en su base de datos justo cuando más gente compraba. Al revisar cómo la usaban, encontraron algo curioso.",
+        "g2": "Cerca del 70 % de las operaciones solo buscaban una llave y devolvían una sola fila. Usaban una base de datos capaz de todo para un trabajo de casillero. ¿Hay una forma mejor de guardar cada tipo de dato?"
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #4». Chip: «PUA Datos Masivos · Unidad II tema 2.2 · Unidad IV tema 4.1».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio cuatro: SQL contra NoSQL, y las cuatro formas más comunes de guardar datos."
+      }
+    },
+    {
+      "id": "tipos",
+      "capitulo": "Tipos de datos",
+      "pantalla": "2D sobre la rejilla: tres tarjetas que aparecen al nombrarlas. ESTRUCTURADOS: una tabla con columnas fijas (id, nombre, total). SEMIESTRUCTURADOS: un JSON con campos anidados ({\"cliente\": 42, \"productos\": [...]}). NO ESTRUCTURADOS: iconos de foto, audio y texto libre. Barra de abajo: «la mayoría de los datos nuevos no caben en una tabla». Ejemplo simplificado.",
+      "voz": {
+        "t1": "Primero, los tipos de datos. Los estructurados caben en una tabla: cada fila tiene las mismas columnas, como un pedido con su número, su cliente y su total.",
+        "t2": "Los semiestructurados tienen etiquetas, pero no una forma fija: un pedido puede traer dos productos y otro, veinte, cada uno con sus propios detalles. Y los no estructurados no tienen forma: fotos, audios, correos.",
+        "t3": "Durante décadas, casi todo se guardó en tablas. Pero cuando llegaron las redes sociales, los celulares y los sensores, muchos datos dejaron de caber ahí."
+      },
+      "sub": {
+        "t2": "Los semiestructurados tienen etiquetas, pero no una forma fija: un pedido puede traer 2 productos y otro, 20, cada uno con sus propios detalles. Y los no estructurados no tienen forma: fotos, audios, correos."
+      }
+    },
+    {
+      "id": "sql",
+      "capitulo": "Cómo funciona SQL",
+      "pantalla": "3D con look de cine: dos tablas de vidrio (CLIENTES y PEDIDOS) flotando sobre la rejilla. Un haz de luz une la columna cliente_id de PEDIDOS con id de CLIENTES (el JOIN) y las filas que coinciden se encienden juntas. Luego: transferencia bancaria simplificada: cuenta A −100, cuenta B +100; si falla a la mitad, ambas vuelven a su valor (sello «TODO O NADA»). Chip «transacción». Ejemplo simplificado.",
+      "voz": {
+        "q1": "Las bases de datos relacionales, las que usan SQL, guardan todo en tablas con un esquema fijo: antes de guardar el primer dato, decides qué columnas habrá.",
+        "q2": "Su gran ventaja es unir tablas. Con una sola consulta cruzas clientes con pedidos, aunque estén guardados por separado.",
+        "q3": "Y son muy estrictas con los cambios. Si transfieres cien pesos y el sistema falla a la mitad, no se pierde el dinero: o pasa todo, o no pasa nada. Por eso los bancos las siguen usando.",
+        "q4": "El problema: crecen mejor hacia arriba, con una computadora más grande, que hacia los lados, repartiendo los datos entre muchas computadoras."
+      },
+      "sub": {
+        "q3": "Y son muy estrictas con los cambios. Si transfieres 100 pesos y el sistema falla a la mitad, no se pierde el dinero: o pasa todo, o no pasa nada. Por eso los bancos las siguen usando."
+      }
+    },
+    {
+      "id": "nosql",
+      "capitulo": "Las 4 familias NoSQL",
+      "pantalla": "3D con look de cine, una estructura por familia, con la cámara pasando de una a otra (ciclo fijo de cada pieza): (1) LLAVE-VALOR: pared de casilleros; una llave «carrito:42» entra y se abre un solo casillero cada 1 s. Ejemplos: Redis, DynamoDB. (2) DOCUMENTOS: carpetas que se abren y muestran un JSON con productos anidados. Ejemplo: MongoDB. (3) COLUMNAS ANCHAS: filas larguísimas donde cada fila tiene columnas distintas, agrupadas por familias; un barrido de luz recorre una columna. Ejemplos: Bigtable (Google, 2006), Cassandra (Facebook, 2008). (4) GRAFOS: nodos de personas unidos por flechas «sigue a»; un pulso salta de amigo en amigo, un salto por segundo. Ejemplo: Neo4j. Cada familia con chip «úsalo para…».",
+      "voz": {
+        "n1": "Así nació el movimiento NoSQL: bases de datos que cambian la tabla por otras formas, pensadas para repartirse entre muchas computadoras. Hay cuatro familias principales.",
+        "n2": "La primera, llave y valor: como una pared de casilleros. Das la llave y te entrega lo que hay dentro, en milisegundos. Es ideal para carritos de compra y sesiones. Ejemplos: Redis y DynamoDB, heredera del sistema que Amazon creó después de aquellas fallas.",
+        "n3": "La segunda, documentos: cada registro es una carpeta completa, con todo lo que necesita adentro. Un pedido guarda sus productos, sus precios y su dirección juntos, sin repartirlos en varias tablas. Ejemplo: MongoDB.",
+        "n4": "La tercera, columnas anchas: filas enormes donde cada fila puede tener columnas distintas, agrupadas por familias. Aguantan muchísimas escrituras por segundo. Ejemplos: Bigtable, de Google, y Cassandra, que nació en Facebook.",
+        "n5": "Y la cuarta, grafos: guardan las relaciones como algo tan importante como los datos. Preguntar quiénes son los amigos de tus amigos es un paseo por las flechas, no un cruce de tablas gigantes. Ejemplo: Neo4j."
+      }
+    },
+    {
+      "id": "codigo",
+      "capitulo": "La misma pregunta, 4 veces",
+      "pantalla": "2D, tarjeta de código con 4 líneas que aparecen una por una, cada una con el chip de su modelo y su color: SQL → SELECT * FROM pedidos WHERE cliente = 42; · Llave-valor (Redis) → GET carrito:42 · Documentos (MongoDB) → db.pedidos.find({ cliente: 42 }) · Grafos (Cypher, Neo4j) → MATCH (:Cliente {id: 42})-[:COMPRO]->(p) RETURN p. Nota: «Cassandra usa CQL, casi igual a SQL». Ejemplo simplificado.",
+      "voz": {
+        "c1": "Este es el código: la misma pregunta, los pedidos del cliente cuarenta y dos, en cuatro bases de datos distintas. En SQL, en un almacén de llave y valor, en uno de documentos y en uno de grafos.",
+        "c2": "Fíjate que cada una pregunta a su manera: la de llave y valor solo entiende de llaves, y la de grafos piensa en caminos."
+      },
+      "sub": {
+        "c1": "Este es el código: la misma pregunta, los pedidos del cliente 42, en 4 bases de datos distintas. En SQL, en un almacén de llave y valor, en uno de documentos y en uno de grafos."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos de NoSQL",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean a VERDAD (como en el #3). Mito 1: «NoSQL = no usar SQL» → «Not only SQL» (reunión de San Francisco, 11 jun 2009). Mito 2: «NoSQL reemplazó a SQL» → barra: PostgreSQL 49 %, MySQL 40 % de los desarrolladores (Stack Overflow Developer Survey 2024). Mito 3: «NoSQL no tiene esquema» → «el esquema se mueve al código que lee los datos».",
+      "voz": {
+        "m1": "Mito uno: NoSQL significa no usar SQL. Falso. El nombre se popularizó en una reunión en San Francisco en dos mil nueve, y pronto se leyó como no solo SQL. Hoy varias bases NoSQL aceptan consultas muy parecidas a SQL.",
+        "m2": "Mito dos: NoSQL reemplazó a SQL. Falso. En la encuesta de Stack Overflow de dos mil veinticuatro, las bases más usadas fueron PostgreSQL, con cuarenta y nueve por ciento, y MySQL, con cuarenta. Las dos son relacionales.",
+        "m3": "Mito tres: NoSQL no tiene esquema. Tampoco. El esquema no desaparece: se mueve al programa que lee los datos. Si nadie lo cuida, cada documento termina con una forma distinta."
+      },
+      "sub": {
+        "m1": "Mito 1: NoSQL significa no usar SQL. Falso. El nombre se popularizó en una reunión en San Francisco en 2009, y pronto se leyó como «no solo SQL». Hoy varias bases NoSQL aceptan consultas muy parecidas a SQL.",
+        "m2": "Mito 2: NoSQL reemplazó a SQL. Falso. En la encuesta de Stack Overflow de 2024, las bases más usadas fueron PostgreSQL, con 49 %, y MySQL, con 40 %. Las dos son relacionales.",
+        "m3": "Mito 3: NoSQL no tiene esquema. Tampoco. El esquema no desaparece: se mueve al programa que lee los datos. Si nadie lo cuida, cada documento termina con una forma distinta."
+      }
+    },
+    {
+      "id": "cual",
+      "capitulo": "¿Cuál conviene?",
+      "pantalla": "2D: guía rápida en 5 filas, cada una con su icono: «dinero y relaciones entre tablas → SQL» · «leer y escribir por llave, muy rápido → llave-valor» · «registros con forma variable → documentos» · «muchísimas escrituras repartidas → columnas anchas» · «relaciones y caminos → grafos». Abajo: «persistencia políglota: varias a la vez».",
+      "voz": {
+        "k1": "Entonces, ¿cuál conviene? Depende de la pregunta. Si manejas dinero o necesitas cruzar tablas, SQL. Si lees y escribes por llave a toda velocidad, llave y valor. Si cada registro tiene forma distinta, documentos. Si escribes muchísimo y en todo el mundo, columnas anchas. Y si lo importante son las relaciones, grafos.",
+        "k2": "En la práctica, las grandes empresas usan varias a la vez, cada una para lo que hace mejor. A eso se le llama persistencia políglota."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "2D: tarjeta RETO con tres datos de una app de música: «la sesión de cada usuario» · «las canciones con sus datos» · «quién sigue a quién». Chips de los modelos debajo. Rótulo: «¿Qué modelo usarías para cada uno? Déjalo en los comentarios». Después, resumen con las 4 familias + SQL.",
+      "voz": {
+        "r1": "Un reto para ti: una app de música guarda la sesión de cada usuario, las canciones con todos sus datos, y quién sigue a quién. ¿Qué modelo usarías para cada cosa? Déjalo en los comentarios.",
+        "r2": "En resumen: SQL guarda tablas con reglas estrictas y es el estándar. NoSQL tiene cuatro familias: llave y valor, documentos, columnas anchas y grafos. Ninguna es mejor en todo: cada una responde mejor un tipo de pregunta."
+      }
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Cierre de la serie: próximo episodio «Sistemas distribuidos y HDFS | Big Data #5» + cierre estándar del canal.",
+      "voz": {
+        "x1": "En el próximo episodio: qué pasa cuando los datos no caben en una sola computadora. Sistemas distribuidos y HDFS.",
+        "x2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
