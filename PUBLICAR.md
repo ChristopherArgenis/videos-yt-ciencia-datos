@@ -426,7 +426,7 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 ### BD03 · Las V del Big Data (3:20)
 **Título:** Las 5 V del Big Data y sus mitos | Big Data #3 (46)
 **Alternativas:** Las V del Big Data | Big Data #3 (32) · Las 5 V del Big Data: el error de Google | Big Data #3 (54)
-**Miniatura:** `Mini-BD03-Las-V` → «Google» en blanco + «falló» en coral + «× 2» en amarillo sobre las curvas de la gripe (Google en cian, médicos en blanco) + chip «BIG DATA #3»
+**Miniatura (3 opciones, falta elegir):** `Mini-BD03-A` «Google falló» + visor con las curvas y «×2» sobre la ciudad de datos · `Mini-BD03-B` «5 V ¿verdad o mito?» con los monolitos 3D · `Mini-BD03-C` «Más datos ≠ mejor» con el cubo de datos dispersos
 **Voz:** voz_c (VoxCPM2), la primera vez en el canal · Rejilla + karaoke · 3D con look de cine: cinco monolitos de las V, cada uno con su ciclo fijo (volumen: un bloque cada 0.6 s; velocidad: una vuelta cada 1.5 s; variedad: una vuelta cada 4 s; veracidad: un dato cada 1.2 s y uno de cada cuatro descartado; valor: convergen cada 2 s), y un cubo de 1 000 casillas para la dimensionalidad.
 **Descripción:** `videos/bd03-las-v/descripcion.txt` (sin código; este episodio no lleva código).
 **#:** #bigdata #las5v #datosmasivos #cienciadedatos #googleflutrends

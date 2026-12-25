@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C, FONT, MONO } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
+import { CuboDimension, MonolitosV } from "../kit/three/BigData3D";
 import { Anticitera, CircuitoShannon, MotorDiferencias, PilaListados, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
 import { Humanoide } from "../kit/three/Humanoide";
 import { DE_PIE, SENALA_FRENTE } from "../kit/three/poses";
@@ -2706,35 +2707,103 @@ export const MiniBigData02: React.FC = () => (
   </AbsoluteFill>
 );
 
-// Big Data #3: Google Flu Trends estimó más del doble que los médicos (Nature, 2013)
-const curvaGripe = (alto: number) => {
+// ───────────── Big Data #3: tres diseños (fondo ciudad de datos / 3D, look HUD) ─────────────
+const BD_CIAN = "#38c8ff";
+const curvaGripe = (alto: number, w: number, h: number) => {
   const pts: string[] = [];
-  for (let i = 0; i <= 60; i++) {
-    const x = i / 60;
-    const y = 0.08 * Math.exp(-((x - 0.3) ** 2) / 0.006) + alto * Math.exp(-((x - 0.78) ** 2) / 0.004);
-    pts.push(`${(40 + x * 560).toFixed(1)},${(470 - y * 380).toFixed(1)}`);
+  for (let i = 0; i <= 80; i++) {
+    const x = i / 80;
+    const y = 0.1 * Math.exp(-((x - 0.28) ** 2) / 0.006) + alto * Math.exp(-((x - 0.74) ** 2) / 0.0045);
+    pts.push(`${(x * w).toFixed(1)},${(h - y * h * 0.95).toFixed(1)}`);
   }
   return pts.join(" ");
 };
-export const MiniBigData03: React.FC = () => (
-  <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(ellipse at 75% 60%, #0b2a44 0%, #050913 65%)" }}>
-    <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
-      {Array.from({ length: 14 }, (_, i) => (
-        <line key={i} x1={640 + (i - 6.5) * 60} y1={560} x2={640 + (i - 6.5) * 260} y2={720} stroke="#38c8ff" strokeOpacity={0.25} strokeWidth={2} />
-      ))}
-      {[560, 585, 620, 670].map((y) => (
-        <line key={y} x1={0} y1={y} x2={1280} y2={y} stroke="#38c8ff" strokeOpacity={0.2} strokeWidth={2} />
-      ))}
-      <g transform="translate(640,40)">
-        <polyline points={curvaGripe(0.45)} fill="none" stroke="#ffffff" strokeWidth={8} strokeLinejoin="round" />
-        <polyline points={curvaGripe(0.95)} fill="none" stroke="#38c8ff" strokeWidth={10} strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 14px #38c8ff)" }} />
-        <line x1={477} y1={110} x2={477} y2={300} stroke="#ff6b6b" strokeWidth={5} strokeDasharray="12 10" />
-      </g>
-    </svg>
-    <div style={{ position: "absolute", left: 56, top: 40, fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: "#38c8ff", borderRadius: 12, padding: "6px 18px" }}>BIG DATA #3</div>
-    <div style={{ position: "absolute", left: 50, top: 130, fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 0.95, color: "#ffffff", textShadow: "0 10px 30px #000" }}>Google</div>
-    <div style={{ position: "absolute", left: 50, top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 0.95, color: "#ff6b6b", textShadow: "0 0 40px #ff6b6b88, 0 10px 30px #000" }}>falló</div>
-    <div style={{ position: "absolute", left: 860, top: 150, fontFamily: FONT, fontWeight: 900, fontSize: 130, color: "#ffd166", textShadow: "0 0 40px #ffd16688, 0 8px 24px #000", rotate: "-4deg" }}>× 2</div>
+/** Fondo de la serie: ciudad de datos + degradado + líneas de barrido. */
+const FondoCiudadBD: React.FC<{ tono?: string; pos?: string }> = ({ tono = "-10deg", pos = "50% 40%" }) => (
+  <>
+    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: `brightness(0.75) saturate(1.25) hue-rotate(${tono})` }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #050913f5 0%, #050913c0 42%, #05091340 78%, #05091380 100%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff06 0 2px, transparent 2px 5px)" }} />
+  </>
+);
+const ChipBD3: React.FC = () => (
+  <div style={{ position: "absolute", left: 56, top: 40, display: "flex", gap: 12, alignItems: "center" }}>
+    <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #3</div>
+  </div>
+);
+/** Esquinas tipo visor. */
+const Esquinas: React.FC<{ color: string; t?: number }> = ({ color, t = 4 }) => (
+  <>
+    {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => (
+      <div key={`${x}${y}`} style={{ position: "absolute", [x ? "right" : "left"]: -2, [y ? "bottom" : "top"]: -2, width: 34, height: 34,
+        [`border${y ? "Bottom" : "Top"}`]: `${t}px solid ${color}`, [`border${x ? "Right" : "Left"}`]: `${t}px solid ${color}` }} />
+    ))}
+  </>
+);
+
+// A · «Google falló»: visor holográfico con las dos curvas
+export const MiniBigData03A: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+    <FondoCiudadBD />
+    <div style={{ position: "absolute", left: 690, top: 150, width: 540, height: 380, background: "linear-gradient(160deg, #0a1a30cc, #050913e6)", border: `2px solid ${BD_CIAN}55`, borderRadius: 18, boxShadow: `0 0 60px ${BD_CIAN}33, inset 0 0 40px ${BD_CIAN}18` }}>
+      <Esquinas color={BD_CIAN} />
+      <svg width={540} height={380} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 9 }, (_, i) => <line key={`v${i}`} x1={30 + i * 60} y1={30} x2={30 + i * 60} y2={340} stroke={BD_CIAN} strokeOpacity={0.12} />)}
+        {Array.from({ length: 6 }, (_, i) => <line key={`h${i}`} x1={30} y1={40 + i * 60} x2={510} y2={40 + i * 60} stroke={BD_CIAN} strokeOpacity={0.12} />)}
+        <g transform="translate(30,40)">
+          <polygon points={`0,300 ${curvaGripe(0.95, 480, 300)} 480,300`} fill={BD_CIAN} fillOpacity={0.12} />
+          <polyline points={curvaGripe(0.45, 480, 300)} fill="none" stroke="#ffffff" strokeWidth={6} strokeLinejoin="round" />
+          <polyline points={curvaGripe(0.95, 480, 300)} fill="none" stroke={BD_CIAN} strokeWidth={8} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 12px ${BD_CIAN})` }} />
+          <line x1={355} y1={20} x2={355} y2={165} stroke="#ff6b6b" strokeWidth={4} strokeDasharray="10 8" />
+          <circle cx={355} cy={17} r={9} fill="#ff6b6b" style={{ filter: "drop-shadow(0 0 10px #ff6b6b)" }} />
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 22, top: 16, fontFamily: MONO, fontSize: 18, color: "#9fb4d8" }}>
+        <span style={{ color: BD_CIAN }}>━ Google</span>  <span style={{ color: "#fff" }}>━ médicos</span>
+      </div>
+      <div style={{ position: "absolute", right: 22, top: 40, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#ffd166", textShadow: "0 0 30px #ffd16699, 0 6px 20px #000", rotate: "-4deg" }}>×2</div>
+    </div>
+    <ChipBD3 />
+    <div style={{ position: "absolute", left: 50, top: 150, fontFamily: FONT, fontWeight: 900, fontSize: 168, lineHeight: 0.95, color: "#ffffff", textShadow: "0 10px 30px #000" }}>Google</div>
+    <div style={{ position: "absolute", left: 50, top: 318, fontFamily: FONT, fontWeight: 900, fontSize: 168, lineHeight: 0.95, color: "#ff6b6b", textShadow: "0 0 50px #ff6b6baa, 0 10px 30px #000" }}>falló</div>
     <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>Google Flu Trends vs. médicos (CDC), 2013 · curvas simplificadas · Nature (2013)</div>
+  </AbsoluteFill>
+);
+
+// B · «5 V»: los cinco monolitos en 3D
+export const MiniBigData03B: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#03050b" }}>
+    <AbsoluteFill>
+      <Lienzo cam={{ pos: [7.5, 1.2, 11.5], mira: [-2.2, 1.6, 0], fov: 38 }} fondo="#03050b" ambiente={0.25} luz={{ pos: [-3, 8, 6], intensidad: 0.8, color: "#cfe0ff" }} cine={{ exposicion: 1.9, rayos: 0, bloom: 1.1, umbral: 0.6, negros: 0.2 }} bruma={{ color: "#03050b", densidad: 0.035 }}>
+        <MonolitosV s={7.35} on={[1, 1, 1, 1, 1]} />
+      </Lienzo>
+    </AbsoluteFill>
+    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", opacity: 0.45, mixBlendMode: "screen", filter: "hue-rotate(-10deg)", maskImage: "linear-gradient(180deg, #000 0%, #000 35%, transparent 60%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #03050bf0 0%, #03050bb0 30%, #03050b00 55%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+    <ChipBD3 />
+    <div style={{ position: "absolute", left: 40, top: 110, fontFamily: FONT, fontWeight: 900, fontSize: 290, lineHeight: 1, letterSpacing: -8,
+      background: `linear-gradient(180deg, #ffffff 10%, ${BD_CIAN} 75%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>5 V</div>
+    <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 84, color: "#ffd166", textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>¿verdad o mito?</div>
+    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>volumen · velocidad · variedad · veracidad · valor · ilustración 3D</div>
+  </AbsoluteFill>
+);
+
+// C · «Más datos ≠ mejor»: cubo de datos dispersos sobre la ciudad
+export const MiniBigData03C: React.FC = () => (
+  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#03050b" }}>
+    <AbsoluteFill>
+      <Lienzo cam={{ pos: [6.5, 4.2, 9.5], mira: [-2.4, 0.2, 0], fov: 40 }} fondo="#03050b" ambiente={0.2} luz={{ pos: [-3, 8, 6], intensidad: 0.6 }} cine={{ exposicion: 1.4, rayos: 0, bloom: 0.8, umbral: 0.7, negros: 0.25 }} bruma={{ color: "#03050b", densidad: 0.02 }}>
+        <CuboDimension y={1} z={1} disperso={1} />
+      </Lienzo>
+    </AbsoluteFill>
+    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%", opacity: 0.35, mixBlendMode: "screen", filter: "hue-rotate(-10deg)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #03050bf2 0%, #03050bb8 40%, #03050b10 70%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+    <ChipBD3 />
+    <div style={{ position: "absolute", left: 50, top: 150, fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.98, color: "#ffffff", textShadow: "0 10px 30px #000" }}>Más<br />datos</div>
+    <div style={{ position: "absolute", left: 50, top: 455, fontFamily: FONT, fontWeight: 900, fontSize: 130, color: "#ff6b6b", textShadow: "0 0 50px #ff6b6baa, 0 10px 30px #000" }}>≠ mejor</div>
+    <div style={{ position: "absolute", right: 60, top: 60, fontFamily: MONO, fontSize: 22, color: "#ffd166", border: "2px solid #ffd16688", background: "#0a0f1ccc", borderRadius: 10, padding: "8px 16px" }}>● 100 datos · 1 000 casillas</div>
+    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>maldición de la dimensionalidad · ejemplo simplificado</div>
   </AbsoluteFill>
 );
