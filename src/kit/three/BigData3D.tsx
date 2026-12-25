@@ -985,3 +985,338 @@ export const CuboDimension: React.FC<{ y: number; z: number; disperso: number }>
     </group>
   );
 };
+
+// ═════════════ Big Data #4 · SQL vs NoSQL ═════════════
+
+const fr = (x: number) => x - Math.floor(x);
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const pulso = (edad: number, dur = 0.35) => (edad >= 0 && edad < dur * 3 ? Math.exp(-edad / dur) : 0);
+
+/** Piso oscuro con cuadrícula cian (el mismo de los monolitos). */
+export const PisoBD: React.FC<{ tam?: number }> = ({ tam = 80 }) => (
+  <>
+    <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[tam, tam]} />
+      <meshStandardMaterial color="#070b16" roughness={0.5} metalness={0.4} />
+    </mesh>
+    <gridHelper args={[tam, tam, "#1d5a8a", "#0f2a48"]} position={[0, 0.002, 0]} />
+  </>
+);
+
+/**
+ * Torre relacional que atiende consultas por llave (gancho del #4).
+ * Ciclo fijo: entra una llave cada `T` s (2 s de viaje), al llegar se enciende la tabla que la atiende
+ * y sale una sola fila por el otro lado (2 s de viaje).
+ */
+export const TorreConsultas: React.FC<{ s: number; T?: number; on?: number }> = ({ s, T = 0.5, on = 1 }) => {
+  const viaje = 2;
+  const kMax = Math.floor(s / T);
+  const objetos: React.ReactNode[] = [];
+  const brillo = [0, 0, 0, 0, 0, 0];
+  for (let k = Math.max(0, kMax - 9); k <= kMax; k++) {
+    const a = s - k * T;
+    if (a < 0) continue;
+    const tabla = (k * 7) % 6;
+    if (a < viaje) {
+      const x = -9 + 7.8 * (a / viaje);
+      objetos.push(
+        <mesh key={`k${k}`} position={[x, 0.6 + tabla * 0.55, 0]}>
+          <boxGeometry args={[0.28, 0.28, 0.28]} />
+          <meshBasicMaterial color={[2.2, 1.6, 0.4]} toneMapped={false} />
+        </mesh>,
+      );
+    } else if (a < 2 * viaje) {
+      const x = 1.2 + 7.8 * ((a - viaje) / viaje);
+      objetos.push(
+        <mesh key={`f${k}`} position={[x, 0.6 + tabla * 0.55, 0]}>
+          <boxGeometry args={[0.9, 0.08, 0.3]} />
+          <meshBasicMaterial color={[0.3, 1.6, 2.6]} toneMapped={false} />
+        </mesh>,
+      );
+    }
+    brillo[tabla] = Math.max(brillo[tabla], pulso(a - viaje));
+  }
+  return (
+    <group>
+      <PisoBD />
+      {/* carriles de entrada y salida */}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <mesh key={i} position={[0, 0.6 + i * 0.55, -0.2]}>
+          <boxGeometry args={[18, 0.01, 0.01]} />
+          <meshBasicMaterial color="#1d5a8a" transparent opacity={0.5 * on} />
+        </mesh>
+      ))}
+      {/* torre de vidrio */}
+      <mesh position={[0, 1.9, 0]}>
+        <boxGeometry args={[2.4, 3.8, 2.4]} />
+        <meshStandardMaterial color="#38c8ff" transparent opacity={0.08} emissive="#38c8ff" emissiveIntensity={0.15} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, 3.8, 0]}>
+        <boxGeometry args={[2.44, 0.04, 2.44]} />
+        <meshBasicMaterial color={[0.4, 1.8, 2.8]} toneMapped={false} />
+      </mesh>
+      {/* las tablas dentro de la torre */}
+      {brillo.map((b, i) => (
+        <mesh key={i} position={[0, 0.6 + i * 0.55, 0]}>
+          <boxGeometry args={[2.0, 0.1, 2.0]} />
+          <meshStandardMaterial color="#0d1a30" emissive="#38c8ff" emissiveIntensity={0.15 + 2.5 * b} />
+        </mesh>
+      ))}
+      <pointLight color="#38c8ff" intensity={6} distance={7} position={[0, 2, 2.2]} />
+      {on > 0 && objetos}
+    </group>
+  );
+};
+
+/** Tabla de vidrio: `filas` × `cols` celdas; cabecera del color `col`; `luz[f]` (0–1) enciende una fila. */
+export const TablaVidrio: React.FC<{ filas: number; cols: number; col: string; luz?: number[]; pos?: [number, number, number] }> = ({ filas, cols, col, luz = [], pos = [0, 0, 0] }) => {
+  const w = 0.9, h = 0.42, g = 0.06;
+  const c = new THREE.Color(col);
+  return (
+    <group position={pos}>
+      {Array.from({ length: filas + 1 }).map((_, f) =>
+        Array.from({ length: cols }).map((__, k) => {
+          const cab = f === 0;
+          const l = cab ? 0 : luz[f - 1] ?? 0;
+          return (
+            <mesh key={`${f}-${k}`} position={[(k - (cols - 1) / 2) * (w + g), (filas - f) * (h + g), 0]}>
+              <boxGeometry args={[w, h, 0.12]} />
+              <meshStandardMaterial
+                color={cab ? col : "#0c1628"}
+                emissive={cab ? col : l > 0 ? "#ffd166" : col}
+                emissiveIntensity={cab ? 0.8 : 0.06 + 0.7 * l}
+                transparent
+                opacity={cab ? 0.95 : 0.75}
+              />
+            </mesh>
+          );
+        }),
+      )}
+      <pointLight color={c} intensity={2} distance={5} position={[0, filas * 0.3, 1.5]} />
+    </group>
+  );
+};
+
+/** Haz de luz recto entre dos puntos; `p` (0–1) cuánto se ha dibujado. */
+export const Haz: React.FC<{ a: [number, number, number]; b: [number, number, number]; p: number; color?: [number, number, number] }> = ({ a, b, p, color = [2.4, 1.8, 0.5] }) => {
+  if (p <= 0) return null;
+  const va = new THREE.Vector3(...a);
+  const vb = new THREE.Vector3(...b);
+  const fin = va.clone().lerp(vb, p);
+  const mid = va.clone().add(fin).multiplyScalar(0.5);
+  const len = va.distanceTo(fin);
+  const dir = fin.clone().sub(va).normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
+  return (
+    <mesh position={mid} quaternion={q}>
+      <boxGeometry args={[len, 0.035, 0.035]} />
+      <meshBasicMaterial color={color} toneMapped={false} />
+    </mesh>
+  );
+};
+
+// ───── Las 4 familias NoSQL, una estación cada 12 unidades en x ─────
+export const ESTACION_X = [0, 12, 24, 36];
+export const COLORES_NOSQL = ["#ffd166", "#3ddc84", "#c792ea", "#ff6b6b"];
+
+/** Llave-valor: pared de 6 × 4 casilleros; cada 1 s llega una llave y abre un solo casillero. */
+const Casilleros: React.FC<{ s: number }> = ({ s }) => {
+  const cols = 6, filas = 4, w = 0.95, h = 0.75;
+  const k = Math.floor(s);
+  const t = fr(s);
+  const orden = [9, 2, 17, 6, 21, 12, 3, 15, 0, 19, 8, 23, 5, 14];
+  const actual = orden[k % orden.length];
+  const ax = ((actual % cols) - (cols - 1) / 2) * w;
+  const ay = 0.6 + Math.floor(actual / cols) * h;
+  // la llave viaja 0–0.5 s, la puerta abre 0.5–0.65, cierra 0.85–1
+  const abre = t < 0.5 ? 0 : t < 0.65 ? (t - 0.5) / 0.15 : t < 0.85 ? 1 : 1 - (t - 0.85) / 0.15;
+  const col = COLORES_NOSQL[0];
+  return (
+    <group>
+      {Array.from({ length: cols * filas }).map((_, i) => {
+        const x = ((i % cols) - (cols - 1) / 2) * w;
+        const y = 0.6 + Math.floor(i / cols) * h;
+        const es = i === actual;
+        return (
+          <group key={i} position={[x, y, 0]}>
+            <mesh position={[0, 0, -0.3]}>
+              <boxGeometry args={[w - 0.06, h - 0.06, 0.6]} />
+              <meshStandardMaterial color="#0d1424" emissive={col} emissiveIntensity={es ? 0.25 + 1.5 * abre : 0.1} metalness={0.5} roughness={0.4} />
+            </mesh>
+            {/* puerta con bisagra a la izquierda */}
+            <group position={[-(w - 0.06) / 2, 0, 0.01]} rotation={[0, es ? -1.9 * suaveBD(abre) : 0, 0]}>
+              <mesh position={[(w - 0.06) / 2, 0, 0]}>
+                <boxGeometry args={[w - 0.08, h - 0.08, 0.04]} />
+                <meshStandardMaterial color="#1a2438" emissive="#38c8ff" emissiveIntensity={0.12} metalness={0.7} roughness={0.3} />
+              </mesh>
+            </group>
+          </group>
+        );
+      })}
+      {/* la llave que llega */}
+      {t < 0.55 && (
+        <mesh position={[ax * (t / 0.5), ay + (1 - t / 0.5) * 0.6, 4 - 4 * (t / 0.5)]}>
+          <boxGeometry args={[0.22, 0.22, 0.22]} />
+          <meshBasicMaterial color={[2.4, 1.8, 0.4]} toneMapped={false} />
+        </mesh>
+      )}
+      <pointLight color={col} intensity={5 * abre} distance={3} position={[ax, ay, 0.8]} />
+    </group>
+  );
+};
+const suaveBD = (t: number) => t * t * (3 - 2 * t);
+
+/** Documentos: 5 carpetas; cada 2 s una sube, se abre y deja ver sus hojas. */
+const Carpetas: React.FC<{ s: number }> = ({ s }) => {
+  const k = Math.floor(s / 2) % 5;
+  const t = fr(s / 2);
+  const sube = t < 0.25 ? suaveBD(t / 0.25) : t < 0.8 ? 1 : 1 - suaveBD((t - 0.8) / 0.2);
+  const col = COLORES_NOSQL[1];
+  return (
+    <group>
+      <mesh position={[0, 0.15, 0]}>
+        <boxGeometry args={[5.2, 0.3, 1.6]} />
+        <meshStandardMaterial color="#121a2c" metalness={0.6} roughness={0.35} />
+      </mesh>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const es = i === k;
+        const y = 1.1 + (es ? 1.2 * sube : 0);
+        return (
+          <group key={i} position={[(i - 2) * 1.0, y, 0]} rotation={[es ? -0.5 * sube : 0, 0, 0]}>
+            {/* tapa trasera y delantera de la carpeta */}
+            <mesh position={[0, 0, -0.05]}>
+              <boxGeometry args={[0.85, 1.4, 0.03]} />
+              <meshStandardMaterial color="#163a2a" emissive={col} emissiveIntensity={es ? 0.3 + 0.8 * sube : 0.08} />
+            </mesh>
+            <group position={[0, -0.7, 0.05]} rotation={[es ? 0.9 * sube : 0, 0, 0]}>
+              <mesh position={[0, 0.65, 0]}>
+                <boxGeometry args={[0.85, 1.3, 0.03]} />
+                <meshStandardMaterial color="#1d4a35" emissive={col} emissiveIntensity={es ? 0.2 + 0.5 * sube : 0.06} />
+              </mesh>
+            </group>
+            {/* hojas: un documento completo adentro */}
+            {[0, 1, 2].map((h) => (
+              <mesh key={h} position={[0, 0.05 + (es ? 0.15 * h * sube : 0), 0.0]}>
+                <boxGeometry args={[0.72, 1.2, 0.01]} />
+                <meshBasicMaterial color={es ? [1.4, 1.6, 1.5] : [0.4, 0.45, 0.45]} toneMapped={false} />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+      <pointLight color={col} intensity={4 * sube} distance={4} position={[(k - 2) * 1.0, 2.6, 1.2]} />
+    </group>
+  );
+};
+
+/** Columnas anchas: 6 filas de distinto largo, en dos familias; cada 0.5 s se escribe una celda nueva al final de una fila. */
+const ColumnasAnchas: React.FC<{ s: number }> = ({ s }) => {
+  const largos = [9, 5, 11, 7, 10, 6];
+  const k = Math.floor(s / 0.5);
+  const fila = (k * 5) % 6;
+  const t = fr(s / 0.5);
+  return (
+    <group>
+      {largos.map((L, f) => (
+        <group key={f} position={[-3.2, 0.5 + f * 0.55, 0]}>
+          {Array.from({ length: L }).map((_, c) => {
+            const fam = c < 4 ? 0 : 1;
+            const nueva = f === fila && c === L - 1;
+            const col = fam === 0 ? "#38c8ff" : COLORES_NOSQL[2];
+            return (
+              <mesh key={c} position={[c * 0.62, 0, 0]} scale={nueva ? [suaveBD(clamp01(t * 3)), 1, 1] : 1}>
+                <boxGeometry args={[0.55, 0.4, 0.4]} />
+                <meshStandardMaterial color="#0d1424" emissive={nueva ? "#ffffff" : col} emissiveIntensity={nueva ? 2.5 * (1 - t) + 0.3 : 0.35} />
+              </mesh>
+            );
+          })}
+        </group>
+      ))}
+      {/* separador de familias */}
+      <mesh position={[-3.2 + 3.5 * 0.62 + 0.0, 2.0, 0]}>
+        <boxGeometry args={[0.03, 3.6, 0.6]} />
+        <meshBasicMaterial color={[1.2, 1.2, 1.4]} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Grafo: 14 personas unidas por «sigue a»; un pulso salta de amigo en amigo, un salto por segundo. */
+const Grafo: React.FC<{ s: number }> = ({ s }) => {
+  const { nodos, aristas, camino } = useMemo(() => {
+    const r = azar(7);
+    const nodos: THREE.Vector3[] = [];
+    for (let i = 0; i < 14; i++) {
+      const a = r() * Math.PI * 2;
+      const rad = 0.9 + r() * 2.0;
+      nodos.push(new THREE.Vector3(Math.cos(a) * rad, 1.0 + r() * 2.6, Math.sin(a) * rad * 0.6));
+    }
+    const aristas: [number, number][] = [];
+    nodos.forEach((p, i) => {
+      const cerca = nodos
+        .map((q, j) => [j, p.distanceTo(q)] as [number, number])
+        .filter(([j]) => j !== i)
+        .sort((x, y) => x[1] - y[1])
+        .slice(0, 2);
+      cerca.forEach(([j]) => {
+        if (!aristas.some(([a, b]) => (a === i && b === j) || (a === j && b === i))) aristas.push([i, j]);
+      });
+    });
+    // camino fijo: recorrido en anchura desde el nodo 0 (amigos, luego amigos de amigos)
+    const vec = (i: number) => aristas.filter(([a, b]) => a === i || b === i).map(([a, b]) => (a === i ? b : a));
+    const camino = [0];
+    let actual = 0;
+    const vistos = new Set([0]);
+    for (let n = 0; n < 12; n++) {
+      const sig = vec(actual).find((j) => !vistos.has(j)) ?? vec(actual)[0];
+      vistos.add(sig);
+      camino.push(sig);
+      actual = sig;
+    }
+    return { nodos, aristas, camino };
+  }, []);
+  const h = Math.floor(s) % (camino.length - 1);
+  const t = fr(s);
+  const a = nodos[camino[h]];
+  const b = nodos[camino[h + 1]];
+  const pos = a.clone().lerp(b, suaveBD(clamp01(t / 0.7)));
+  const visitados = new Set(camino.slice(0, h + 1));
+  const col = COLORES_NOSQL[3];
+  return (
+    <group>
+      {aristas.map(([i, j], n) => (
+        <Haz key={n} a={nodos[i].toArray() as [number, number, number]} b={nodos[j].toArray() as [number, number, number]} p={1} color={[0.25, 0.35, 0.55]} />
+      ))}
+      {nodos.map((p, i) => (
+        <mesh key={i} position={p}>
+          <sphereGeometry args={[0.2, 20, 14]} />
+          <meshStandardMaterial color="#1a1020" emissive={col} emissiveIntensity={visitados.has(i) ? 1.4 : 0.15} />
+        </mesh>
+      ))}
+      <mesh position={pos}>
+        <sphereGeometry args={[0.13, 16, 12]} />
+        <meshBasicMaterial color={[3, 1.4, 1.2]} toneMapped={false} />
+      </mesh>
+      <pointLight color={col} intensity={4} distance={3} position={pos} />
+    </group>
+  );
+};
+
+/** Las cuatro estaciones NoSQL sobre el piso, cada una con su ciclo; `on[i]` las enciende. */
+export const FamiliasNoSQL: React.FC<{ s: number; on: number[] }> = ({ s, on }) => {
+  const piezas = [Casilleros, Carpetas, ColumnasAnchas, Grafo];
+  return (
+    <group>
+      <PisoBD tam={120} />
+      {piezas.map((P, i) => (
+        <group key={i} position={[ESTACION_X[i], 0, 0]} scale={0.001 + 0.999 * suaveBD(clamp01(on[i] ?? 0))}>
+          <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[3.6, 3.75, 64]} />
+            <meshBasicMaterial color={new THREE.Color(COLORES_NOSQL[i]).multiplyScalar(1.5)} toneMapped={false} />
+          </mesh>
+          <P s={s} />
+        </group>
+      ))}
+    </group>
+  );
+};
