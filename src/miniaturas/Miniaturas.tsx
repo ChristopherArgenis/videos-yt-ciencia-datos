@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C, FONT, MONO } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Lienzo } from "../kit/three/Lienzo";
-import { CuboDimension, MonolitosV } from "../kit/three/BigData3D";
+import { COLORES_V, CuboDimension } from "../kit/three/BigData3D";
 import { Anticitera, CircuitoShannon, MotorDiferencias, PilaListados, SalaENIAC, TableroChino } from "../kit/three/Historia3D";
 import { Humanoide } from "../kit/three/Humanoide";
 import { DE_PIE, SENALA_FRENTE } from "../kit/three/poses";
@@ -2770,24 +2770,106 @@ export const MiniBigData03A: React.FC = () => (
   </AbsoluteFill>
 );
 
-// B · «5 V»: los cinco monolitos en 3D
-export const MiniBigData03B: React.FC = () => (
-  <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#03050b" }}>
-    <AbsoluteFill>
-      <Lienzo cam={{ pos: [7.5, 1.2, 11.5], mira: [-2.2, 1.6, 0], fov: 38 }} fondo="#03050b" ambiente={0.25} luz={{ pos: [-3, 8, 6], intensidad: 0.8, color: "#cfe0ff" }} cine={{ exposicion: 1.9, rayos: 0, bloom: 1.1, umbral: 0.6, negros: 0.2 }} bruma={{ color: "#03050b", densidad: 0.035 }}>
-        <MonolitosV s={7.35} on={[1, 1, 1, 1, 1]} />
-      </Lienzo>
+// B · «5 V»: anillo con las cinco V, cada una con su icono, sobre la ciudad de datos
+const ICONOS_V: React.FC<{ i: number; c: string }> = ({ i, c }) => {
+  const st = { fill: "none", stroke: c, strokeWidth: 5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (i === 0)
+    // volumen: pila de discos de base de datos
+    return (
+      <g {...st}>
+        {[-22, -4, 14].map((y) => (
+          <g key={y}>
+            <ellipse cx={0} cy={y} rx={26} ry={9} fill="#050913" />
+            <path d={`M -26 ${y} v 14 a 26 9 0 0 0 52 0 v -14`} />
+          </g>
+        ))}
+      </g>
+    );
+  if (i === 1)
+    // velocidad: rayo
+    return <path {...st} fill={c} fillOpacity={0.25} d="M 6 -32 L -20 4 L 0 4 L -6 32 L 22 -6 L 2 -6 Z" />;
+  if (i === 2)
+    // variedad: cuadrado, círculo y triángulo
+    return (
+      <g {...st}>
+        <rect x={-30} y={-26} width={22} height={22} rx={3} />
+        <circle cx={18} cy={-15} r={12} />
+        <path d="M -8 28 L 8 4 L 24 28 Z" />
+      </g>
+    );
+  if (i === 3)
+    // veracidad: escudo con palomita
+    return (
+      <g {...st}>
+        <path d="M 0 -32 L 26 -22 V 0 C 26 18 12 28 0 33 C -12 28 -26 18 -26 0 V -22 Z" fill={c} fillOpacity={0.15} />
+        <path d="M -12 0 L -3 10 L 14 -10" strokeWidth={6} />
+      </g>
+    );
+  // valor: diamante
+  return (
+    <g {...st}>
+      <path d="M -28 -10 L -14 -26 H 14 L 28 -10 L 0 28 Z" fill={c} fillOpacity={0.15} />
+      <path d="M -28 -10 H 28 M -14 -26 L -6 -10 L 0 28 L 6 -10 L 14 -26" strokeWidth={3.5} />
+    </g>
+  );
+};
+export const MiniBigData03B: React.FC = () => {
+  const cx = 905, cy = 375, R = 225;
+  const nombres = ["VOLUMEN", "VELOCIDAD", "VARIEDAD", "VERACIDAD", "VALOR"];
+  const pts = nombres.map((_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    return [cx + R * Math.cos(a), cy + R * Math.sin(a)] as const;
+  });
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at ${cx}px ${cy}px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brilloV" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        {/* anillos del visor */}
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke={BD_CIAN} strokeOpacity={0.55} strokeWidth={3} filter="url(#brilloV)" />
+        <circle cx={cx} cy={cy} r={R + 34} fill="none" stroke={BD_CIAN} strokeOpacity={0.25} strokeWidth={2} strokeDasharray="4 12" />
+        <circle cx={cx} cy={cy} r={R - 70} fill="none" stroke={BD_CIAN} strokeOpacity={0.2} strokeWidth={2} strokeDasharray="30 14" />
+        {/* rayos hacia el centro */}
+        {pts.map(([x, y], i) => (
+          <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={COLORES_V[i]} strokeOpacity={0.45} strokeWidth={2} strokeDasharray="6 8" />
+        ))}
+        {/* núcleo */}
+        <circle cx={cx} cy={cy} r={78} fill="#050913" stroke={BD_CIAN} strokeWidth={4} filter="url(#brilloV)" />
+        <text x={cx} y={cy - 4} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#ffffff">BIG</text>
+        <text x={cx} y={cy + 34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill={BD_CIAN}>DATA</text>
+        {/* nodos */}
+        {pts.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x},${y})`}>
+            <circle r={58} fill="#071022" stroke={COLORES_V[i]} strokeWidth={5} filter="url(#brilloV)" />
+            <circle r={58} fill={COLORES_V[i]} fillOpacity={0.1} />
+            <ICONOS_V i={i} c={COLORES_V[i]} />
+          </g>
+        ))}
+        {pts.map(([x, y], i) => {
+          const abajo = y > cy - 10;
+          return (
+            <g key={`t${i}`} transform={`translate(${x},${y + (abajo ? 88 : -74)})`}>
+              <rect x={-74} y={-20} width={148} height={30} rx={8} fill={COLORES_V[i]} />
+              <text x={0} y={3} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={19} fill="#050913">{nombres[i]}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <ChipBD3 />
+      <div style={{ position: "absolute", left: 40, top: 110, fontFamily: FONT, fontWeight: 900, fontSize: 290, lineHeight: 1, letterSpacing: -8,
+        background: `linear-gradient(180deg, #ffffff 10%, ${BD_CIAN} 75%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>5 V</div>
+      <div style={{ position: "absolute", left: 50, top: 450, fontFamily: FONT, fontWeight: 900, fontSize: 78, lineHeight: 1.05, color: "#ffd166", textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>¿verdad<br />o mito?</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>las 5 V del Big Data · ilustración</div>
     </AbsoluteFill>
-    <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", opacity: 0.45, mixBlendMode: "screen", filter: "hue-rotate(-10deg)", maskImage: "linear-gradient(180deg, #000 0%, #000 35%, transparent 60%)" }} />
-    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #03050bf0 0%, #03050bb0 30%, #03050b00 55%)" }} />
-    <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
-    <ChipBD3 />
-    <div style={{ position: "absolute", left: 40, top: 110, fontFamily: FONT, fontWeight: 900, fontSize: 290, lineHeight: 1, letterSpacing: -8,
-      background: `linear-gradient(180deg, #ffffff 10%, ${BD_CIAN} 75%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>5 V</div>
-    <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 84, color: "#ffd166", textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>¿verdad o mito?</div>
-    <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>volumen · velocidad · variedad · veracidad · valor · ilustración 3D</div>
-  </AbsoluteFill>
-);
+  );
+};
 
 // C · «Más datos ≠ mejor»: cubo de datos dispersos sobre la ciudad
 export const MiniBigData03C: React.FC = () => (
