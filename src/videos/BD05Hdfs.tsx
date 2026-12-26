@@ -95,10 +95,12 @@ const Gancho: React.FC<EscenaProps> = ({ lineas, frames }) => {
 // ───────────────────────── ¿Por qué repartir? ─────────────────────────
 
 const reloj = (seg: number) => {
-  const h = Math.floor(seg / 3600);
-  const m = Math.floor((seg % 3600) / 60);
-  const s = Math.floor(seg % 60);
-  return h > 0 ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min ${String(s).padStart(2, "0")} s`;
+  if (seg >= 3600) {
+    // con horas se redondea al minuto: 10 000 s se lee «2 h 47 min», como la fórmula
+    const tot = Math.round(seg / 60);
+    return `${Math.floor(tot / 60)} h ${String(tot % 60).padStart(2, "0")} min`;
+  }
+  return `${Math.floor(seg / 60)} min ${String(Math.floor(seg % 60)).padStart(2, "0")} s`;
 };
 
 const BarraLectura: React.FC<{ p: number; w: number; h?: number }> = ({ p, w, h = 14 }) => (

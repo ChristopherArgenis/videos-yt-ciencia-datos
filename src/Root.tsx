@@ -46,7 +46,7 @@ import {
   MiniBigData02,
   MiniBigData03A,
   MiniBigData03B,
-  MiniBigData03C, MiniBigData04,
+  MiniBigData03C, MiniBigData04, MiniBigData05,
   MiniHistoria07B,
   MiniHistoria07C,
   MiniHistoria07D,
@@ -518,6 +518,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-BD03-A" component={MiniBigData03A} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD03-B" component={MiniBigData03B} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD04" component={MiniBigData04} width={MINI_W} height={MINI_H} />
+      <Still id="Mini-BD05" component={MiniBigData05} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD03-C" component={MiniBigData03C} width={MINI_W} height={MINI_H} />
     </Folder>
   </>

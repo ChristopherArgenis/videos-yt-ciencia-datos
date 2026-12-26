@@ -2989,3 +2989,92 @@ export const MiniBigData04: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Big Data #5: un bloque con 3 copias en un anillo de 6 servidores; uno cae y su copia se rehace en otro.
+const ServidorMini: React.FC<{ c: string; caido?: boolean }> = ({ c, caido }) => (
+  <g>
+    {[0, 1, 2].map((k) => (
+      <g key={k} transform={`translate(0,${-26 + k * 20})`}>
+        <rect x={-34} y={-8} width={68} height={16} rx={4} fill={c} fillOpacity={caido ? 0.18 : 0.25} stroke={c} strokeWidth={2} />
+        <circle cx={22} cy={0} r={3.5} fill={caido ? "#ff4d6d" : "#7dffb0"} />
+        <rect x={-26} y={-2} width={30} height={4} rx={2} fill={c} fillOpacity={0.7} />
+      </g>
+    ))}
+  </g>
+);
+
+export const MiniBigData05: React.FC = () => {
+  const cx = 985, cy = 372, R = 212;
+  const ROJO = "#ff4d6d", AMBAR = "#ffd166", VERDE = "#7dffb0";
+  // 6 servidores; copias en 0, 2 y 4; cae el 2; la copia nueva va al 3
+  const estado = ["copia", "", "caido", "nueva", "copia", ""];
+  const pts = estado.map((_, i) => {
+    const a = (-90 + i * 60) * (Math.PI / 180);
+    return [cx + R * Math.cos(a), cy + R * Math.sin(a)] as const;
+  });
+  const colorDe = (e: string) => (e === "caido" ? ROJO : e === "nueva" ? AMBAR : e === "copia" ? VERDE : BD_CIAN);
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at ${cx}px ${cy}px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo5" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <marker id="punta5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill={AMBAR} />
+          </marker>
+        </defs>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke={BD_CIAN} strokeOpacity={0.45} strokeWidth={3} filter="url(#brillo5)" />
+        <circle cx={cx} cy={cy} r={R + 36} fill="none" stroke={BD_CIAN} strokeOpacity={0.25} strokeWidth={2} strokeDasharray="4 12" />
+        {pts.map(([x, y], i) => estado[i] === "copia" || estado[i] === "caido" ? (
+          <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke={colorDe(estado[i])} strokeOpacity={estado[i] === "caido" ? 0.35 : 0.8} strokeWidth={4} strokeDasharray={estado[i] === "caido" ? "6 10" : undefined} filter="url(#brillo5)" />
+        ) : null)}
+        {/* la copia nueva: del servidor 4 (vivo) al 3 */}
+        <path d={`M ${pts[4][0] + 20} ${pts[4][1] + 52} Q ${(pts[4][0] + pts[3][0]) / 2 - 40} ${pts[3][1] + 40} ${pts[3][0] - 58} ${pts[3][1] + 4}`} fill="none" stroke={AMBAR} strokeWidth={5} strokeDasharray="10 8" markerEnd="url(#punta5)" filter="url(#brillo5)" />
+        {/* núcleo: el bloque */}
+        <g transform={`translate(${cx},${cy})`}>
+          <rect x={-70} y={-70} width={140} height={140} rx={18} fill="#050913" stroke={BD_CIAN} strokeWidth={5} filter="url(#brillo5)" />
+          <rect x={-52} y={-52} width={104} height={104} rx={10} fill={BD_CIAN} fillOpacity={0.22} />
+          <text x={0} y={14} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill="#ffffff">B1</text>
+          <text x={0} y={46} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={16} fill={BD_CIAN}>128 MB</text>
+        </g>
+        {pts.map(([x, y], i) => {
+          const c = colorDe(estado[i]);
+          return (
+            <g key={`s${i}`} transform={`translate(${x},${y})`}>
+              <circle r={56} fill="#071022" stroke={c} strokeWidth={estado[i] ? 5 : 2} strokeOpacity={estado[i] ? 1 : 0.5} filter="url(#brillo5)" />
+              <ServidorMini c={c} caido={estado[i] === "caido"} />
+              {estado[i] === "caido" && (
+                <g stroke={ROJO} strokeWidth={9} strokeLinecap="round" filter="url(#brillo5)">
+                  <line x1={-30} y1={-30} x2={30} y2={30} /><line x1={30} y1={-30} x2={-30} y2={30} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+        {[["COPIA 1", 0, -74], ["COPIA 3", 4, 88], ["CAÍDO", 2, 88], ["COPIA NUEVA", 3, 88]].map(([t, i, dy]) => {
+          const [x, y] = pts[i as number];
+          const c = colorDe(estado[i as number]);
+          const w = String(t).length * 12 + 30;
+          return (
+            <g key={String(t)} transform={`translate(${x},${y + (dy as number)})`}>
+              <rect x={-w / 2} y={-20} width={w} height={30} rx={8} fill={c} />
+              <text x={0} y={3} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={19} fill="#050913">{t}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #5</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 168, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>¿Y si<br />falla?</div>
+      <div style={{ position: "absolute", left: 56, top: 495, fontFamily: FONT, fontWeight: 900, fontSize: 74, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>Nada se pierde</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>HDFS · 3 copias · ilustración</div>
+    </AbsoluteFill>
+  );
+};
