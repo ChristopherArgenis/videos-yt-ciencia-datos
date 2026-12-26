@@ -1320,3 +1320,392 @@ export const FamiliasNoSQL: React.FC<{ s: number; on: number[] }> = ({ s, on }) 
     </group>
   );
 };
+
+// ───────────────────────── Big Data #5 · sistemas distribuidos y HDFS ─────────────────────────
+
+const texturasEtiqueta = new Map<string, THREE.CanvasTexture>();
+/** Textura con un texto (canvas, sin imágenes externas), cacheada por texto y color. */
+const texEtiqueta = (texto: string, color: string) => {
+  const clave = `${texto}|${color}`;
+  const t0 = texturasEtiqueta.get(clave);
+  if (t0) return t0;
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = color;
+  g.font = "bold 84px monospace";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(texto, 256, 68);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  texturasEtiqueta.set(clave, t);
+  return t;
+};
+
+/** Letrero plano con texto, mirando a +z. `ancho` en unidades de escena (alto = ancho / 4). */
+export const Letrero: React.FC<{ texto: string; color?: string; pos: [number, number, number]; ancho?: number; opacidad?: number }> = ({ texto, color = "#dfe6ff", pos, ancho = 2, opacidad = 1 }) => (
+  <mesh position={pos}>
+    <planeGeometry args={[ancho, ancho / 4]} />
+    <meshBasicMaterial map={texEtiqueta(texto, color)} transparent opacity={opacidad} depthWrite={false} toneMapped={false} />
+  </mesh>
+);
+
+/** Secuencia fija (no al azar en cada cuadro) de índices 0..n-1, barajados una sola vez con semilla. */
+const barajar = (n: number, semilla: number) => {
+  const r = azar(semilla);
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/**
+ * Pasillo de centro de datos (gancho del #5): dos filas de racks.
+ * Ciclo fijo: cada 1 s falla un servidor (destello rojo, luego apagado) y a los 4 s lo reemplazan (vuelve cian).
+ * Latido: todos los LED vivos destellan juntos cada 3 s. En `tRack` cae un rack completo y se queda apagado.
+ */
+export const PasilloRacks: React.FC<{ s: number; tRack?: number; desde?: number }> = ({ s, tRack = Infinity, desde = 0.5 }) => {
+  const porLado = 14, srv = 6, paso = 1.7;
+  const total = porLado * 2 * srv;
+  const orden = useMemo(() => barajar(total, 51), [total]);
+  const RACK_CAIDO = 4; // rack 4 del lado izquierdo
+  const estado = new Array<number>(total).fill(0); // 0 vivo, >0 destello rojo (1→0), -1 apagado
+  const kMax = Math.floor(s - desde);
+  for (let k = Math.max(0, kMax - 4); k <= kMax; k++) {
+    const a = s - desde - k;
+    if (a < 0 || a >= 4) continue;
+    const id = orden[k % total];
+    estado[id] = a < 0.6 ? 1 - a / 0.6 + 0.001 : -1;
+  }
+  const late = pulso(((s % 3) + 3) % 3, 0.25);
+  const aRack = s - tRack;
+  const racks: React.ReactNode[] = [];
+  for (let lado = 0; lado < 2; lado++) {
+    const x = lado === 0 ? -2.3 : 2.3;
+    for (let r = 0; r < porLado; r++) {
+      const z = -r * paso;
+      const caido = lado === 0 && r === RACK_CAIDO && aRack >= 0;
+      racks.push(
+        <group key={`${lado}-${r}`} position={[x, 0, z]} rotation={[0, lado === 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
+          <mesh position={[0, 1.55, 0]}>
+            <boxGeometry args={[1.5, 3.1, 1.1]} />
+            <meshStandardMaterial color="#0a1222" roughness={0.6} metalness={0.5} />
+          </mesh>
+          {Array.from({ length: srv }).map((_, i) => {
+            const id = (lado * porLado + r) * srv + i;
+            let e = estado[id];
+            if (caido) e = aRack < 0.8 ? 1 - aRack / 0.8 + 0.001 : -1;
+            const rojo = e > 0;
+            const apagado = e < 0;
+            const col: [number, number, number] = rojo ? [3 * e + 0.4, 0.15, 0.1] : apagado ? [0.02, 0.03, 0.05] : [0.25 + 1.2 * late, 1.2 + 1.4 * late, 2.0 + 1.2 * late];
+            return (
+              <group key={i} position={[0, 0.35 + i * 0.47, 0.56]}>
+                <mesh>
+                  <boxGeometry args={[1.32, 0.36, 0.02]} />
+                  <meshStandardMaterial color="#111b30" emissive={rojo ? "#ff3b30" : "#0b2a4a"} emissiveIntensity={rojo ? 0.8 * e : apagado ? 0 : 0.35} />
+                </mesh>
+                <mesh position={[0.48, 0, 0.02]}>
+                  <boxGeometry args={[0.22, 0.06, 0.02]} />
+                  <meshBasicMaterial color={col} toneMapped={false} />
+                </mesh>
+              </group>
+            );
+          })}
+        </group>,
+      );
+    }
+  }
+  return (
+    <group>
+      <PisoBD />
+      {racks}
+      {/* luces del techo, a lo largo del pasillo */}
+      {[0, -6, -12, -18].map((z) => (
+        <pointLight key={z} color="#7fc8ff" intensity={5} distance={9} position={[0, 3.6, z]} />
+      ))}
+      {aRack >= 0 && aRack < 1.5 && <pointLight color="#ff3b30" intensity={12 * (1 - aRack / 1.5)} distance={6} position={[-1.2, 1.6, -RACK_CAIDO * paso]} />}
+    </group>
+  );
+};
+
+// ───── Clúster HDFS: NameNode + 2 racks de 4 DataNodes ─────
+export const COLORES_BLOQUE = ["#38c8ff", "#ffd166", "#3ddc84", "#c792ea", "#ff6b6b", "#ff9f43", "#4dd0e1", "#f78fb3"];
+export const RACK_X = [-1.5, 2.5];
+const SRV_Y = [0.55, 1.3, 2.05, 2.8];
+/** Nodo n: 0–3 rack 1, 4–7 rack 2 (de abajo arriba). Nombre «rack-servidor». */
+export const nombreNodo = (n: number) => `${Math.floor(n / 4) + 1}-${(n % 4) + 1}`;
+/** Réplicas de cada bloque: [primera, y dos en el otro rack]. Cada nodo queda con exactamente 3 bloques. */
+export const REPLICAS: [number, number, number][] = [
+  [0, 5, 6], [4, 1, 2], [1, 6, 7], [5, 2, 3], [2, 7, 4], [6, 3, 0], [3, 4, 5], [7, 0, 1],
+];
+/** Nodo que muere en la escena de la falla, y a dónde va la copia nueva de cada bloque que tenía. */
+export const NODO_CAE = 5;
+export const RECOPIA: [number, number, number][] = [
+  // [bloque, nodo origen (que aún lo tiene), nodo destino]
+  [0, 0, 7],
+  [3, 2, 4],
+  [6, 3, 6],
+];
+export const NAMENODE: [number, number, number] = [-6.2, 1.2, 0.4];
+export const CLIENTE: [number, number, number] = [7.2, 0.9, 2.2];
+const ARCHIVO: [number, number, number] = [1.0, 4.9, 1.2];
+
+const frenteNodo = (n: number): [number, number, number] => [RACK_X[Math.floor(n / 4)], SRV_Y[n % 4], 0.62];
+const ranura = (n: number, j: number): [number, number, number] => [RACK_X[Math.floor(n / 4)] - 0.8 + j * 0.42, SRV_Y[n % 4], 0.64];
+const lerp3 = (a: number[], b: number[], t: number, arco = 0): [number, number, number] => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t + arco * Math.sin(Math.PI * t),
+  a[2] + (b[2] - a[2]) * t,
+];
+
+export type TiemposHDFS = {
+  corte?: number; // el archivo aparece y se corta en 8 bloques
+  envio?: number; // bloque k sale en envio + k·0.5 s; vuela 0.7 s; sus 2 copias viajan 0.5 s
+  rackCae?: number; // el rack 2 se apaga 3.5 s
+  lee?: number; // lectura: el cliente pregunta al NameNode y lee de 3 DataNodes a la vez (ciclo de 1 s)
+  latido?: boolean; // latidos cada 3 s de todos los DataNodes vivos
+  muere?: number; // el nodo NODO_CAE deja de latir
+  marca?: number; // el NameNode lo da por muerto
+  recopia?: number; // copia nueva k en recopia + k·1 s (viaje 0.8 s)
+};
+
+export const ClusterHDFS: React.FC<{ s: number; t: TiemposHDFS }> = ({ s, t }) => {
+  const { corte = Infinity, envio = Infinity, rackCae = Infinity, lee = Infinity, latido = false, muere = Infinity, marca = Infinity, recopia = Infinity } = t;
+  const T_BLOQUE = 0.5, VUELO = 0.7, COPIA = 0.5;
+  const objetos: React.ReactNode[] = [];
+  // contenido de cada nodo: lista de [bloque, brillo de llegada]
+  const contenido: [number, number][][] = Array.from({ length: 8 }, () => []);
+  const aRack = s - rackCae;
+  const rack2Caido = aRack >= 0 && aRack < 3.5;
+  const muerto = s >= muere;
+  const marcado = s >= marca;
+
+  // archivo y corte
+  const aCorte = s - corte;
+  for (let k = 0; k < 8; k++) {
+    const salida = envio + k * T_BLOQUE;
+    const a = s - salida;
+    const col = new THREE.Color(COLORES_BLOQUE[k]);
+    const sep = suaveBD(clamp01(aCorte / 0.8));
+    const enArchivo: [number, number, number] = [ARCHIVO[0] + (k - 3.5) * (0.5 + 0.18 * sep), ARCHIVO[1], ARCHIVO[2]];
+    if (aCorte >= 0 && a < 0) {
+      objetos.push(
+        <mesh key={`a${k}`} position={enArchivo}>
+          <boxGeometry args={[0.5, 0.4, 0.3]} />
+          <meshStandardMaterial color={col} emissive={col} emissiveIntensity={0.6} />
+        </mesh>,
+      );
+    }
+    if (a >= 0 && a < VUELO) {
+      const p = suaveBD(a / VUELO);
+      objetos.push(
+        <mesh key={`v${k}`} position={lerp3(enArchivo, ranura(REPLICAS[k][0], 0), p, 0.6)}>
+          <boxGeometry args={[0.36, 0.28, 0.2]} />
+          <meshBasicMaterial color={[col.r * 2.2, col.g * 2.2, col.b * 2.2]} toneMapped={false} />
+        </mesh>,
+      );
+    }
+    // réplicas en orden: primera al aterrizar; las otras 2 tras viajar COPIA s
+    REPLICAS[k].forEach((n, j) => {
+      const llega = salida + VUELO + (j === 0 ? 0 : COPIA);
+      if (s >= llega) contenido[n].push([k, pulso(s - llega, 0.25)]);
+      if (j > 0) {
+        const aa = s - (salida + VUELO);
+        if (aa >= 0 && aa < COPIA) objetos.push(<Haz key={`h${k}-${j}`} a={frenteNodo(REPLICAS[k][0])} b={frenteNodo(n)} p={suaveBD(aa / COPIA)} color={[col.r * 2.4, col.g * 2.4, col.b * 2.4]} />);
+      }
+    });
+  }
+  // copias nuevas tras la falla
+  RECOPIA.forEach(([b, src, dst], k) => {
+    const a = s - (recopia + k);
+    const col = new THREE.Color(COLORES_BLOQUE[b]);
+    if (a >= 0 && a < 0.8) {
+      objetos.push(<Haz key={`r${k}`} a={frenteNodo(src)} b={frenteNodo(dst)} p={suaveBD(a / 0.8)} color={[col.r * 2.4, col.g * 2.4, col.b * 2.4]} />);
+      objetos.push(
+        <mesh key={`rv${k}`} position={lerp3(frenteNodo(src), frenteNodo(dst), suaveBD(a / 0.8), 0.4)}>
+          <boxGeometry args={[0.3, 0.24, 0.18]} />
+          <meshBasicMaterial color={[col.r * 2.2, col.g * 2.2, col.b * 2.2]} toneMapped={false} />
+        </mesh>,
+      );
+    }
+    if (a >= 0.8) contenido[dst].push([b, pulso(a - 0.8, 0.25)]);
+  });
+  // bloques con solo 2 copias (ámbar) entre la marca y su copia nueva
+  const faltaCopia = (b: number) => {
+    const k = RECOPIA.findIndex(([bb]) => bb === b);
+    return k >= 0 && marcado && s < recopia + k + 0.8;
+  };
+
+  // lectura: cada 1 s, 3 bloques distintos llegan a la vez al cliente desde su primera réplica
+  const aLee = s - lee;
+  if (aLee >= 0) {
+    objetos.push(<Haz key="pregunta" a={CLIENTE} b={NAMENODE} p={clamp01(aLee / 0.5)} color={[2.2, 1.7, 0.6]} />);
+    if (aLee >= 0.6) {
+      const c = Math.floor(aLee - 0.6);
+      const p = fr(aLee - 0.6);
+      for (let j = 0; j < 3; j++) {
+        const b = (c * 3 + j) % 8;
+        const col = new THREE.Color(COLORES_BLOQUE[b]);
+        objetos.push(
+          <mesh key={`l${j}`} position={lerp3(frenteNodo(REPLICAS[b][0]), CLIENTE, suaveBD(p), 0.5)}>
+            <boxGeometry args={[0.3, 0.24, 0.18]} />
+            <meshBasicMaterial color={[col.r * 2.4, col.g * 2.4, col.b * 2.4]} toneMapped={false} />
+          </mesh>,
+        );
+      }
+    }
+  }
+
+  // latidos: cada 3 s una esfera de cada DataNode vivo viaja 1 s al NameNode
+  if (latido) {
+    const kMax = Math.floor(s / 3);
+    for (let k = Math.max(0, kMax - 1); k <= kMax; k++) {
+      const a = s - k * 3;
+      if (a < 0 || a >= 1) continue;
+      for (let n = 0; n < 8; n++) {
+        if (n === NODO_CAE && k * 3 >= muere) continue;
+        objetos.push(
+          <mesh key={`b${k}-${n}`} position={lerp3(frenteNodo(n), [NAMENODE[0] + 0.9, NAMENODE[1] + 0.4, NAMENODE[2]], suaveBD(a), 0.8)}>
+            <sphereGeometry args={[0.08, 12, 12]} />
+            <meshBasicMaterial color={[0.4, 2.0, 2.8]} toneMapped={false} />
+          </mesh>,
+        );
+      }
+    }
+  }
+  const llegaLatido = latido ? pulso(((s - 1) % 3 + 3) % 3, 0.3) : 0;
+  const alarma = marcado ? pulso(s - marca, 0.6) : 0;
+
+  return (
+    <group>
+      <PisoBD />
+      {/* racks */}
+      {RACK_X.map((x, r) => (
+        <group key={r}>
+          <mesh position={[x, 1.7, -0.05]}>
+            <boxGeometry args={[2.6, 3.4, 1.3]} />
+            <meshStandardMaterial color="#0a1222" roughness={0.6} metalness={0.5} transparent opacity={0.9} />
+          </mesh>
+          <Letrero texto={`RACK ${r + 1}`} color={r === 1 && rack2Caido ? "#ff6b6b" : "#7fd8ff"} pos={[x, 3.75, 0.6]} ancho={1.8} />
+        </group>
+      ))}
+      {/* DataNodes */}
+      {Array.from({ length: 8 }).map((_, n) => {
+        const caido = (n >= 4 && rack2Caido) || (n === NODO_CAE && muerto);
+        const rojo = n === NODO_CAE && muerto ? 1 : n >= 4 && rack2Caido ? Math.max(0.2, 1 - aRack / 0.8) : 0;
+        const [x, y] = frenteNodo(n);
+        return (
+          <group key={n}>
+            <mesh position={[x, y, 0.3]}>
+              <boxGeometry args={[2.3, 0.55, 0.6]} />
+              <meshStandardMaterial color="#111b30" emissive={rojo > 0 ? "#ff3b30" : "#0b2a4a"} emissiveIntensity={rojo > 0 ? 0.6 * rojo : 0.4} />
+            </mesh>
+            <Letrero texto={nombreNodo(n)} color={caido ? "#ff6b6b" : "#9fb4d8"} pos={[x - 1.55, y, 0.62]} ancho={0.9} />
+            <mesh position={[x + 0.95, y, 0.63]}>
+              <boxGeometry args={[0.16, 0.08, 0.02]} />
+              <meshBasicMaterial color={caido ? [1.6, 0.1, 0.05] : [0.3 + 1.5 * llegaLatido, 1.4 + 1.2 * llegaLatido, 2.2]} toneMapped={false} />
+            </mesh>
+            {contenido[n].map(([b, brillo], j) => {
+              const col = new THREE.Color(COLORES_BLOQUE[b]);
+              const apagado = caido;
+              const ambar = !apagado && faltaCopia(b);
+              const m = apagado ? 0.12 : 1 + 1.5 * brillo;
+              return (
+                <mesh key={j} position={ranura(n, j)}>
+                  <boxGeometry args={[0.36, 0.28, 0.04]} />
+                  <meshBasicMaterial color={ambar ? [2.4, 1.2, 0.1] : [col.r * m, col.g * m, col.b * m]} toneMapped={false} />
+                </mesh>
+              );
+            })}
+          </group>
+        );
+      })}
+      {/* NameNode */}
+      <group position={NAMENODE}>
+        <mesh>
+          <boxGeometry args={[1.8, 2.4, 1.5]} />
+          <meshStandardMaterial color="#2a1f08" emissive={alarma > 0.05 ? "#ff3b30" : "#ffb020"} emissiveIntensity={alarma > 0.05 ? 0.4 + alarma : 0.35 + 0.5 * llegaLatido} metalness={0.6} roughness={0.35} />
+        </mesh>
+        {[-0.6, -0.2, 0.2, 0.6].map((y) => (
+          <mesh key={y} position={[0, y, 0.76]}>
+            <boxGeometry args={[1.4, 0.12, 0.02]} />
+            <meshBasicMaterial color={[2.4, 1.7, 0.4]} toneMapped={false} />
+          </mesh>
+        ))}
+        <Letrero texto="NameNode" color="#ffd166" pos={[0, 1.6, 0.4]} ancho={2.2} />
+        <pointLight color="#ffb020" intensity={4} distance={5} position={[0, 0.5, 1.6]} />
+      </group>
+      {/* cliente (solo en la lectura) */}
+      {aLee >= 0 && (
+        <group position={CLIENTE}>
+          <mesh>
+            <boxGeometry args={[1.2, 0.8, 0.12]} />
+            <meshStandardMaterial color="#0d1a30" emissive="#38c8ff" emissiveIntensity={0.5} />
+          </mesh>
+          <Letrero texto="cliente" color="#7fd8ff" pos={[0, 0.75, 0]} ancho={1.6} />
+        </group>
+      )}
+      <pointLight color="#7fc8ff" intensity={8} distance={12} position={[0.5, 4.5, 4]} />
+      {objetos}
+    </group>
+  );
+};
+
+/**
+ * Fila de racks que crece hacia los lados (almacenamiento escalable).
+ * `n` racks visibles (fraccionario: el último entra subiendo). Cada 0.5 s se escribe un bloque
+ * en un servidor (secuencia fija) y su LED destella.
+ */
+export const FilaRacks: React.FC<{ s: number; n: number; max?: number }> = ({ s, n, max = 12 }) => {
+  const orden = useMemo(() => barajar(max * 4, 77), [max]);
+  const k = Math.floor(s / 0.5);
+  const visibles = Math.max(1, Math.ceil(n));
+  // servidor que recibe el bloque k: el k-ésimo de la secuencia que esté entre los racks visibles
+  const destellos = new Map<number, number>();
+  for (let j = Math.max(0, k - 2); j <= k; j++) {
+    let id = orden[j % orden.length];
+    if (Math.floor(id / 4) >= visibles) id = id % (visibles * 4);
+    destellos.set(id, Math.max(destellos.get(id) ?? 0, pulso(s - j * 0.5, 0.25)));
+  }
+  return (
+    <group>
+      <PisoBD tam={120} />
+      {Array.from({ length: visibles }).map((_, r) => {
+        const sube = clamp01(n - r);
+        const x = (r - (max - 1) / 2) * 3;
+        return (
+          <group key={r} position={[x, (sube - 1) * 3.6, 0]}>
+            <mesh position={[0, 1.7, -0.05]}>
+              <boxGeometry args={[2.6, 3.4, 1.3]} />
+              <meshStandardMaterial color="#0a1222" roughness={0.6} metalness={0.5} />
+            </mesh>
+            {SRV_Y.map((y, i) => {
+              const d = destellos.get(r * 4 + i) ?? 0;
+              return (
+                <group key={i}>
+                  <mesh position={[0, y, 0.3]}>
+                    <boxGeometry args={[2.3, 0.55, 0.6]} />
+                    <meshStandardMaterial color="#111b30" emissive="#0b2a4a" emissiveIntensity={0.4} />
+                  </mesh>
+                  <mesh position={[0.95, y, 0.63]}>
+                    <boxGeometry args={[0.16, 0.08, 0.02]} />
+                    <meshBasicMaterial color={[0.3 + 2 * d, 1.4 + 1.4 * d, 2.2 + d]} toneMapped={false} />
+                  </mesh>
+                  <mesh position={[-0.35, y, 0.63]}>
+                    <boxGeometry args={[1.0, 0.2, 0.02]} />
+                    <meshBasicMaterial color={[0.1 + 0.8 * d, 0.4 + 1.2 * d, 0.7 + 1.6 * d]} toneMapped={false} />
+                  </mesh>
+                </group>
+              );
+            })}
+          </group>
+        );
+      })}
+      <pointLight color="#7fc8ff" intensity={10} distance={30} position={[0, 6, 8]} />
+    </group>
+  );
+};
