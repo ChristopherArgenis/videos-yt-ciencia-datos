@@ -1,0 +1,130 @@
+{
+  "id": "bd06-mapreduce-spark",
+  "titulo": "MapReduce y Spark: procesar en paralelo | Big Data #6",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Seis años en un día",
+      "pantalla": "3D con look de cine: un solo disco duro gigante sobre la rejilla con una barra de lectura que avanza muy lento; un contador «20 PB a 100 MB/s = 200 000 000 s ≈ 6.3 años» (Ejemplo simplificado). Corte: la cámara retrocede y aparece una planta enorme de miles de servidores que leen al mismo tiempo (cada uno con su barra corta que se llena en ciclo fijo de 1 s, todos juntos); rótulo «Google · más de 20 PB al día · ~100 000 trabajos diarios». Fuente: J. Dean y S. Ghemawat, «MapReduce: Simplified Data Processing on Large Clusters», Communications of the ACM (2008).",
+      "voz": {
+        "g1": "Leer veinte petabytes con un solo disco, a cien megabytes por segundo, tardaría más de seis años.",
+        "g2": "Hacia dos mil ocho, Google procesaba más de veinte petabytes cada día, en unos cien mil trabajos diarios. ¿Cómo haces seis años de trabajo en un solo día? Con una idea que cabe en dos palabras: map y reduce."
+      },
+      "sub": {
+        "g1": "Leer 20 petabytes con un solo disco, a 100 MB por segundo, tardaría más de 6 años.",
+        "g2": "Hacia 2008, Google procesaba más de 20 petabytes cada día, en unos 100 000 trabajos diarios. ¿Cómo haces 6 años de trabajo en un solo día? Con una idea que cabe en dos palabras: map y reduce."
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #6». Chip: «PUA Datos Masivos · Unidad III temas 3.2.5 y 3.2.1 · Unidad IV tema 4.2.2.4».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio seis: MapReduce y Spark, cómo procesar datos en mil máquinas a la vez."
+      }
+    },
+    {
+      "id": "idea",
+      "capitulo": "La idea de MapReduce",
+      "pantalla": "2D sobre la rejilla, analogía de una elección: tres casillas, cada una cuenta sus propias boletas (barras que suben a la vez); después los resultados viajan a una mesa central que suma por candidato. Rótulos «MAP = cada quien cuenta lo suyo» y «REDUCE = se juntan y se suman». Luego una línea de tiempo: 2004 «artículo de MapReduce (Google)» → 2006 «Hadoop MapReduce, versión libre» (enlace al Big Data #5). Fuente: J. Dean y S. Ghemawat, OSDI (2004).",
+      "voz": {
+        "i1": "Piensa en una elección. Nadie cuenta todos los votos del país en una sola mesa. Cada casilla cuenta sus propias boletas, al mismo tiempo, y después se suman los resultados por candidato.",
+        "i2": "Eso es MapReduce. Map: cada máquina trabaja con su pedazo de datos, sin esperar a las demás. Reduce: se juntan los resultados parciales y se combinan.",
+        "i3": "Google lo publicó en dos mil cuatro, y Hadoop lo copió en versión libre, junto con el HDFS que vimos en el episodio anterior."
+      },
+      "sub": {
+        "i3": "Google lo publicó en 2004, y Hadoop lo copió en versión libre, junto con el HDFS que vimos en el episodio anterior."
+      }
+    },
+    {
+      "id": "conteo",
+      "capitulo": "Contar palabras, paso a paso",
+      "pantalla": "3D con look de cine, cadena de montaje en 3 estaciones sobre la rejilla. Tres servidores (uno por bloque de HDFS) con su texto: B1 «big data big», B2 «data nube data», B3 «big nube data». (1) MAP: cada servidor saca un cubo por palabra con la etiqueta (palabra, 1), un cubo cada 0.5 s, los tres al mismo ritmo; colores por palabra (big = cian, data = ámbar, nube = violeta). Contador «9 pares». (2) SHUFFLE: los cubos viajan por bandas y se agrupan: todos los «data» a la misma máquina, todos los «big» a otra, los «nube» a otra. (3) REDUCE: cada máquina apila y suma: big 3, data 4, nube 2. Al final, la tabla 2D «data 4 · big 3 · nube 2». Detalle: una flecha muestra que el programa viaja al servidor donde ya está el bloque («mover el código, no los datos»). Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "c1": "El ejemplo clásico es contar palabras. Imagina un texto partido en tres bloques, guardados en tres máquinas de HDFS.",
+        "c2": "Paso uno, map: cada máquina lee su bloque y saca un par por palabra: big, uno; data, uno. De nueve palabras salen nueve pares, y las tres máquinas trabajan a la vez.",
+        "c3": "Paso dos, shuffle, o barajar: los pares con la misma palabra viajan a la misma máquina. Todos los data juntos, todos los big juntos.",
+        "c4": "Paso tres, reduce: cada máquina suma lo que le tocó. Data aparece cuatro veces, big tres y nube dos.",
+        "c5": "Y un truco clave: en vez de mover los datos por la red, el programa viaja a la máquina donde ya está el bloque. Mover unas líneas de código es mucho más barato que mover gigabytes."
+      },
+      "sub": {
+        "c1": "El ejemplo clásico es contar palabras. Imagina un texto partido en 3 bloques, guardados en 3 máquinas de HDFS.",
+        "c2": "Paso 1, map: cada máquina lee su bloque y saca un par por palabra: (big, 1); (data, 1). De 9 palabras salen 9 pares, y las 3 máquinas trabajan a la vez.",
+        "c3": "Paso 2, shuffle, o barajar: los pares con la misma palabra viajan a la misma máquina. Todos los data juntos, todos los big juntos.",
+        "c4": "Paso 3, reduce: cada máquina suma lo que le tocó. Data aparece 4 veces, big 3 y nube 2."
+      }
+    },
+    {
+      "id": "ecosistema",
+      "capitulo": "Hive, Pig, HBase, Impala y Drill",
+      "pantalla": "2D sobre la rejilla. Primero, el problema del disco: un ciclo de 3 pasos donde cada paso escribe en un disco y el siguiente lo vuelve a leer (flechas al disco y de vuelta, en ciclo fijo), con un contador de vueltas «paso 1, 2, 3… 10». Luego, el ecosistema como edificios sobre una base «HDFS + MapReduce», que aparecen al nombrarlos: HIVE (Facebook · SQL → trabajos MapReduce), PIG (Yahoo · guiones en Pig Latin), HBASE (base NoSQL sobre HDFS, inspirada en Bigtable · enlace al #4), IMPALA (Cloudera) y DRILL (Apache): «SQL interactivo, en segundos, sin MapReduce». Fuentes: Thusoo et al., «Hive», VLDB (2009); Olston et al., «Pig Latin», SIGMOD (2008); documentación de Apache HBase, Impala y Drill.",
+      "voz": {
+        "e1": "MapReduce funcionaba, pero tenía dos problemas. Escribir cada trabajo en Java era largo y tedioso. Y entre un paso y otro, todo se guardaba en disco: un algoritmo que repite diez pasos leía y escribía el disco diez veces.",
+        "e2": "Para el primer problema nacieron herramientas encima de Hadoop. Hive, creado en Facebook, te deja escribir SQL y lo convierte en trabajos de MapReduce. Pig, de Yahoo, usa guiones cortos en un lenguaje llamado Pig Latin.",
+        "e3": "HBase es una base de datos NoSQL de columnas anchas que vive sobre HDFS, como las del episodio cuatro. E Impala y Drill hacen consultas SQL interactivas, en segundos, sin pasar por MapReduce."
+      }
+    },
+    {
+      "id": "spark",
+      "capitulo": "Spark: todo en memoria",
+      "pantalla": "3D con look de cine: la misma cadena de montaje del conteo, pero ahora los cubos no bajan al disco entre estaciones: se quedan flotando en una banda de luz (la memoria RAM) y pasan directo de un paso al siguiente, al doble de ritmo. Rótulo «Spark · UC Berkeley · 2009». Cuando un servidor se apaga (destello rojo), aparece su «receta» como una cadena de pasos (leer → map → filtrar) y otro servidor la vuelve a ejecutar para rehacer solo los datos perdidos. Al final, comparación 2D del récord de ordenamiento de 100 TB: Hadoop MapReduce 72 min con 2 100 máquinas contra Spark 23 min con 206 máquinas (barras animadas). Fuentes: M. Zaharia et al., «Resilient Distributed Datasets», NSDI (2012); sortbenchmark.org, Daytona GraySort 2014.",
+      "voz": {
+        "k1": "Para el segundo problema llegó Spark, creado en la Universidad de California en Berkeley en dos mil nueve. Su idea: guardar los datos intermedios en la memoria, no en el disco.",
+        "k2": "¿Y si una máquina falla y se pierde su memoria? Spark no guarda copias: guarda la receta. Recuerda los pasos que produjeron cada pedazo y, si se pierde, lo vuelve a calcular en otra máquina.",
+        "k3": "En dos mil catorce, Spark ordenó cien terabytes en veintitrés minutos con doscientas seis máquinas. El récord anterior, con Hadoop MapReduce, era de setenta y dos minutos con dos mil cien máquinas: tres veces más rápido con diez veces menos máquinas."
+      },
+      "sub": {
+        "k1": "Para el segundo problema llegó Spark, creado en la Universidad de California en Berkeley en 2009. Su idea: guardar los datos intermedios en la memoria, no en el disco.",
+        "k3": "En 2014, Spark ordenó 100 TB en 23 minutos con 206 máquinas. El récord anterior, con Hadoop MapReduce, era de 72 minutos con 2 100 máquinas: 3 veces más rápido con 10 veces menos máquinas."
+      }
+    },
+    {
+      "id": "codigo",
+      "capitulo": "Contar palabras en Spark (código)",
+      "pantalla": "2D, tarjeta de código PySpark de 4 líneas que aparecen una por una, cada una con su chip (LEER, MAP, REDUCE, RESULTADO):\nlineas = sc.textFile(\"libros/\")\npares = lineas.flatMap(lambda l: l.split()).map(lambda p: (p, 1))\nconteo = pares.reduceByKey(lambda a, b: a + b)\nconteo.takeOrdered(3, key=lambda x: -x[1])\nDebajo, la salida con el ejemplo de los 3 bloques: [('data', 4), ('big', 3), ('nube', 2)]. Rótulo «PySpark · Ejemplo simplificado». Verificado: la misma cuenta en Python da data 4, big 3, nube 2.",
+      "voz": {
+        "p1": "Este es el código del conteo de palabras en Spark, con Python. Lee los archivos; con map arma un par por palabra; con reduce suma los pares de la misma palabra, y muestra las tres más comunes. Las mismas tres etapas, en cuatro líneas."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos de Spark y MapReduce",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean (como en el #3, #4 y #5). Mito 1: «Spark reemplazó a Hadoop» → MEDIA VERDAD: «reemplazó a MapReduce, pero suele correr sobre HDFS y YARN». Mito 2: «Spark siempre es 100 veces más rápido» → FALSO: «hasta 100× con datos en memoria y pasos repetidos; en el récord de ordenamiento, ~3×». Mito 3: «Big Data = siempre un clúster» → FALSO: «si tus datos caben en una computadora, pandas o DuckDB suelen ser más rápidos y simples». Fuentes: sitio de Apache Spark (cifra «up to 100x faster», 2014–2019); sortbenchmark.org (2014).",
+      "voz": {
+        "m1": "Mito uno: Spark reemplazó a Hadoop. Media verdad. Reemplazó a MapReduce en muchos casos, pero a menudo corre sobre partes de Hadoop, como HDFS para guardar y YARN para repartir las máquinas.",
+        "m2": "Mito dos: Spark siempre es cien veces más rápido. Falso. Esa famosa cifra era el mejor caso, con datos en memoria y pasos que se repiten. En el récord de ordenamiento fue unas tres veces.",
+        "m3": "Mito tres: para Big Data siempre necesitas un clúster. Falso. Coordinar muchas máquinas cuesta tiempo. Si tus datos caben en una sola computadora, pandas o DuckDB suelen ser más rápidos y más simples. Lo veremos en el episodio diez."
+      },
+      "sub": {
+        "m1": "Mito 1: Spark reemplazó a Hadoop. Media verdad. Reemplazó a MapReduce en muchos casos, pero a menudo corre sobre partes de Hadoop, como HDFS para guardar y YARN para repartir las máquinas.",
+        "m2": "Mito 2: Spark siempre es 100 veces más rápido. Falso. Esa famosa cifra era el mejor caso, con datos en memoria y pasos que se repiten. En el récord de ordenamiento fue unas 3 veces.",
+        "m3": "Mito 3: para Big Data siempre necesitas un clúster. Falso. Coordinar muchas máquinas cuesta tiempo. Si tus datos caben en una sola computadora, pandas o DuckDB suelen ser más rápidos y más simples. Lo veremos en el episodio 10."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "2D: tarjeta RETO: «un texto de 1 000 palabras, con 200 palabras distintas · conteo de palabras con MapReduce». Dos preguntas: «¿cuántos pares salen del map?» y «¿cuántos resultados salen del reduce?». Rótulo «Déjalo en los comentarios». Después, resumen en 3 tarjetas: «MAP: cada máquina trabaja su pedazo» · «SHUFFLE + REDUCE: se agrupa y se combina» · «SPARK: lo mismo, en memoria, con recetas».",
+      "voz": {
+        "r1": "Un reto para ti: cuentas palabras con MapReduce en un texto de mil palabras, y hay doscientas palabras distintas. ¿Cuántos pares salen del map, y cuántos resultados salen del reduce? Déjalo en los comentarios.",
+        "r2": "En resumen: map reparte el trabajo y cada máquina procesa su pedazo; shuffle y reduce agrupan y combinan los resultados. Spark hace lo mismo, pero en memoria, y si algo falla, rehace los datos con su receta."
+      },
+      "sub": {
+        "r1": "Un reto para ti: cuentas palabras con MapReduce en un texto de 1 000 palabras, y hay 200 palabras distintas. ¿Cuántos pares salen del map, y cuántos resultados salen del reduce? Déjalo en los comentarios."
+      }
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Cierre de la serie: próximo episodio «ETL: extraer, transformar y cargar | Big Data #7» + cierre estándar del canal.",
+      "voz": {
+        "x1": "En el próximo episodio: los datos casi nunca llegan limpios. ¿Cómo los sacas, los arreglas y los cargas? ETL: extraer, transformar y cargar.",
+        "x2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
