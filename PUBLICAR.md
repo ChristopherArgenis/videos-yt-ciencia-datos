@@ -443,3 +443,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #sqlvsnosql #bigdata #nosql #basesdedatos #datosmasivos
 **Comentario fijado:** 🧩 Reto: una app de música guarda la sesión de cada usuario, las canciones con todos sus datos y quién sigue a quién. ¿Qué modelo usarías para cada cosa: SQL, llave-valor, documentos, columnas anchas o grafos? Déjalo en los comentarios 👇
 **Pantalla final:** Big Data #3 + lista «Big Data». Al publicar, poner en BD03 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD05 · Sistemas distribuidos y HDFS (4:12)
+**Título:** Sistemas distribuidos y HDFS | Big Data #5 (42)
+**Alternativas:** HDFS: guardar datos en mil computadoras | Big Data #5 (53) · HDFS y sistemas distribuidos explicados | Big Data #5 (53)
+**Miniatura:** `Mini-BD05` «¿Y si falla? Nada se pierde» con el bloque B1 al centro y un anillo de 6 servidores: 2 copias en verde, uno caído en rojo y la copia nueva en ámbar, sobre la ciudad de datos.
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · 3D con look de cine: pasillo de racks (falla un servidor por segundo en secuencia fija, LED que laten juntos cada 3 s), clúster HDFS (8 bloques que salen cada 0.5 s con sus 2 copias, rack 2 que se apaga, lectura en paralelo, latidos cada 3 s, nodo 2-2 dado por muerto y 3 copias nuevas una por segundo) y fila de racks que crece al agregar DataNodes.
+**Código:** este episodio no lleva.
+**Descripción:** `videos/bd05-hdfs/descripcion.txt`.
+**#:** #hdfs #bigdata #hadoop #sistemasdistribuidos #datosmasivos
+**Comentario fijado:** 🧩 Reto: un clúster tiene 10 servidores y cada bloque guarda 3 copias en servidores distintos. ¿Cuántos servidores pueden fallar al mismo tiempo sin perder ningún bloque, pase lo que pase? Déjalo en los comentarios 👇
+**Pantalla final:** Big Data #4 + lista «Big Data». Al publicar, poner en BD04 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
