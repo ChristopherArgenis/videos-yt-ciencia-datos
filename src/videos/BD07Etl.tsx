@@ -683,7 +683,7 @@ const Quiz: React.FC<EscenaProps> = ({ lineas }) => {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              ["1 000 filas", CIAN, W(r1, "1")],
+              ["1\u00a0000 filas", CIAN, W(r1, "1")],
               ["40 copias exactas", ORO, at40],
               ["10 con total vacío", ROJO, at10],
             ].map(([t, col, at]) => (
