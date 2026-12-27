@@ -492,3 +492,14 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **#:** #bigdata #computacionenlanube #aws #bigquery #datosmasivos
 **Comentario fijado:** 🧩 Reto: tienes una tabla de 8 terabytes en BigQuery. Tu consulta lee la cuarta parte de las columnas, y es tu primera consulta del mes. Con 6.25 dólares por TiB y el primer TiB del mes gratis, ¿cuánto pagas? Déjalo en los comentarios 👇
 **Publicar:** dom 3 ene 2027. **Pantalla final:** Big Data #7 + lista «Big Data». Poner en BD07 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD09 · Gobernanza de datos, roles y casos reales (3:28 con el cierre de 10 s)
+**Título:** Gobernanza de datos, roles y casos reales | Big Data #9 (55)
+**Alternativas:** Gobernanza de datos: quién cuida tus datos | Big Data #9 (56) · Gobernanza de datos y la multa récord a Meta | Big Data #9 (58)
+**Miniatura:** `Mini-BD09` «Multa de 1 200 M€ / por tus datos»: base de datos cian con candado ámbar y sello rojo «MULTA».
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · cierre de 10 s. 3D con look de cine: el río de datos de Europa a EE. UU. (un paquete cada 0.25 s) que detiene el sello de la multa; la biblioteca de datos (dueño por estante, un escáner revisa una caja por segundo, candados en CLIENTES); la línea de roles con maniquíes sin rostro (el paquete cambia de forma en cada puesto, cada 1.5 s).
+**Código:** no lleva.
+**Descripción:** `videos/bd09-gobernanza/descripcion.txt`.
+**#:** #gobernanzadedatos #bigdata #protecciondedatos #cienciadedatos #datosmasivos
+**Comentario fijado:** 🧩 Reto: una tienda necesita 3 cosas: 1) que los datos de ventas lleguen limpios cada noche, 2) un tablero con las ventas por sucursal, 3) predecir qué clientes dejarán de comprar. ¿Qué rol hace cada una? Déjalo en los comentarios 👇
+**Publicar:** lun 4 ene 2027. **Pantalla final:** Big Data #8 + lista «Big Data». Poner en BD08 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.

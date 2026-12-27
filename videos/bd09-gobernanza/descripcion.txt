@@ -1,0 +1,26 @@
+Gobernanza de datos explicada fácil: qué es, qué dicen las leyes de protección de datos (RGPD en Europa y la nueva ley de México) y quién hace qué en un equipo de datos: ingeniero de datos, analista, científico de datos y más.
+Episodio 9 de la serie Big Data: dueños de datos, catálogo, calidad y acceso, roles en una empresa, casos reales de UPS y Netflix y tres mitos.
+
+Episodio 9 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad III, temas 3.3 Gobernabilidad y 3.4 Roles; Unidad II, tema 2.3 Casos de estudio). En mayo de 2023, Europa le puso a Meta una multa récord de 1 200 millones de euros, no por perder datos, sino por enviarlos de Europa a Estados Unidos. Vemos qué es la gobernanza de datos (quién es dueño de cada dato, qué significa, qué tan confiable es y quién puede verlo), qué piden el Reglamento General de Protección de Datos y la Ley Federal de Protección de Datos Personales en Posesión de los Particulares de 2025, los roles de un equipo de datos, dos casos reales y tres mitos, entre ellos por qué quitar el nombre no siempre vuelve anónimos los datos.
+
+Capítulos:
+00:00 La multa más grande
+00:27 Qué es la gobernanza de datos
+00:56 Leyes: RGPD y México
+01:19 Quién hace qué: los roles
+01:45 Casos reales: UPS y Netflix
+02:10 Mitos de la gobernanza
+02:44 Reto y resumen
+
+🧩 Reto: una tienda necesita tres cosas. 1) Que los datos de ventas lleguen limpios cada noche. 2) Un tablero con las ventas por sucursal. 3) Predecir qué clientes dejarán de comprar. ¿Qué rol hace cada una? Déjalo en los comentarios.
+
+Fuentes: Comisión de Protección de Datos de Irlanda y Comité Europeo de Protección de Datos, decisión sobre Meta Platforms Ireland (mayo 2023); Reglamento (UE) 2016/679, artículo 83; Diario Oficial de la Federación, Ley Federal de Protección de Datos Personales en Posesión de los Particulares (20 de marzo de 2025); UPS, comunicados de prensa sobre ORION (cifras de la empresa); C. Gomez-Uribe y N. Hunt, "The Netflix Recommender System", ACM Transactions on Management Information Systems (2015); L. Sweeney, "Simple Demographics Often Identify People Uniquely" (2000). La biblioteca de datos, la línea de roles, la ruta y las portadas son ilustraciones y ejemplos simplificados.
+
+Episodio anterior: Big Data en la nube: AWS, Azure y BigQuery | Big Data #8
+Próximo episodio, el último (muy pronto): De los datos a las decisiones | Big Data #10
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#gobernanzadedatos #bigdata #protecciondedatos #cienciadedatos #datosmasivos
