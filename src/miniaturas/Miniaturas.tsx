@@ -3078,3 +3078,69 @@ export const MiniBigData05: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Big Data #6: un archivo que se reparte en 3 máquinas (map) y se junta en un resultado (reduce).
+export const MiniBigData06: React.FC = () => {
+  const AMBAR = "#ffd166", VIOLETA = "#c792ea";
+  const cols = [BD_CIAN, AMBAR, VIOLETA];
+  const mx = 800, rx = 1130;
+  const ys = [190, 370, 550];
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 960px 370px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo6" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="brillo6l" filterUnits="userSpaceOnUse" x={0} y={0} width={1280} height={720}>
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        {/* líneas de map → reduce (todas convergen) */}
+        {ys.map((y, i) => (
+          <path key={i} d={`M ${mx + 70} ${y} C ${mx + 170} ${y}, ${rx - 170} 370, ${rx - 80} 370`} fill="none" stroke={cols[i]} strokeWidth={5} strokeDasharray="12 9" strokeOpacity={0.85} filter="url(#brillo6l)" />
+        ))}
+        {/* 3 servidores map, cada uno con sus cubitos */}
+        {ys.map((y, i) => (
+          <g key={`m${i}`} transform={`translate(${mx},${y})`}>
+            <rect x={-80} y={-55} width={160} height={110} rx={16} fill="#071022" stroke={BD_CIAN} strokeWidth={4} filter="url(#brillo6)" />
+            {[0, 1, 2].map((k) => (
+              <rect key={k} x={-58 + k * 42} y={-20} width={32} height={32} rx={6} fill={cols[(i + k) % 3]} filter="url(#brillo6)" />
+            ))}
+            <text x={0} y={42} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={15} fill="#dfe6ff">MÁQUINA {i + 1}</text>
+          </g>
+        ))}
+        {/* reduce: el resultado */}
+        <g transform={`translate(${rx},370)`}>
+          <rect x={-85} y={-110} width={170} height={220} rx={20} fill="#050913" stroke={AMBAR} strokeWidth={5} filter="url(#brillo6)" />
+          {[["data", 4, AMBAR], ["big", 3, BD_CIAN], ["nube", 2, VIOLETA]].map(([w, n, c], j) => (
+            <g key={String(w)} transform={`translate(0,${-62 + j * 62})`}>
+              <text x={-62} y={10} fontFamily={MONO} fontWeight={700} fontSize={26} fill={String(c)}>{w}</text>
+              <text x={62} y={10} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={30} fill="#ffffff">{n}</text>
+            </g>
+          ))}
+        </g>
+        <g transform={`translate(${mx},68)`}>
+          <rect x={-55} y={-20} width={110} height={34} rx={8} fill={BD_CIAN} />
+          <text x={0} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={22} fill="#050913">MAP</text>
+        </g>
+        <g transform={`translate(${rx},212)`}>
+          <rect x={-75} y={-20} width={150} height={34} rx={8} fill={AMBAR} />
+          <text x={0} y={5} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={22} fill="#050913">REDUCE</text>
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #6</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>6 años<br />en 1 día</div>
+      <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 80, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>¿Cómo?</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>MapReduce · ilustración</div>
+    </AbsoluteFill>
+  );
+};
