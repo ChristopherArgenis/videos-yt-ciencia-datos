@@ -3198,3 +3198,43 @@ export const MiniBigData07: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const MiniBigData08: React.FC = () => {
+  const AMBAR = "#ffd166", VERDE = "#3ddc84";
+  // a la derecha: 1 rack solo (100 h) contra un bloque de 100 racks encendidos (1 h)
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 1000px 380px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo8" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        {/* 1 rack */}
+        <g transform="translate(770,300)">
+          <rect x={-34} y={-70} width={68} height={140} rx={8} fill="#0c1424" stroke={AMBAR} strokeWidth={4} filter="url(#brillo8)" />
+          {[0, 1, 2, 3].map((k) => <rect key={k} x={-18} y={-50 + k * 28} width={36} height={12} rx={3} fill={AMBAR} />)}
+          <text x={0} y={112} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={30} fill={AMBAR}>100 h</text>
+        </g>
+        <text x={860} y={318} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill="#ffffff">=</text>
+        {/* 100 racks (10 × 10) */}
+        {Array.from({ length: 100 }, (_, i) => (
+          <rect key={i} x={915 + (i % 10) * 31} y={170 + Math.floor(i / 10) * 29} width={23} height={22} rx={4} fill={BD_CIAN} filter="url(#brillo8)" />
+        ))}
+        <text x={1066} y={500} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={30} fill={VERDE}>1 h</text>
+        <text x={1000} y={570} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={24} fill="#dfe6ff">mismo precio</text>
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #8</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>Renta<br />100 PCs</div>
+      <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 80, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>por 1 hora</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>la nube · ejemplo simplificado</div>
+    </AbsoluteFill>
+  );
+};
