@@ -1,0 +1,26 @@
+Big Data en la nube explicado fácil: qué es el cómputo en la nube, por qué rentar máquinas cambia todo y cómo se usan AWS, Microsoft Azure y Google BigQuery con datos masivos.
+Episodio 8 de la serie Big Data: IaaS, PaaS y SaaS, los tres gigantes de la nube, cuánto cuesta una consulta en BigQuery y tres mitos.
+
+Episodio 8 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad III, tema 3.2.3; Unidad V, tema 5.3). En 2008, Netflix pasó tres días sin poder enviar un solo DVD por una base de datos dañada, y decidió dejar de tener sus propias computadoras. Vemos qué es la nube y por qué pagar por uso sirve tanto para Big Data (cien máquinas por una hora cuestan casi lo mismo que una por cien horas), los niveles IaaS, PaaS y SaaS, qué ofrecen AWS, Azure y Google Cloud y cómo se llaman sus servicios, cómo cobra BigQuery por los datos que lees y por qué conviene guardar por columnas, y tres mitos sobre la nube.
+
+Capítulos:
+00:00 Tres días sin enviar un DVD
+00:26 Qué es la nube: rentar, no comprar
+00:55 IaaS, PaaS y SaaS
+01:18 AWS, Azure y Google Cloud
+01:38 BigQuery: pagar por lo que lees
+02:06 Mitos de la nube
+02:38 Reto y resumen
+
+🧩 Reto: tienes una tabla de 8 terabytes en BigQuery. Tu consulta lee la cuarta parte de las columnas, y es tu primera consulta del mes. Con 6.25 dólares por TiB y el primer TiB del mes gratis, ¿cuánto pagas? Déjalo en los comentarios.
+
+Fuentes: Netflix, "Completing the Netflix Cloud Migration" (2016); Synergy Research Group, participación en el gasto mundial en infraestructura de nube, tercer trimestre de 2025; Google Cloud, página de precios de BigQuery (precio de lista del modo por consulta; puede cambiar); documentación de AWS, Microsoft Azure y Google Cloud (servicios equivalentes y modelo de responsabilidad compartida). Los centros de datos, la curva del día y las tablas son ilustraciones y ejemplos simplificados.
+
+Episodio anterior: ETL: extraer, transformar y cargar | Big Data #7
+Próximo episodio (muy pronto): Gobernanza, roles y casos reales | Big Data #9
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#bigdata #computacionenlanube #aws #bigquery #datosmasivos

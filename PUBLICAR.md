@@ -481,3 +481,14 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **#:** #etl #bigdata #ingenieriadedatos #pandas #datosmasivos
 **Comentario fijado:** 🧩 Reto: una tabla de ventas tiene 1 000 filas. 40 son copias exactas de otras filas y 10 tienen el total vacío (ninguna de esas 10 está repetida). Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios 👇
 **Publicar:** sáb 2 ene 2027. **Pantalla final:** Big Data #6 + lista «Big Data». Poner en BD06 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD08 · Big Data en la nube (3:26 con el cierre de 10 s)
+**Título:** Big Data en la nube: AWS, Azure y BigQuery | Big Data #8 (56)
+**Alternativas:** Qué es la nube y por qué la usa el Big Data | Big Data #8 (57) · Cómputo en la nube explicado fácil | Big Data #8 (48)
+**Miniatura:** `Mini-BD08` «Renta 100 PCs por 1 hora»: 1 rack ámbar (100 h) = bloque de 100 racks cian (1 h), «mismo precio».
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · primer episodio con el cierre «¿Te sirvió?…» de 10 s (`finalSeg`). 3D con look de cine: la sala propia (LED en ciclo de 1 s; la base de datos destella en rojo y la banda de DVD se detiene; los racks se apagan uno por uno) frente a la nube; un centro de datos de 100 racks que enciende exactamente las máquinas que marca la curva del día (6 s por día); la tabla de BigQuery donde solo se encienden 2 de 20 columnas y sus cubos viajan a 40 máquinas.
+**Código:** no lleva (en esta serie solo en los episodios 4, 6, 7 y 10).
+**Descripción:** `videos/bd08-nube/descripcion.txt`.
+**#:** #bigdata #computacionenlanube #aws #bigquery #datosmasivos
+**Comentario fijado:** 🧩 Reto: tienes una tabla de 8 terabytes en BigQuery. Tu consulta lee la cuarta parte de las columnas, y es tu primera consulta del mes. Con 6.25 dólares por TiB y el primer TiB del mes gratis, ¿cuánto pagas? Déjalo en los comentarios 👇
+**Publicar:** dom 3 ene 2027. **Pantalla final:** Big Data #7 + lista «Big Data». Poner en BD07 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
