@@ -3144,3 +3144,57 @@ export const MiniBigData06: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const MiniBigData07: React.FC = () => {
+  const AMBAR = "#ffd166", ROJO = "#ff4d4d", VERDE = "#3ddc84", VIOLETA = "#c792ea";
+  // bloques "sucios": posiciones y giros fijos (sin azar, para que la miniatura sea siempre igual)
+  const sucios: [number, number, number, string, boolean][] = [
+    [735, 230, -14, AMBAR, false], [810, 300, 18, ROJO, true], [740, 360, 8, VIOLETA, false], [830, 420, -22, BD_CIAN, false],
+    [745, 480, 25, ROJO, true], [820, 545, -8, AMBAR, false], [760, 600, 12, VIOLETA, false], [835, 190, 30, BD_CIAN, false],
+  ];
+  const tx = 985, ty = 390;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 985px 390px, #0b2a4a99 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 38%, #05091350 62%, #05091390 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo7" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="brillo7l" filterUnits="userSpaceOnUse" x={0} y={0} width={1280} height={720}>
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        {sucios.map(([x, y, r, c, malo], i) => (
+          <g key={i} transform={`translate(${x},${y}) rotate(${r})`}>
+            <rect x={-26} y={-26} width={52} height={52} rx={8} fill={c} fillOpacity={malo ? 0.9 : 0.75} filter="url(#brillo7)" />
+            {malo && <path d="M -14 -14 L 14 14 M 14 -14 L -14 14" stroke="#050913" strokeWidth={7} strokeLinecap="round" />}
+          </g>
+        ))}
+        <circle cx={tx} cy={ty} r={82} fill="#050913" stroke={AMBAR} strokeWidth={14} filter="url(#brillo7)" />
+        <text x={tx} y={ty + 34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={96} fill={AMBAR}>T</text>
+        {/* limpio: rejilla ordenada en verde */}
+        {Array.from({ length: 12 }, (_, i) => (
+          <rect key={i} x={1100 + (i % 3) * 52} y={ty - 135 + Math.floor(i / 3) * 70} width={42} height={42} rx={7} fill={VERDE} filter="url(#brillo7)" />
+        ))}
+        {[["E", BD_CIAN, 790], ["L", VERDE, 1152]].map(([l, c, x]) => (
+          <g key={String(l)} transform={`translate(${x},120)`}>
+            <rect x={-30} y={-24} width={60} height={42} rx={9} fill={String(c)} />
+            <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={28} fill="#050913">{l}</text>
+          </g>
+        ))}
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #7</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>Datos<br />sucios</div>
+      <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 84, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>→ ¡listos!</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>ETL · ilustración</div>
+    </AbsoluteFill>
+  );
+};
