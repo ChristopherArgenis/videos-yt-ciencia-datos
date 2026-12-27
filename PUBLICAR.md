@@ -470,3 +470,14 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **#:** #mapreduce #bigdata #apachespark #hadoop #datosmasivos
 **Comentario fijado:** 🧩 Reto: cuentas palabras con MapReduce en un texto de 1 000 palabras, y hay 200 palabras distintas. ¿Cuántos pares salen del map y cuántos resultados salen del reduce? Déjalo en los comentarios 👇
 **Pantalla final:** Big Data #5 + lista «Big Data». Al publicar, poner en BD05 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD07 · ETL (3:20)
+**Título:** ETL: extraer, transformar y cargar | Big Data #7 (48)
+**Alternativas:** Qué es ETL y cómo limpiar datos | Big Data #7 (45) · ETL explicado fácil: de datos sucios a listos | Big Data #7 (59)
+**Miniatura:** `Mini-BD07` «Datos sucios → ¡listos!» con bloques revueltos (2 marcados con ✗) que entran a un anillo T y salen como rejilla verde ordenada, sobre la ciudad de datos.
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · 3D con look de cine: Marte y la sonda (ruta planeada en verde, real en rojo, más baja; se enciende al decir «perdió») y una tubería E → T → L (cada fuente manda un paquete por segundo; en T los repetidos se vuelven rojos y caen; los buenos se apilan en el almacén).
+**Código:** en 01:49 (ETL de 5 líneas con pandas; resultado verificado en Python: 120 y 130). No va en la descripción.
+**Descripción:** `videos/bd07-etl/descripcion.txt`.
+**#:** #etl #bigdata #ingenieriadedatos #pandas #datosmasivos
+**Comentario fijado:** 🧩 Reto: una tabla de ventas tiene 1 000 filas. 40 son copias exactas de otras filas y 10 tienen el total vacío (ninguna de esas 10 está repetida). Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios 👇
+**Publicar:** sáb 2 ene 2027. **Pantalla final:** Big Data #6 + lista «Big Data». Poner en BD06 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.

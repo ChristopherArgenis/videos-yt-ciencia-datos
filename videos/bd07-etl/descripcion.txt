@@ -1,0 +1,28 @@
+Qué es ETL (extraer, transformar y cargar) explicado fácil: cómo se sacan, limpian y guardan los datos de varias fuentes para usarlos en reportes, con un ejemplo en pandas.
+Episodio 7 de la serie Big Data: pipelines de datos, almacén de datos, ETL vs ELT, APIs, Apache Airflow y tres mitos.
+
+Episodio 7 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad IV, tema 4.2). En 1999 la NASA perdió la nave Mars Climate Orbiter porque un programa mandaba datos en libras y otro los leía como newtons. Vemos los tres pasos del ETL con una tienda y sus tres fuentes de datos, la arquitectura típica (fuentes, zona de paso, almacén de datos y Tableau), la diferencia entre ETL y ELT, cómo se piden datos a una API por páginas, qué hace un orquestador como Apache Airflow, un ETL pequeño en pandas y tres mitos comunes.
+
+Capítulos:
+00:00 Una nave perdida por unidades
+00:26 Extraer, transformar y cargar
+00:58 Arquitectura: de las fuentes a Tableau
+01:24 APIs y orquestación
+01:49 Un ETL en 5 líneas (código)
+02:04 Mitos del ETL
+02:41 Reto y resumen
+
+💻 El código (un ETL de cinco líneas con pandas) aparece en el minuto 01:49.
+
+🧩 Reto: una tabla de ventas tiene 1 000 filas. 40 son copias exactas de otras filas y 10 tienen el total vacío (ninguna de esas 10 está repetida). Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios.
+
+Fuentes: NASA, Mars Climate Orbiter Mishap Investigation Board, Phase I Report (1999); JPL, "Mars Climate Orbiter Team Finds Likely Cause of Loss" (1999); la cifra de unos 125 millones de dólares, de la prensa de esos días (CNN, 1999); Anaconda, "2020 State of Data Science" (2 360 personas de 100 países); documentación de Apache Airflow (historia del proyecto); documentación de pandas. La tienda, sus tablas y las máquinas son ilustraciones y ejemplos simplificados; el Marte del video es una ilustración, no un mapa real.
+
+Episodio anterior: MapReduce y Spark: procesar en paralelo | Big Data #6
+Próximo episodio (muy pronto): Big Data en la nube | Big Data #8
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#etl #bigdata #ingenieriadedatos #pandas #datosmasivos
