@@ -1334,7 +1334,13 @@ const texEtiqueta = (texto: string, color: string) => {
   c.height = 128;
   const g = c.getContext("2d")!;
   g.fillStyle = color;
-  g.font = "bold 84px monospace";
+  // el texto largo se achica hasta caber en el lienzo (antes se recortaba por los lados)
+  let px = 84;
+  g.font = `bold ${px}px monospace`;
+  while (px > 30 && g.measureText(texto).width > 490) {
+    px -= 4;
+    g.font = `bold ${px}px monospace`;
+  }
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(texto, 256, 68);
@@ -1706,6 +1712,279 @@ export const FilaRacks: React.FC<{ s: number; n: number; max?: number }> = ({ s,
         );
       })}
       <pointLight color="#7fc8ff" intensity={10} distance={30} position={[0, 6, 8]} />
+    </group>
+  );
+};
+
+// ═════════════ Big Data #6 · MapReduce y Spark ═════════════
+
+/**
+ * Gancho del #6: un solo disco que gira a ritmo constante y lee lentísimo; en `tGranja` aparece detrás una planta de
+ * 20 × 10 servidores (fila por fila, de adelante hacia atrás). Todos leen a la vez: su barra se llena en ciclos de 1 s,
+ * juntos, y su LED destella al completar cada ciclo.
+ */
+export const GranjaLectura: React.FC<{ s: number; tGranja: number }> = ({ s, tGranja }) => {
+  const giro = s * 2 * Math.PI * 1.5; // 1.5 vueltas por segundo, siempre igual
+  const pLectura = Math.min(1, s / 4000); // 6 años no caben en el video: la barra apenas se mueve
+  const a = s - tGranja;
+  const ciclo = fr(Math.max(0, a));
+  const late = a >= 0 ? pulso(ciclo, 0.12) : 0;
+  const COLS = 20, FILAS = 10;
+  const racks: React.ReactNode[] = [];
+  if (a >= 0) {
+    for (let f = 0; f < FILAS; f++) {
+      const sube = clamp01((a - f * 0.08) / 0.4);
+      if (sube <= 0) continue;
+      for (let c = 0; c < COLS; c++) {
+        const x = (c - (COLS - 1) / 2) * 1.5;
+        const z = -4 - f * 1.8;
+        racks.push(
+          <group key={`${f}-${c}`} position={[x, (sube - 1) * 2, z]}>
+            <mesh position={[0, 0.8, 0]}>
+              <boxGeometry args={[1.1, 1.6, 0.9]} />
+              <meshStandardMaterial color="#0a1222" roughness={0.6} metalness={0.5} />
+            </mesh>
+            <mesh position={[-0.05 - 0.4 * (1 - ciclo), 1.2, 0.46]} scale={[Math.max(0.001, ciclo), 1, 1]}>
+              <boxGeometry args={[0.8, 0.1, 0.02]} />
+              <meshBasicMaterial color={[0.2, 1.1, 2.0]} toneMapped={false} />
+            </mesh>
+            <mesh position={[0.42, 1.2, 0.46]}>
+              <boxGeometry args={[0.1, 0.1, 0.02]} />
+              <meshBasicMaterial color={[0.3 + 2.5 * late, 1.2 + 1.5 * late, 0.5 + late]} toneMapped={false} />
+            </mesh>
+          </group>,
+        );
+      }
+    }
+  }
+  return (
+    <group>
+      <PisoBD tam={120} />
+      {/* el disco solitario */}
+      <group position={[0, 0, 0]}>
+        <mesh position={[0, 0.25, 0]}>
+          <boxGeometry args={[4.0, 0.5, 3.0]} />
+          <meshStandardMaterial color="#0d1626" roughness={0.4} metalness={0.7} />
+        </mesh>
+        <group position={[-0.4, 0.53, 0]} rotation={[0, giro, 0]}>
+          <mesh>
+            <cylinderGeometry args={[1.25, 1.25, 0.04, 64]} />
+            <meshStandardMaterial color="#9fb3c8" roughness={0.15} metalness={1} />
+          </mesh>
+          <mesh position={[0.7, 0.03, 0]}>
+            <boxGeometry args={[0.5, 0.01, 0.04]} />
+            <meshBasicMaterial color={[0.6, 0.9, 1.4]} toneMapped={false} />
+          </mesh>
+        </group>
+        <mesh position={[-0.4, 0.58, 0]}>
+          <cylinderGeometry args={[0.18, 0.18, 0.08, 24]} />
+          <meshStandardMaterial color="#3a4a60" metalness={0.8} />
+        </mesh>
+        {/* brazo lector */}
+        <mesh position={[0.95, 0.62, 0.55]} rotation={[0, 0.6, 0]}>
+          <boxGeometry args={[1.5, 0.06, 0.12]} />
+          <meshStandardMaterial color="#c8d4e4" metalness={0.9} roughness={0.3} />
+        </mesh>
+        {/* barra de lectura en el frente del disco */}
+        <mesh position={[0, 0.25, 1.52]}>
+          <boxGeometry args={[3.4, 0.14, 0.02]} />
+          <meshBasicMaterial color={[0.05, 0.08, 0.14]} />
+        </mesh>
+        <mesh position={[-1.7 + 1.7 * Math.max(0.004, pLectura), 0.25, 1.54]} scale={[Math.max(0.004, pLectura), 1, 1]}>
+          <boxGeometry args={[3.4, 0.14, 0.02]} />
+          <meshBasicMaterial color={[2.4, 1.6, 0.3]} toneMapped={false} />
+        </mesh>
+        <pointLight color="#9fd0ff" intensity={6} distance={6} position={[0, 2.5, 1.5]} />
+      </group>
+      {racks}
+      {a >= 0 && <pointLight color="#7fc8ff" intensity={14} distance={40} position={[0, 8, -10]} />}
+    </group>
+  );
+};
+
+// ───── Cadena de MapReduce: 3 servidores map → shuffle → 3 reducers ─────
+export const PALABRAS_MR = ["big", "data", "nube"];
+export const COLORES_MR = ["#38c8ff", "#ffd166", "#c792ea"];
+/** Texto de cada bloque (índices de PALABRAS_MR): «big data big», «data nube data», «big nube data». */
+export const BLOQUES_MR = [
+  [0, 1, 0],
+  [1, 2, 1],
+  [0, 2, 1],
+];
+const MAP_X = -6.2;
+const RED_X = 5.6;
+const FILA_Y = [3.7, 2.2, 0.7];
+const LADO_CUBO = 0.42;
+// orden de salida en el shuffle: primero el 1.er par de cada servidor, luego el 2.º, luego el 3.º
+const ORDEN_SHUFFLE = [0, 1, 2].flatMap((k) => [0, 1, 2].map((i) => [i, k] as const));
+const PUESTO_RED = (() => {
+  const vistos = [0, 0, 0];
+  const p = new Map<string, number>();
+  for (const [i, k] of ORDEN_SHUFFLE) {
+    const w = BLOQUES_MR[i][k];
+    p.set(`${i}-${k}`, vistos[w]++);
+  }
+  return p;
+})();
+
+export type TiemposMR = {
+  mapa: number;
+  shuffle: number;
+  reduce: number;
+  codigo?: number;
+  /** Modo Spark: el trabajo se repite cada `periodo` s y los pares viajan por una banda de memoria. */
+  memoria?: { inicio: number; periodo: number };
+  falla?: number; // el servidor map 2 (B2) cae
+  receta?: number; // aparece su receta encima
+  rehace?: number; // otro servidor rehace sus pares
+};
+
+const Servidor: React.FC<{ pos: [number, number, number]; texto: string; color: string; brillo: number; rojo?: number; apagado?: boolean }> = ({ pos, texto, color, brillo, rojo = 0, apagado }) => (
+  <group position={pos}>
+    <mesh>
+      <boxGeometry args={[2.3, 1.0, 1.3]} />
+      <meshStandardMaterial color="#0d1626" roughness={0.5} metalness={0.6} emissive={rojo > 0 ? "#ff3b30" : "#0b2a4a"} emissiveIntensity={rojo > 0 ? rojo : apagado ? 0 : 0.3 + brillo} />
+    </mesh>
+    <Letrero texto={texto} color={apagado ? "#5a2a30" : color} pos={[0, 0.05, 0.66]} ancho={2.1} />
+    <mesh position={[1.0, -0.36, 0.66]}>
+      <boxGeometry args={[0.12, 0.08, 0.02]} />
+      <meshBasicMaterial color={apagado ? [0.8, 0.05, 0.05] : [0.3 + 2 * brillo, 1.3 + 1.5 * brillo, 0.6 + brillo]} toneMapped={false} />
+    </mesh>
+  </group>
+);
+
+export const CadenaMapReduce: React.FC<{ s: number; t: TiemposMR }> = ({ s, t }) => {
+  // en modo memoria el trabajo se repite: todo se calcula con el tiempo dentro del ciclo actual
+  let base = 0;
+  let ciclo = 0;
+  if (t.memoria && s >= t.memoria.inicio) {
+    ciclo = Math.floor((s - t.memoria.inicio) / t.memoria.periodo);
+    base = t.memoria.inicio + ciclo * t.memoria.periodo;
+  }
+  const u = t.memoria && s >= t.memoria.inicio ? s - base : s;
+  const T = t.memoria && s >= t.memoria.inicio ? { mapa: 0, shuffle: 1.6, reduce: 3.1 } : t;
+  const caido = t.falla !== undefined && s >= t.falla; // el servidor de B2 no vuelve
+  const aFalla = t.falla !== undefined ? s - t.falla : -1;
+  const cubos: React.ReactNode[] = [];
+  const llegadas = [0, 0, 0];
+  const brilloMap = [0, 0, 0];
+  const brilloRed = [0, 0, 0];
+  for (let i = 0; i < 3; i++) {
+    // pares del servidor caído: se pierden al caer; tras la receta, otro servidor (B3, fila 3) los vuelve a sacar
+    for (let k = 0; k < 3; k++) {
+      const w = BLOQUES_MR[i][k];
+      let tSale = T.mapa + k * 0.5;
+      let origen: [number, number, number] = [MAP_X + 1.15, FILA_Y[i], 0.2];
+      let quien = i; // servidor que saca el par (se enciende al sacarlo)
+      const fila = FILA_Y[i];
+      if (i === 1 && t.falla !== undefined && s >= t.falla) {
+        // B2 se perdió con su servidor: hasta `rehace` no hay pares; después los saca el servidor de abajo (receta)
+        if (t.rehace === undefined || s < t.rehace) continue;
+        origen = [MAP_X + 1.15, FILA_Y[2] + 0.3, 0.2];
+        quien = 2;
+        if (!t.memoria || base < t.rehace) tSale = t.rehace - (t.memoria ? base : 0) + k * 0.5;
+      }
+      const aMap = u - tSale;
+      if (aMap < 0) continue;
+      if (aMap < 0.3) brilloMap[quien] = Math.max(brilloMap[quien], 1 - aMap / 0.3);
+      const puesto: [number, number, number] = [MAP_X + 1.75 + k * 0.55, fila, 0.2];
+      const o = ORDEN_SHUFFLE.findIndex(([a, b]) => a === i && b === k);
+      const tViaje = Math.max(T.shuffle + o * 0.12, tSale + 0.4);
+      const aShuf = u - tViaje;
+      const destino: [number, number, number] = [RED_X - 3.4 + (PUESTO_RED.get(`${i}-${k}`) ?? 0) * 0.55, FILA_Y[w], 0.2];
+      let pos: [number, number, number];
+      if (aShuf < 0) {
+        const p = suaveBD(clamp01(aMap / 0.35));
+        pos = lerp3(origen, puesto, p, 0.25);
+      } else {
+        const p = suaveBD(clamp01(aShuf / 0.9));
+        pos = lerp3(puesto, destino, p, t.memoria ? 0 : 1.2);
+        if (p >= 1) {
+          llegadas[w]++;
+          const aLleg = aShuf - 0.9;
+          if (aLleg < 0.3) brilloRed[w] = Math.max(brilloRed[w], 1 - aLleg / 0.3);
+        }
+      }
+      const enReduce = u >= T.reduce;
+      const pr = enReduce ? pulso(u - T.reduce, 0.3) : 0;
+      cubos.push(
+        <mesh key={`${i}-${k}`} position={pos} scale={1 + 0.25 * pr}>
+          <boxGeometry args={[LADO_CUBO, LADO_CUBO, LADO_CUBO]} />
+          <meshStandardMaterial color={COLORES_MR[w]} emissive={COLORES_MR[w]} emissiveIntensity={0.6 + 1.5 * pr} toneMapped={false} />
+        </mesh>,
+      );
+    }
+  }
+  const totales = [0, 0, 0];
+  BLOQUES_MR.forEach((b) => b.forEach((w) => totales[w]++));
+  const reducido = u >= T.reduce + 0.2;
+  // paquetes de código: viajan del «programa» a cada servidor map (0.8 s, uno cada 0.25 s)
+  const paquetes: React.ReactNode[] = [];
+  if (t.codigo !== undefined) {
+    const fuente: [number, number, number] = [MAP_X - 0.2, 6.3, 0.4];
+    for (let i = 0; i < 3; i++) {
+      const a = s - t.codigo - i * 0.25;
+      if (a < 0) continue;
+      const p = suaveBD(clamp01(a / 0.8));
+      if (p >= 1 && a - 0.8 < 0.35) brilloMap[i] = Math.max(brilloMap[i], 1 - (a - 0.8) / 0.35);
+      if (p >= 1) continue;
+      paquetes.push(
+        <mesh key={i} position={lerp3(fuente, [MAP_X - 1.3, FILA_Y[i], 0.5], p, 0.4)}>
+          <boxGeometry args={[0.32, 0.22, 0.08]} />
+          <meshBasicMaterial color={[2.6, 2.6, 2.6]} toneMapped={false} />
+        </mesh>,
+      );
+    }
+  }
+  const rojo = aFalla >= 0 && aFalla < 0.8 ? 2.5 * (1 - aFalla / 0.8) : 0;
+  return (
+    <group>
+      <PisoBD />
+      {[0, 1, 2].map((i) => (
+        <Servidor
+          key={`m${i}`}
+          pos={[MAP_X, FILA_Y[i], 0]}
+          texto={BLOQUES_MR[i].map((w) => PALABRAS_MR[w]).join(" ")}
+          color="#dfe6ff"
+          brillo={brilloMap[i]}
+          rojo={i === 1 ? rojo : 0}
+          apagado={i === 1 && caido}
+        />
+      ))}
+      {[0, 1, 2].map((w) => (
+        <Servidor
+          key={`r${w}`}
+          pos={[RED_X, FILA_Y[w], 0]}
+          texto={reducido && llegadas[w] === totales[w] ? `${PALABRAS_MR[w]} = ${totales[w]}` : PALABRAS_MR[w]}
+          color={COLORES_MR[w]}
+          brillo={brilloRed[w] + (u >= T.reduce ? pulso(u - T.reduce, 0.3) : 0)}
+        />
+      ))}
+      <Letrero texto="MAP" color="#dfe6ff" pos={[MAP_X, 4.75, 0]} ancho={1.6} />
+      <Letrero texto="REDUCE" color="#dfe6ff" pos={[RED_X, 4.75, 0]} ancho={2.0} />
+      {t.memoria && s >= t.memoria.inicio && (
+        <>
+          {FILA_Y.map((y) => (
+            <mesh key={y} position={[0, y - 0.3, 0.2]}>
+              <boxGeometry args={[7.0, 0.04, 0.5]} />
+              <meshBasicMaterial color={[0.5, 1.0, 2.2]} toneMapped={false} transparent opacity={0.7} />
+            </mesh>
+          ))}
+          <Letrero texto="MEMORIA (RAM)" color="#8fd8ff" pos={[0, 4.75, 0]} ancho={2.8} />
+        </>
+      )}
+      {t.receta !== undefined && s >= t.receta && (!t.rehace || s < t.rehace + 2.5) && (
+        <group>
+          {["leer B2", "→ map", "→ pares"].map((r, j) => (
+            <Letrero key={r} texto={r} color="#3ddc84" pos={[MAP_X - 2.4, FILA_Y[1] + 0.45 - j * 0.45, 0.4]} ancho={1.6} opacidad={clamp01((s - t.receta! - j * 0.4) / 0.3)} />
+          ))}
+        </group>
+      )}
+      {t.codigo !== undefined && s >= t.codigo - 0.3 && <Letrero texto="programa" color="#ffffff" pos={[MAP_X - 0.2, 6.75, 0.4]} ancho={1.8} />}
+      {cubos}
+      {paquetes}
+      <pointLight color="#9fd0ff" intensity={10} distance={30} position={[0, 7, 8]} />
+      <pointLight color="#ffd9a0" intensity={4} distance={20} position={[-8, 3, 5]} />
     </group>
   );
 };
