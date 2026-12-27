@@ -1,7 +1,7 @@
 {
   "id": "bd06-mapreduce-spark",
   "titulo": "MapReduce y Spark: procesar en paralelo | Big Data #6",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "voz_c",
   "acento": "#38c8ff",
