@@ -68,5 +68,5 @@ Las demos usan solo herramientas gratis (PySpark local, DuckDB, pandas). AWS, Az
 
 ## Enlaces y publicación
 - **Enlaces:** Historia de la Computación #8 (IA y Ciencia de Datos) → Big Data #1; pantalla final y tarjetas en cadena entre episodios.
-- **Calendario:** un episodio por semana (10 semanas). Un Short por episodio con el dato del gancho.
+- **Calendario:** un episodio diario, del 27 dic 2026 (#1) al 5 ene 2027 (#10) (pedido del dueño; antes era semanal). Un Short por episodio con el dato del gancho.
 - **Producción:** los clips de Blender tardan ~1 h por cada 5 s; se renderizan mientras se escribe el guion siguiente.

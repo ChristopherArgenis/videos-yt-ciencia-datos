@@ -403,6 +403,11 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 
 ## Serie Big Data (materia Datos Masivos) · plan en `series/bigdata.md`
 
+### Calendario de la serie Big Data (1 video diario, pedido del dueño)
+Ninguno publicado aún al 27 dic 2026. dom 27 dic → #1 · lun 28 → #2 · mar 29 → #3 · mié 30 → #4 · jue 31 → #5 ·
+vie 1 ene → #6 · sáb 2 → #7 · dom 3 → #8 · lun 4 → #9 · mar 5 ene 2027 → #10. Imagen: `out/calendario-bigdata.png`.
+Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
+
 ### BD01 · Qué es Big Data (4:17)
 **Título:** Qué es Big Data y por qué mueve el mundo | Big Data #1 (54)
 **Alternativas:** Qué es Big Data | Big Data #1 (29) · Big Data explicado fácil | Big Data #1 (38)

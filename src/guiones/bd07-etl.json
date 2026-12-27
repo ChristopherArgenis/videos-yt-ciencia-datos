@@ -1,0 +1,107 @@
+{
+  "id": "bd07-etl",
+  "titulo": "ETL: extraer, transformar y cargar | Big Data #7",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Una nave perdida por unidades",
+      "pantalla": "3D con look de cine: Marte rojo enorme y una sonda pequeña que se acerca por una trayectoria punteada. Dos letreros de datos viajan hacia la nave desde dos «centros» en la Tierra: uno dice «lbf·s» (libras) y el otro espera «N·s» (newtons). La trayectoria real (roja) baja más que la planeada (verde) y la nave se enciende al entrar en la atmósfera. Rótulos: «Mars Climate Orbiter · 23 sep 1999» · «~125 millones de dólares» · «1 lbf·s = 4.45 N·s». Fuente: NASA, informe de la junta de investigación (1999); JPL, «Mars Climate Orbiter Team Finds Likely Cause of Loss» (1999).",
+      "voz": {
+        "g1": "En mil novecientos noventa y nueve, la NASA perdió una nave de unos ciento veinticinco millones de dólares al llegar a Marte.",
+        "g2": "No fue un motor ni un choque. Un programa mandaba los datos en libras y otro los leía como si fueran newtons. Nadie convirtió las unidades, y la nave bajó demasiado y se perdió. Mover datos de un sistema a otro parece fácil. No lo es."
+      },
+      "sub": {
+        "g1": "En 1999, la NASA perdió una nave de unos 125 millones de dólares al llegar a Marte."
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #7». Chip: «PUA Datos Masivos · Unidad IV tema 4.2».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio siete: ETL, cómo sacar, limpiar y guardar los datos para poder usarlos."
+      }
+    },
+    {
+      "id": "etl",
+      "capitulo": "Extraer, transformar y cargar",
+      "pantalla": "3D con look de cine: una tubería de datos con 3 estaciones sobre la rejilla (E, T y L, cada una con su color). A la izquierda, 3 fuentes de una tienda: «ventas.csv» de las sucursales, una API de la tienda en línea (JSON) y la base de datos de inventario. Ciclo fijo: cada 1 s sale un paquete de cada fuente hacia la estación E. En T, los paquetes pasan por un escáner: los duplicados se apartan (rojo), las fechas se reescriben al mismo formato y se juntan por día. En L, los paquetes limpios se apilan en un almacén (data warehouse). Al final, un reloj «cada noche, 2:00» marca que todo se repite. Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "t1": "ETL son tres pasos. Imagina una tienda con tres fuentes de datos: las ventas de las sucursales en archivos, la tienda en línea y el inventario.",
+        "t2": "Extraer: sacar una copia de cada fuente. Puede ser todo, o solo lo nuevo desde la última vez, que es mucho más rápido.",
+        "t3": "Transformar: aquí se hace el trabajo duro. Quitar filas repetidas y vacías, poner todas las fechas en el mismo formato, convertir unidades y monedas, y juntar las tablas.",
+        "t4": "Cargar: guardar el resultado limpio en un almacén de datos, listo para reportes. Y todo esto se repite solo, por ejemplo, cada noche."
+      }
+    },
+    {
+      "id": "arquitectura",
+      "capitulo": "Arquitectura: de las fuentes a Tableau",
+      "pantalla": "2D sobre la rejilla: diagrama de izquierda a derecha que se arma al nombrar cada parte: FUENTES (CSV, API, base de datos) → ZONA DE PASO (staging: copia cruda) → ALMACÉN DE DATOS (tablas limpias) → TABLEAU / REPORTES (gráficas). Un pulso de luz recorre las flechas una vez por segundo. Luego, comparación ETL contra ELT: dos filas con los mismos bloques E, T, L; en ELT el bloque T se mueve al final, dentro del almacén o del data lake (enlace a Big Data #2). Chip: «Tableau: se explica, no se usa aquí».",
+      "voz": {
+        "a1": "En una empresa, esto tiene una forma típica. Las fuentes van a una zona de paso, una copia cruda por si algo sale mal. De ahí, ya transformadas, pasan al almacén de datos. Y encima, herramientas como Tableau las convierten en gráficas para decidir.",
+        "a2": "Hoy también existe ELT: primero cargas los datos crudos en la nube o en un data lake, como el del episodio dos, y los transformas ahí dentro, donde sobra poder de cómputo. Son las mismas letras, en otro orden."
+      }
+    },
+    {
+      "id": "apis",
+      "capitulo": "APIs y orquestación",
+      "pantalla": "2D: a la izquierda, una API como una ventanilla: una petición «GET /ventas?pagina=1» sale y regresa un bloque JSON; ciclo fijo de una página por segundo (pagina=1, 2, 3…), con un contador «100 ventas por página». Un letrero «límite: N peticiones por minuto» hace que la cuarta petición espere (reloj de arena). A la derecha, un orquestador: un grafo de tareas (extraer → limpiar → cargar → reporte) donde cada nodo se pone verde en orden; una tarea falla (rojo), se reintenta y pasa a verde; un sobre de aviso se enciende. Rótulo «Apache Airflow · Airbnb · 2014». Fuente: documentación de Apache Airflow (historia del proyecto).",
+      "voz": {
+        "p1": "Muchos datos llegan por APIs: ventanillas donde un programa pide datos a otro. Casi siempre los dan por páginas, de cien en cien, y con un límite de peticiones por minuto. El ETL tiene que pedir con paciencia.",
+        "p2": "Y alguien tiene que coordinar todo: qué corre primero, qué hacer si algo falla y a quién avisar. Para eso hay orquestadores como Apache Airflow, creado en Airbnb en dos mil catorce, que reintenta las tareas que fallan y manda alertas."
+      },
+      "sub": {
+        "p1": "Muchos datos llegan por APIs: ventanillas donde un programa pide datos a otro. Casi siempre los dan por páginas, de 100 en 100, y con un límite de peticiones por minuto. El ETL tiene que pedir con paciencia.",
+        "p2": "Y alguien tiene que coordinar todo: qué corre primero, qué hacer si algo falla y a quién avisar. Para eso hay orquestadores como Apache Airflow, creado en Airbnb en 2014, que reintenta las tareas que fallan y manda alertas."
+      }
+    },
+    {
+      "id": "codigo",
+      "capitulo": "Un ETL en 5 líneas (código)",
+      "pantalla": "2D, tarjeta de código pandas de 5 líneas que aparecen una por una, cada una con su chip (E, T, T, T, L):\nventas = pd.read_csv(\"ventas.csv\")\nventas = ventas.drop_duplicates().dropna(subset=[\"total\"])\nventas[\"fecha\"] = pd.to_datetime(ventas[\"fecha\"], dayfirst=True)\ndiario = ventas.groupby(\"fecha\")[\"total\"].sum()\ndiario.to_sql(\"ventas_diarias\", conexion)\nA la derecha, una tabla mini de 5 filas que cambia con cada línea: se tacha la fila repetida y la vacía, las fechas «27/12/2026» pasan a «2026-12-27» y quedan 2 filas por día (120 y 130). Rótulo «pandas · Ejemplo simplificado». Verificado en Python: el resultado da 120 el 27 y 130 el 28.",
+      "voz": {
+        "c1": "Este es el código de un ETL pequeño, con pandas. Lee el archivo; quita las filas repetidas y las que no tienen total; pone las fechas en un solo formato; suma las ventas de cada día, y guarda el resultado en una base de datos. Extraer, transformar y cargar."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos del ETL",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean (como en los episodios anteriores). Mito 1: «se pasa el 80 % del tiempo limpiando datos» → MEDIA VERDAD: barra animada «cargar 19 % + limpiar 26 % = 45 %» (Anaconda, State of Data Science 2020, 2 360 personas). Mito 2: «ETL murió, ahora todo es ELT» → FALSO: «mismo trabajo, otro orden; muchas empresas usan los dos». Mito 3: «si el ETL corre sin errores, los datos están bien» → FALSO: vuelve la nave de Marte en miniatura; checklist «¿cuántas filas? ¿valores en rango? ¿unidades?».",
+      "voz": {
+        "m1": "Mito uno: los científicos de datos pasan el ochenta por ciento del tiempo limpiando datos. Media verdad. En una encuesta de Anaconda de dos mil veinte, cargar y limpiar datos se llevaba cerca del cuarenta y cinco por ciento del tiempo. Es mucho, pero no ochenta.",
+        "m2": "Mito dos: el ETL murió y ahora todo es ELT. Falso. Es el mismo trabajo en otro orden, y muchas empresas usan los dos, según el caso.",
+        "m3": "Mito tres: si el ETL corre sin errores, los datos están bien. Falso. El programa de la nave de Marte tampoco marcaba error. Por eso un buen ETL revisa los datos: cuántas filas llegaron, si los valores están en rango y en qué unidades vienen."
+      },
+      "sub": {
+        "m1": "Mito 1: los científicos de datos pasan el 80 % del tiempo limpiando datos. Media verdad. En una encuesta de Anaconda de 2020, cargar y limpiar datos se llevaba cerca del 45 % del tiempo. Es mucho, pero no 80.",
+        "m2": "Mito 2: el ETL murió y ahora todo es ELT. Falso. Es el mismo trabajo en otro orden, y muchas empresas usan los dos, según el caso.",
+        "m3": "Mito 3: si el ETL corre sin errores, los datos están bien. Falso. El programa de la nave de Marte tampoco marcaba error. Por eso un buen ETL revisa los datos: cuántas filas llegaron, si los valores están en rango y en qué unidades vienen."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "2D: tarjeta RETO con una tabla de 1 000 filas (rejilla de cuadritos): 40 se marcan como copias exactas de otras filas y 10 con el total vacío (distintas de las copias). Pregunta: «Después de quitar repetidas y vacías, ¿cuántas filas quedan?». Rótulo «Déjalo en los comentarios». Después, resumen en 3 tarjetas: «E: sacar una copia de cada fuente» · «T: limpiar, unificar y juntar» · «L: guardar listo para usar, y revisar».",
+      "voz": {
+        "r1": "Un reto para ti: una tabla de ventas tiene mil filas. Cuarenta son copias exactas de otras filas y diez tienen el total vacío, y ninguna de esas diez está repetida. Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios.",
+        "r2": "En resumen: extraer saca una copia de cada fuente; transformar limpia, unifica y junta; y cargar guarda el resultado listo para usar. Y siempre, revisa los datos."
+      },
+      "sub": {
+        "r1": "Un reto para ti: una tabla de ventas tiene 1 000 filas. 40 son copias exactas de otras filas y 10 tienen el total vacío, y ninguna de esas 10 está repetida. Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios."
+      }
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Cierre de la serie: próximo episodio «Big Data en la nube | Big Data #8» + cierre estándar del canal.",
+      "voz": {
+        "x1": "En el próximo episodio: ¿y si no tienes tus propias máquinas? Big Data en la nube, con Amazon, Microsoft y Google.",
+        "x2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
