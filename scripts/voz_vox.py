@@ -25,7 +25,8 @@ def main():
     pendientes = [(x, d) for x, d in t["frases"] if not os.path.exists(d)]
     if not pendientes:
         return
-    m = VoxCPM.from_pretrained(MODELO, load_denoiser=False, optimize=False, device="cpu")
+    # VOX_DEVICE=cuda en una GPU (p. ej. el cuaderno colab/voz_colab.ipynb); por defecto, CPU.
+    m = VoxCPM.from_pretrained(MODELO, load_denoiser=False, optimize=False, device=os.environ.get("VOX_DEVICE", "cpu"))
     sr = m.tts_model.sample_rate
     for i, (texto, destino) in enumerate(pendientes):
         torch.manual_seed(t.get("semilla", 7))
