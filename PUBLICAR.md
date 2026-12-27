@@ -454,3 +454,14 @@ y la Ciencia de Datos un plus corto. Sin datos de terceros: se puede monetizar.
 **#:** #hdfs #bigdata #hadoop #sistemasdistribuidos #datosmasivos
 **Comentario fijado:** 🧩 Reto: un clúster tiene 10 servidores y cada bloque guarda 3 copias en servidores distintos. ¿Cuántos servidores pueden fallar al mismo tiempo sin perder ningún bloque, pase lo que pase? Déjalo en los comentarios 👇
 **Pantalla final:** Big Data #4 + lista «Big Data». Al publicar, poner en BD04 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD06 · MapReduce y Spark (4:13)
+**Título:** MapReduce y Spark: procesar en paralelo | Big Data #6 (53)
+**Alternativas:** MapReduce y Spark explicados fácil | Big Data #6 (48) · MapReduce: procesar datos en mil máquinas | Big Data #6 (55)
+**Miniatura:** `Mini-BD06` «6 años en 1 día · ¿Cómo?» con 3 máquinas (MAP) cuyas líneas convergen en un resultado (REDUCE: data 4, big 3, nube 2), sobre la ciudad de datos.
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · 3D con look de cine: un disco solo frente a una granja de 200 servidores que leen juntos en ciclos de 1 s; cadena MapReduce con cubos (map: un par cada 0.5 s en las 3 máquinas; shuffle: salen cada 0.12 s y se agrupan por palabra; reduce: big = 3, data = 4, nube = 2; paquetes del programa que viajan a los datos) y Spark en memoria (el trabajo se repite cada 4.5 s; cae el servidor de B2 y otro rehace sus pares con la receta).
+**Código:** en 02:44 (conteo de palabras en PySpark, 4 líneas). No va en la descripción.
+**Descripción:** `videos/bd06-mapreduce-spark/descripcion.txt`.
+**#:** #mapreduce #bigdata #apachespark #hadoop #datosmasivos
+**Comentario fijado:** 🧩 Reto: cuentas palabras con MapReduce en un texto de 1 000 palabras, y hay 200 palabras distintas. ¿Cuántos pares salen del map y cuántos resultados salen del reduce? Déjalo en los comentarios 👇
+**Pantalla final:** Big Data #5 + lista «Big Data». Al publicar, poner en BD05 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.

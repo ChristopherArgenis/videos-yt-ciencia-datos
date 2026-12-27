@@ -1,0 +1,29 @@
+MapReduce y Spark explicados fácil: cómo se procesan datos en mil computadoras a la vez, con el ejemplo de contar palabras paso a paso (map, shuffle y reduce).
+Episodio 6 de la serie Big Data: Hadoop MapReduce, Hive, Pig, HBase, Impala, Drill, Apache Spark en memoria y tres mitos.
+
+Episodio 6 de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad III, temas 3.2.5 y 3.2.1; Unidad IV, tema 4.2.2.4). Leer 20 petabytes con un solo disco tardaría más de seis años, y hacia 2008 Google procesaba más de 20 petabytes cada día. Vemos la idea de MapReduce con una elección, el conteo de palabras paso a paso, por qué conviene mover el código y no los datos, los dos problemas de MapReduce y las herramientas que nacieron encima de Hadoop, cómo Spark guarda los datos intermedios en memoria y rehace lo perdido con su receta, el récord de ordenar 100 TB y tres mitos comunes.
+
+Capítulos:
+00:00 Seis años en un día
+00:24 La idea de MapReduce
+00:51 Contar palabras, paso a paso
+01:33 Hive, Pig, HBase, Impala y Drill
+02:12 Spark: todo en memoria
+02:44 Contar palabras en Spark (código)
+02:58 Mitos de Spark y MapReduce
+03:34 Reto y resumen
+
+💻 El código (conteo de palabras en PySpark, en cuatro líneas) aparece en el minuto 02:44.
+
+🧩 Reto: cuentas palabras con MapReduce en un texto de 1 000 palabras, y hay 200 palabras distintas. ¿Cuántos pares salen del map y cuántos resultados salen del reduce? Déjalo en los comentarios.
+
+Fuentes: J. Dean y S. Ghemawat, "MapReduce: Simplified Data Processing on Large Clusters", OSDI (2004) y Communications of the ACM 51(1) (2008); A. Thusoo et al., "Hive: A Warehousing Solution Over a Map-Reduce Framework", VLDB (2009); C. Olston et al., "Pig Latin", SIGMOD (2008); M. Zaharia et al., "Resilient Distributed Datasets", NSDI (2012); sortbenchmark.org, Daytona GraySort 2014, y Apache Spark, "Spark wins Daytona Gray Sort 100TB Benchmark" (2014); documentación de Apache HBase, Impala, Drill y Spark. La elección, los bloques y las máquinas son ilustraciones y ejemplos simplificados.
+
+Episodio anterior: Sistemas distribuidos y HDFS | Big Data #5
+Próximo episodio (muy pronto): ETL: extraer, transformar y cargar | Big Data #7
+Serie completa: lista de reproducción "Big Data".
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#mapreduce #bigdata #apachespark #hadoop #datosmasivos
