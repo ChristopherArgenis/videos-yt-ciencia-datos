@@ -1,0 +1,111 @@
+{
+  "id": "bd08-nube",
+  "titulo": "Big Data en la nube: AWS, Azure y BigQuery | Big Data #8",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Tres días sin enviar un DVD",
+      "pantalla": "3D con look de cine: una sala de servidores propia, oscura; un servidor central parpadea en rojo (base de datos dañada) y una banda de sobres rojos de DVD se detiene. Contador «día 1 · 2 · 3». Luego la sala se apaga rack por rack y aparece, a lo lejos, un enorme centro de datos iluminado (la nube). Rótulos: «Netflix · agosto 2008 · base de datos dañada» · «3 días sin enviar DVD» · «enero 2016: cierra sus últimos centros de datos de streaming». Fuente: Netflix, «Completing the Netflix Cloud Migration» (2016).",
+      "voz": {
+        "g1": "En agosto de dos mil ocho, a Netflix se le dañó una base de datos. Durante tres días no pudo enviar ni un solo DVD a sus clientes.",
+        "g2": "Entonces tomó una decisión rara: dejar de tener sus propias computadoras. Tardó siete años, y en dos mil dieciséis cerró sus últimos centros de datos de streaming. Sus sistemas pasaron a la nube de Amazon. ¿Por qué una empresa así dejaría de tener sus propias máquinas?"
+      },
+      "sub": {
+        "g1": "En agosto de 2008, a Netflix se le dañó una base de datos. Durante 3 días no pudo enviar ni un solo DVD a sus clientes.",
+        "g2": "Entonces tomó una decisión rara: dejar de tener sus propias computadoras. Tardó 7 años, y en 2016 cerró sus últimos centros de datos de streaming. Sus sistemas pasaron a la nube de Amazon. ¿Por qué una empresa así dejaría de tener sus propias máquinas?"
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #8». Chip: «PUA Datos Masivos · Unidad III tema 3.2.3 · Unidad V tema 5.3».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio ocho: la nube, y los tres gigantes que la rentan."
+      }
+    },
+    {
+      "id": "nube",
+      "capitulo": "Qué es la nube: rentar, no comprar",
+      "pantalla": "3D con look de cine: un centro de datos con filas de racks sobre la rejilla. Arriba, una curva de demanda de un día (sube de día, baja de noche) que avanza con un cursor; los racks se encienden y apagan exactamente con la curva (cada rack = una unidad de demanda). Panel 2D: «1 máquina × 100 horas = 100 máquinas × 1 hora» con dos barras de igual costo y dos relojes (100 h contra 1 h). Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "n1": "La nube no está en el aire. Son centros de datos enormes, llenos de computadoras de otra empresa, que tú rentas por internet.",
+        "n2": "La gracia es que pagas por lo que usas. Si de día necesitas cien máquinas y de noche diez, rentas cien de día y diez de noche. Con tus propias máquinas, tendrías que comprar cien y dejarlas apagadas casi toda la noche.",
+        "n3": "Y hay un truco muy útil para Big Data: rentar una máquina por cien horas cuesta casi lo mismo que rentar cien máquinas por una hora. Mismo precio, pero el resultado llega cien veces antes."
+      },
+      "sub": {
+        "n2": "La gracia es que pagas por lo que usas. Si de día necesitas 100 máquinas y de noche 10, rentas 100 de día y 10 de noche. Con tus propias máquinas, tendrías que comprar 100 y dejarlas apagadas casi toda la noche.",
+        "n3": "Y hay un truco muy útil para Big Data: rentar 1 máquina por 100 horas cuesta casi lo mismo que rentar 100 máquinas por 1 hora. Mismo precio, pero el resultado llega 100 veces antes."
+      }
+    },
+    {
+      "id": "modelos",
+      "capitulo": "IaaS, PaaS y SaaS",
+      "pantalla": "2D sobre la rejilla: tres columnas apiladas con las capas de un sistema (máquinas · sistema operativo · plataforma de datos · tu aplicación). En cada columna se colorea lo que maneja el proveedor (cian) y lo que manejas tú (ámbar), al nombrar cada modelo: IaaS (solo máquinas: ej. Amazon EC2), PaaS (plataforma lista: ej. Spark administrado), SaaS (aplicación lista: ej. Gmail). Debajo, una flecha «menos trabajo tuyo ↔ menos control».",
+      "voz": {
+        "m1": "La nube se renta en tres niveles. En el primero, IaaS, rentas solo las máquinas, y tú instalas todo lo demás.",
+        "m2": "En el segundo, PaaS, rentas una plataforma lista: por ejemplo, un Spark ya instalado, como el del episodio seis. Y en el tercero, SaaS, usas una aplicación terminada, como el correo. Mientras más subes, menos trabajo haces, pero también tienes menos control."
+      }
+    },
+    {
+      "id": "gigantes",
+      "capitulo": "AWS, Azure y Google Cloud",
+      "pantalla": "2D: tres torres de distinto alto (participación de mercado, tercer trimestre de 2025): AWS 29 %, Microsoft Azure 20 %, Google Cloud 13 %; el resto en gris (38 %). Fuente: Synergy Research Group (2025). Luego una tabla de equivalencias que se llena fila por fila: GUARDAR archivos: S3 · Blob Storage · Cloud Storage; SPARK y HADOOP administrados: EMR · HDInsight · Dataproc; ALMACÉN DE DATOS: Redshift · Synapse · BigQuery. Chip «AWS: S3 y EC2 desde 2006».",
+      "voz": {
+        "a1": "Tres empresas rentan casi dos terceras partes de la nube del mundo. Amazon, con AWS, tiene cerca del veintinueve por ciento; Microsoft, con Azure, el veinte; y Google Cloud, el trece.",
+        "a2": "Las tres ofrecen casi lo mismo con distinto nombre: un lugar para guardar archivos, como el HDFS del episodio cinco; Spark y Hadoop ya instalados; y un almacén de datos para consultas con SQL."
+      },
+      "sub": {
+        "a1": "Tres empresas rentan casi dos terceras partes de la nube del mundo. Amazon, con AWS, tiene cerca del 29 %; Microsoft, con Azure, el 20 %; y Google Cloud, el 13 %."
+      }
+    },
+    {
+      "id": "bigquery",
+      "capitulo": "BigQuery: pagar por lo que lees",
+      "pantalla": "3D con look de cine: una tabla enorme hecha de columnas de cubos (20 columnas, cada una de un color tenue) sobre la rejilla. Una consulta SQL en una tarjeta 2D: «SELECT fecha, total FROM ventas». Al decir la consulta, solo 2 de las 20 columnas se encienden y sus cubos viajan hacia cientos de pequeñas máquinas (puntos de luz) que trabajan en un ciclo fijo y regresan un resultado. Contador «datos leídos: 1 TB de 10 TB». Panel: «modo por consulta: 6.25 USD por TiB leído · el primer TiB del mes es gratis (precio de lista de Google)». Fuente: Google Cloud, precios de BigQuery.",
+      "voz": {
+        "b1": "Un ejemplo es BigQuery, de Google. Escribes una consulta en SQL, y Google la reparte entre miles de máquinas sin que tú instales ni administres nada.",
+        "b2": "En su modo por consulta no pagas por las máquinas, sino por los datos que lees: seis dólares con veinticinco por cada terabyte, y el primero de cada mes es gratis.",
+        "b3": "Por eso importa guardar por columnas, como vimos en el episodio cuatro. Si tu tabla tiene diez terabytes y veinte columnas, y solo pides dos, lees cerca de un terabyte, no diez."
+      },
+      "sub": {
+        "b2": "En su modo por consulta no pagas por las máquinas, sino por los datos que lees: 6.25 dólares por cada terabyte, y el primero de cada mes es gratis.",
+        "b3": "Por eso importa guardar por columnas, como vimos en el episodio 4. Si tu tabla tiene 10 terabytes y 20 columnas, y solo pides 2, lees cerca de 1 terabyte, no 10."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos de la nube",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean. Mito 1: «la nube siempre es más barata» → FALSO: gráfica de costo acumulado: nube (línea que sube parejo) contra servidor propio (escalón de compra y luego plano); para una carga constante 24/7 las líneas se cruzan; chip «sacar datos de la nube también se cobra». Mito 2: «la nube es insegura» → MEDIA VERDAD: modelo de responsabilidad compartida, dos capas: «el proveedor cuida los edificios y las máquinas» / «tú cuidas tus permisos y tu configuración». Mito 3: «los datos están en el aire» → FALSO: mapa esquemático con puntos de regiones; «tus datos viven en edificios de un país concreto, y eso tiene leyes» → Big Data #9.",
+      "voz": {
+        "x1": "Mito uno: la nube siempre es más barata. Falso. Si tus máquinas trabajan al máximo todo el día, todo el año, comprarlas puede salir más barato. Y sacar datos de la nube también se cobra.",
+        "x2": "Mito dos: la nube es insegura. Media verdad. El proveedor cuida los edificios y las máquinas, pero tú cuidas quién puede ver tus datos. Muchas filtraciones vienen de una carpeta mal configurada, abierta a todo el mundo.",
+        "x3": "Mito tres: tus datos están en el aire. Falso. Viven en edificios de un país concreto, y cada país tiene sus leyes sobre esos datos. De eso hablamos en el próximo episodio."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "2D: tarjeta RETO: una tabla de 8 TiB (rejilla de columnas), la consulta lee 1/4 de las columnas, y es la primera consulta del mes. Pregunta: «Con 6.25 USD por TiB y el primer TiB gratis, ¿cuánto pagas?». Rótulo «Ejemplo simplificado · Déjalo en los comentarios». Después, resumen en 3 tarjetas: «la nube = rentar máquinas por uso» · «más máquinas, mismo costo, resultado antes» · «AWS, Azure y Google: lo mismo con otro nombre».",
+      "voz": {
+        "r1": "Un reto para ti: tienes una tabla de ocho terabytes en BigQuery. Tu consulta lee la cuarta parte de las columnas, y es tu primera consulta del mes. Con el precio que vimos, ¿cuánto pagas? Déjalo en los comentarios.",
+        "r2": "En resumen: la nube es rentar máquinas y pagar por uso; con más máquinas, el mismo costo te da el resultado antes; y Amazon, Microsoft y Google ofrecen casi lo mismo con otros nombres."
+      },
+      "sub": {
+        "r1": "Un reto para ti: tienes una tabla de 8 terabytes en BigQuery. Tu consulta lee la cuarta parte de las columnas, y es tu primera consulta del mes. Con el precio que vimos, ¿cuánto pagas? Déjalo en los comentarios."
+      }
+    },
+    {
+      "id": "cierre",
+      "pantalla": "Cierre de la serie: próximo episodio «Gobernanza, roles y casos reales | Big Data #9» + cierre estándar del canal.",
+      "voz": {
+        "z1": "En el próximo episodio: quién cuida los datos, quién trabaja con ellos y qué empresas ya los usan. Gobernanza, roles y casos reales.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
