@@ -46,7 +46,7 @@ import {
   MiniBigData02,
   MiniBigData03A,
   MiniBigData03B,
-  MiniBigData03C, MiniBigData04, MiniBigData05, MiniBigData06, MiniBigData07, MiniBigData08,
+  MiniBigData03C, MiniBigData04, MiniBigData05, MiniBigData06, MiniBigData07, MiniBigData08, MiniBigData09,
   MiniHistoria07B,
   MiniHistoria07C,
   MiniHistoria07D,
@@ -92,6 +92,7 @@ import { BD05, BD05Hdfs } from "./videos/BD05Hdfs";
 import { BD06, BD06MapReduce } from "./videos/BD06MapReduce";
 import { BD07, BD07Etl } from "./videos/BD07Etl";
 import { BD08, BD08Nube } from "./videos/BD08Nube";
+import { BD09, BD09Gobernanza } from "./videos/BD09Gobernanza";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -304,6 +305,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="BD06-MapReduce-Spark" component={BD06MapReduce} durationInFrames={planificar(BD06).total} fps={FPS} width={W} height={H} />
       <Composition id="BD07-ETL" component={BD07Etl} durationInFrames={planificar(BD07).total} fps={FPS} width={W} height={H} />
       <Composition id="BD08-Nube" component={BD08Nube} durationInFrames={planificar(BD08).total} fps={FPS} width={W} height={H} />
+      <Composition id="BD09-Gobernanza" component={BD09Gobernanza} durationInFrames={planificar(BD09).total} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
@@ -528,6 +530,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-BD06" component={MiniBigData06} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD07" component={MiniBigData07} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD08" component={MiniBigData08} width={MINI_W} height={MINI_H} />
+      <Still id="Mini-BD09" component={MiniBigData09} width={MINI_W} height={MINI_H} />
       <Still id="Mini-BD03-C" component={MiniBigData03C} width={MINI_W} height={MINI_H} />
     </Folder>
   </>

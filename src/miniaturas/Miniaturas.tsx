@@ -3238,3 +3238,48 @@ export const MiniBigData08: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const MiniBigData09: React.FC = () => {
+  const AMBAR = "#ffd166", ROJO = "#ff4d4d";
+  // a la derecha: una base de datos (3 discos) con candado y el sello rojo de la multa encima
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 1010px 360px, #4a0b1a88 0%, #05091300 45%), linear-gradient(90deg, #050913f5 0%, #050913c8 40%, #05091350 64%, #05091390 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo9" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <g transform="translate(1010,330)">
+          {[90, 10, -70].map((y) => (
+            <g key={y}>
+              <rect x={-150} y={y - 30} width={300} height={60} fill="#0c1424" stroke={BD_CIAN} strokeWidth={4} />
+              <ellipse cx={0} cy={y + 30} rx={150} ry={34} fill="#0c1424" stroke={BD_CIAN} strokeWidth={4} filter="url(#brillo9)" />
+              <ellipse cx={0} cy={y - 30} rx={150} ry={34} fill="#13203a" stroke={BD_CIAN} strokeWidth={4} filter="url(#brillo9)" />
+            </g>
+          ))}
+          <g transform="translate(0,40)">
+            <path d="M -30 -20 V -45 A 30 30 0 0 1 30 -45 V -20" fill="none" stroke={AMBAR} strokeWidth={10} />
+            <rect x={-46} y={-22} width={92} height={70} rx={10} fill={AMBAR} filter="url(#brillo9)" />
+          </g>
+          <g transform="translate(70,-170) rotate(-14)">
+            <circle r={92} fill="none" stroke={ROJO} strokeWidth={10} filter="url(#brillo9)" />
+            <circle r={74} fill="none" stroke={ROJO} strokeWidth={4} />
+            <text y={14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={ROJO}>MULTA</text>
+          </g>
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #9</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>Multa de<br />1 200 M€</div>
+      <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 80, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>por tus datos</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>gobernanza de datos · Meta, mayo 2023</div>
+    </AbsoluteFill>
+  );
+};

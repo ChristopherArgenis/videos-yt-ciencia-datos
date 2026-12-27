@@ -1,6 +1,8 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { azar, Cielo, texBrillo } from "./Espacio";
+import { Humanoide, mezclaPose, type Aspecto } from "./Humanoide";
+import { DE_PIE, LEE, SENALA_FRENTE } from "./poses";
 
 // Piezas 3D de la serie Big Data (todo generado en código; colores de ShaderMaterial en lineal).
 
@@ -2371,6 +2373,202 @@ export const TablaColumnas: React.FC<{ s: number; tConsulta: number; tResultado:
         </mesh>
       )}
       <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 9, 7]} />
+    </group>
+  );
+};
+
+// ═════════════ Big Data #9 · Gobernanza ═════════════
+
+/**
+ * Gancho del #9: dos bloques de luz (Europa y EE. UU., esquemáticos, no un mapa) y un río de paquetes que cruza
+ * el océano: sale uno cada 0.25 s y tarda 2 s en arco. En `tMulta` cae un sello rojo sobre el puente (0.4 s) y
+ * ya no sale ningún paquete; los que iban en camino terminan su viaje.
+ */
+export const PuenteDatos: React.FC<{ s: number; tMulta: number }> = ({ s, tMulta }) => {
+  const bloque = (x: number, col: string, sem: number) => {
+    const r = azar(sem);
+    return Array.from({ length: 22 }, (_, i) => {
+      const h = 0.4 + r() * 1.6;
+      return (
+        <mesh key={i} position={[x + (i % 6) * 0.7 - 1.75, h / 2, Math.floor(i / 6) * 0.8 - 1.2]}>
+          <boxGeometry args={[0.5, h, 0.5]} />
+          <meshStandardMaterial color="#0c1424" emissive={col} emissiveIntensity={0.03 + 0.1 * pulso(fr(s / 0.25), 0.1)} />
+        </mesh>
+      );
+    });
+  };
+  const ultimo = Math.floor(Math.min(s, tMulta) / 0.25);
+  const paquetes: React.ReactNode[] = [];
+  for (let k = Math.max(0, ultimo - 8); k <= ultimo; k++) {
+    const a = (s - k * 0.25) / 2;
+    if (a < 0 || a > 1) continue;
+    paquetes.push(
+      <mesh key={k} position={lerp3([-5.2, 1.2, 0], [5.2, 1.2, 0], a, 2.2)}>
+        <boxGeometry args={[0.32, 0.32, 0.32]} />
+        <meshStandardMaterial color="#38c8ff" emissive="#38c8ff" emissiveIntensity={1.4} toneMapped={false} />
+      </mesh>,
+    );
+  }
+  const caida = clamp01((s - tMulta) / 0.4);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+        <planeGeometry args={[80, 60]} />
+        <meshStandardMaterial color="#06142a" metalness={0.3} roughness={0.4} />
+      </mesh>
+      {bloque(-7.5, "#38c8ff", 91)}
+      {bloque(7.5, "#ffd166", 92)}
+      <Letrero texto="EUROPA" color="#38c8ff" pos={[-7.5, 3.0, 0]} ancho={3} />
+      <Letrero texto="EE. UU." color="#ffd166" pos={[7.5, 3.0, 0]} ancho={3} />
+      {paquetes}
+      {s >= tMulta && (
+        <group position={[0, 9 - 5.6 * suaveBD(caida), 0]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[1.6, 1.6, 0.4, 48]} />
+            <meshStandardMaterial color="#ff4d4d" emissive="#ff4d4d" emissiveIntensity={0.8 + 2 * pulso(s - tMulta - 0.4, 0.3)} toneMapped={false} />
+          </mesh>
+          <Letrero texto="MULTA" color="#ffffff" pos={[0, 0, 0.25]} ancho={2.6} />
+        </group>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 6]} />
+    </group>
+  );
+};
+
+const ESTANTES = ["VENTAS", "CLIENTES", "INVENTARIO"];
+const ESTANTE_X = [-5, 0, 5];
+/** Calidad fija de cada caja (sin azar en cada cuadro): casi todas bien, algunas a revisar, una mala. */
+const CALIDAD = [0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0];
+const COL_CAL = ["#3ddc84", "#ffd166", "#ff4d4d"];
+
+/**
+ * Biblioteca de datos: 3 estantes de 3 × 4 cajas. Desde `tDueno` cada estante muestra su área; desde `tCalidad`
+ * un escáner revisa una caja por segundo (en orden fijo) y le pone su etiqueta; desde `tCandado` las cajas de
+ * CLIENTES (datos personales) llevan candado.
+ */
+export const BibliotecaDatos: React.FC<{ s: number; tDueno: number; tCalidad: number; tCandado: number }> = ({ s, tDueno, tCalidad, tCandado }) => {
+  const revisadas = s < tCalidad ? 0 : Math.floor((s - tCalidad) / 1.0) + 1;
+  const caja = (i: number): [number, number, number] => [ESTANTE_X[Math.floor(i / 12)] - 1.5 + (i % 4) * 1.0, 0.7 + Math.floor((i % 12) / 4) * 1.1, 0];
+  const actual = Math.min(35, revisadas - 1);
+  return (
+    <group>
+      <PisoBD />
+      {ESTANTES.map((n, e) => (
+        <group key={n}>
+          <mesh position={[ESTANTE_X[e], 1.8, -0.6]}>
+            <boxGeometry args={[4.4, 3.6, 0.2]} />
+            <meshStandardMaterial color="#0a1222" metalness={0.5} roughness={0.6} />
+          </mesh>
+          {s >= tDueno + e * 0.4 && <Letrero texto={`DUEÑO: ${n}`} color="#38c8ff" pos={[ESTANTE_X[e], 4.1, 0]} ancho={3.6} />}
+        </group>
+      ))}
+      {Array.from({ length: 36 }, (_, i) => {
+        const p = caja(i);
+        const hecha = i < revisadas;
+        const col = hecha ? COL_CAL[CALIDAD[i]] : "#38c8ff";
+        const candado = s >= tCandado && Math.floor(i / 12) === 1;
+        return (
+          <group key={i} position={p}>
+            <mesh>
+              <boxGeometry args={[0.8, 0.8, 0.8]} />
+              <meshStandardMaterial color="#13203a" emissive={col} emissiveIntensity={hecha ? 0.7 : 0.18} toneMapped={false} />
+            </mesh>
+            {candado && (
+              <group position={[0, 0, 0.45]} scale={0.3 + 0.7 * clamp01((s - tCandado - (i % 12) * 0.05) / 0.3)}>
+                <mesh position={[0, -0.05, 0]}>
+                  <boxGeometry args={[0.36, 0.28, 0.06]} />
+                  <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.9} toneMapped={false} />
+                </mesh>
+                <mesh position={[0, 0.14, 0]}>
+                  <torusGeometry args={[0.11, 0.03, 8, 20, Math.PI]} />
+                  <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.9} toneMapped={false} />
+                </mesh>
+              </group>
+            )}
+          </group>
+        );
+      })}
+      {/* el escáner: una barra de luz frente a la caja que revisa (se mueve a la siguiente cada 1 s) */}
+      {s >= tCalidad && actual >= 0 && (
+        <mesh position={[caja(actual)[0], caja(actual)[1], 0.6]}>
+          <boxGeometry args={[1.0, 0.08, 0.08]} />
+          <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={2 + 2 * pulso(fr(s - tCalidad), 0.2)} toneMapped={false} />
+        </mesh>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 6]} />
+    </group>
+  );
+};
+
+const PUESTOS = ["INGENIERO DE DATOS", "ANALISTA", "CIENTÍFICO DE DATOS", "INGENIERO DE ML"];
+const PUESTO_X = [-6.3, -2.1, 2.1, 6.3];
+const COL_PUESTO = ["#38c8ff", "#ffd166", "#c792ea", "#3ddc84"];
+const aspectoRol = (torso: string, pelo: string, chongo: boolean): Aspecto => ({
+  piel: "#c8957a",
+  torso,
+  brazos: torso,
+  cuello: "#e0e1dd",
+  pantalon: "#2d3440",
+  zapatos: "#1e1f24",
+  cabello: pelo,
+  peinado: chongo ? "chongo" : "canas",
+});
+const ASPECTOS_ROL = [aspectoRol("#2f6f9f", "#2b2118", false), aspectoRol("#b07d1a", "#3b2a22", true), aspectoRol("#6a4c93", "#1e1a18", false), aspectoRol("#2d8a5a", "#3b2a22", true)];
+
+/**
+ * Línea de roles: un paquete pasa por los 4 puestos en ciclos de 1.5 s cada uno (6 s por vuelta) desde `tInicio`;
+ * cada persona alza el brazo justo cuando el paquete llega a su puesto. El paquete cambia de forma en cada puesto
+ * (datos crudos → tabla → predicción → engrane). Detrás, el responsable de datos revisa con su lupa en el mismo
+ * ciclo y, arriba, el director de datos. Los letreros salen cuando se nombra cada rol (`tRoles`).
+ */
+export const LineaRoles: React.FC<{ s: number; tInicio: number; tRoles: number[]; tSteward: number; tCdo: number }> = ({ s, tInicio, tRoles, tSteward, tCdo }) => {
+  const t = s - tInicio;
+  const paso = t < 0 ? -1 : Math.floor(t / 1.5) % 4;
+  const fase = t < 0 ? 0 : fr(t / 1.5);
+  const viaje = clamp01((fase - 0.6) / 0.4); // los últimos 0.6 s viaja al siguiente puesto
+  const xPaq = paso < 0 ? PUESTO_X[0] - 2 : paso < 3 ? PUESTO_X[paso] + (PUESTO_X[paso + 1] - PUESTO_X[paso]) * suaveBD(viaje) : PUESTO_X[3] + 2.5 * viaje;
+  const col = paso < 0 ? "#8a93b8" : COL_PUESTO[paso];
+  return (
+    <group>
+      <PisoBD />
+      {/* banda */}
+      <mesh position={[0, 0.9, 0.9]}>
+        <boxGeometry args={[16, 0.12, 0.7]} />
+        <meshStandardMaterial color="#1a2234" metalness={0.4} roughness={0.7} />
+      </mesh>
+      {PUESTOS.map((n, i) => {
+        const aqui = paso === i && fase < 0.6;
+        const brazo = aqui ? Math.sin(Math.PI * (fase / 0.6)) : 0;
+        return (
+          <group key={n}>
+            <Humanoide pose={{ ...mezclaPose(DE_PIE, SENALA_FRENTE, brazo), pos: [PUESTO_X[i], 0.925, -0.2], rotY: 0 }} aspecto={ASPECTOS_ROL[i]} />
+            {s >= tRoles[i] && <Letrero texto={n} color={COL_PUESTO[i]} pos={[PUESTO_X[i], 2.2, -0.2]} ancho={0.15 * n.length} />}
+          </group>
+        );
+      })}
+      {paso >= 0 && (
+        <mesh position={[xPaq, 1.2, 0.9]} rotation={[0, paso === 3 ? s * 2 : 0, 0]}>
+          {paso === 0 ? <boxGeometry args={[0.45, 0.45, 0.45]} /> : paso === 1 ? <boxGeometry args={[0.7, 0.4, 0.08]} /> : paso === 2 ? <octahedronGeometry args={[0.32]} /> : <torusGeometry args={[0.25, 0.09, 8, 8]} />}
+          <meshStandardMaterial color={col} emissive={col} emissiveIntensity={1.3} toneMapped={false} />
+        </mesh>
+      )}
+      {/* responsable de datos: revisa con la lupa al ritmo de la vuelta (un vistazo por puesto) */}
+      {s >= tSteward && (
+        <group>
+          <Humanoide pose={{ ...LEE, pos: [xPaq * 0.8, 0.925, -3.2], rotY: 0 }} aspecto={aspectoRol("#8a5a2b", "#2b2118", true)} />
+          <Letrero texto="RESPONSABLE DE DATOS" color="#ff9f43" pos={[xPaq * 0.8, 3.0, -3.2]} ancho={3.0} />
+        </group>
+      )}
+      {s >= tCdo && (
+        <group>
+          <mesh position={[0, 4.6, -3.5]}>
+            <boxGeometry args={[6, 1.0, 0.1]} />
+            <meshStandardMaterial color="#0a1222" emissive="#38c8ff" emissiveIntensity={0.25} toneMapped={false} />
+          </mesh>
+          <Letrero texto="DIRECTOR DE DATOS (CDO)" color="#ffffff" pos={[0, 4.6, -3.4]} ancho={5} />
+        </group>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 6]} />
     </group>
   );
 };
