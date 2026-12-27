@@ -2185,3 +2185,192 @@ export const TuberiaETL: React.FC<{ s: number; resalta?: number }> = ({ s, resal
     </group>
   );
 };
+
+// ═════════════ Big Data #8 · La nube ═════════════
+
+const RACK_SALA: [number, number][] = [
+  [-3.6, -1.2], [-1.2, -1.2], [1.2, -1.2], [3.6, -1.2],
+  [-3.6, -3.6], [-1.2, -3.6], [1.2, -3.6], [3.6, -3.6],
+];
+
+/**
+ * Gancho del #8: la sala propia de Netflix. Los LED parpadean juntos cada 1 s y la banda lleva un sobre de DVD
+ * cada 1.2 s, hasta `tFalla`: el rack 1 (la base de datos) destella en rojo cada segundo y la banda se detiene.
+ * Desde `tApaga` los racks se apagan uno por uno (0.3 s entre cada uno); desde `tNube` aparece a lo lejos un
+ * centro de datos enorme, fila por fila (0.15 s por fila), con sus LED en el mismo ciclo de 1 s.
+ */
+export const SalaPropia: React.FC<{ s: number; tFalla: number; tApaga: number; tNube: number }> = ({ s, tFalla, tApaga, tNube }) => {
+  const sBanda = Math.min(s, tFalla);
+  const led = s < tFalla ? pulso(fr(s), 0.15) : 0;
+  const rojo = s >= tFalla ? 0.4 + 0.6 * pulso(fr(s - tFalla), 0.3) : 0;
+  return (
+    <group>
+      <PisoBD />
+      {RACK_SALA.map(([x, z], i) => {
+        const apagado = s >= tApaga + i * 0.3;
+        const esBD = i === 1;
+        const col = apagado ? "#05070c" : esBD && s >= tFalla ? "#ff4d4d" : "#38c8ff";
+        const brillo = apagado ? 0 : esBD && s >= tFalla ? 2.5 * rojo : 0.3 + 1.5 * led;
+        return (
+          <group key={i} position={[x, 1.4, z]}>
+            <mesh>
+              <boxGeometry args={[1.6, 2.8, 1.1]} />
+              <meshStandardMaterial color="#0c1424" metalness={0.6} roughness={0.5} />
+            </mesh>
+            {[0, 1, 2, 3, 4].map((k) => (
+              <mesh key={k} position={[-0.5, 1.0 - k * 0.5, 0.56]}>
+                <boxGeometry args={[0.12, 0.12, 0.02]} />
+                <meshStandardMaterial color={col} emissive={col} emissiveIntensity={brillo} toneMapped={false} />
+              </mesh>
+            ))}
+            {esBD && <Letrero texto="BASE DE DATOS" color={s >= tFalla && !apagado ? "#ff4d4d" : "#8a93b8"} pos={[0, 1.75, 0]} ancho={1.9} />}
+          </group>
+        );
+      })}
+      {/* banda de envíos de DVD */}
+      <mesh position={[0, 0.25, 1.4]}>
+        <boxGeometry args={[11, 0.12, 0.8]} />
+        <meshStandardMaterial color="#1a2234" metalness={0.4} roughness={0.7} />
+      </mesh>
+      {Array.from({ length: 10 }, (_, k) => {
+        const x = -5.5 + fr(sBanda / 1.2 + k / 10) * 11;
+        return (
+          <mesh key={k} position={[x, 0.42, 1.4]}>
+            <boxGeometry args={[0.7, 0.18, 0.5]} />
+            <meshStandardMaterial color="#d62a3a" emissive="#d62a3a" emissiveIntensity={0.25} />
+          </mesh>
+        );
+      })}
+      <Letrero texto="ENVÍOS DE DVD" color="#ff8a8a" pos={[-4.2, 0.9, 1.8]} ancho={2.2} />
+      {/* la nube: un centro de datos enorme a lo lejos */}
+      {s >= tNube && (
+        <group position={[0, 0, -24]}>
+          {Array.from({ length: 6 }, (_, fila) =>
+            Array.from({ length: 16 }, (_, c) => {
+              const sube = clamp01((s - tNube - fila * 0.15) / 0.5);
+              if (sube <= 0) return null;
+              return (
+                <group key={`${fila}-${c}`}>
+                <mesh position={[-18 + c * 2.4, 1.6 * sube, -fila * 3.2]} scale={[1, sube, 1]}>
+                  <boxGeometry args={[1.8, 3.2, 1.6]} />
+                  <meshStandardMaterial color="#0c1424" emissive="#38c8ff" emissiveIntensity={0.15} toneMapped={false} />
+                  </mesh>
+                  <mesh position={[-18 + c * 2.4, 1.6 * sube, -fila * 3.2 + 0.81]} scale={[1, sube, 1]}>
+                    <boxGeometry args={[1.2, 2.4, 0.02]} />
+                    <meshStandardMaterial color="#38c8ff" emissive="#38c8ff" emissiveIntensity={0.8 + 1.6 * pulso(fr(s), 0.2)} toneMapped={false} />
+                </mesh>
+                </group>
+              );
+            }),
+          )}
+          <Letrero texto="LA NUBE" color="#38c8ff" pos={[0, 6.5, 2]} ancho={8} />
+        </group>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={25} position={[0, 6, 5]} />
+    </group>
+  );
+};
+
+/** Demanda de un día que dura `periodo` segundos: 10 máquinas de noche, 100 al mediodía (coseno, sin azar). */
+export const demandaDia = (u: number) => 10 + 90 * (0.5 - 0.5 * Math.cos(2 * Math.PI * u));
+
+/**
+ * Centro de datos de 10 × 10 racks: cada rack es una máquina rentada. Desde `tCiclo` se encienden exactamente
+ * `demandaDia` racks (en orden fijo, del frente hacia atrás); antes, todos encendidos. LED en ciclo de 1 s.
+ */
+export const CentroDemanda: React.FC<{ s: number; tCiclo: number; periodo: number }> = ({ s, tCiclo, periodo }) => {
+  const n = s < tCiclo ? 100 : Math.round(demandaDia((s - tCiclo) / periodo));
+  const led = pulso(fr(s), 0.2);
+  return (
+    <group>
+      <PisoBD />
+      {Array.from({ length: 100 }, (_, i) => {
+        const fila = Math.floor(i / 10);
+        const c = i % 10;
+        const on = i < n;
+        const x = -7.2 + c * 1.6;
+        const z = 3 - fila * 2.0;
+        return (
+          <group key={i} position={[x, 0.8, z]}>
+            <mesh>
+              <boxGeometry args={[1.0, 1.6, 0.9]} />
+              <meshStandardMaterial color="#0c1424" metalness={0.5} roughness={0.6} />
+            </mesh>
+            <mesh position={[0, 0, 0.46]}>
+              <boxGeometry args={[0.7, 1.2, 0.02]} />
+              <meshStandardMaterial color={on ? "#38c8ff" : "#0a0f1a"} emissive={on ? "#38c8ff" : "#000000"} emissiveIntensity={on ? 0.5 + 1.2 * led : 0} toneMapped={false} />
+            </mesh>
+          </group>
+        );
+      })}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 6]} />
+    </group>
+  );
+};
+
+/**
+ * Tabla de BigQuery: 20 columnas de 10 cubos. Desde `tConsulta` se encienden solo las columnas 4 y 11; sus cubos
+ * viajan (uno cada 0.08 s, 0.8 s de viaje) a 40 máquinas pequeñas arriba, que destellan al recibir cada uno.
+ * Desde `tResultado` aparece el cubo del resultado al frente.
+ */
+export const COLS_PEDIDAS = [4, 11];
+export const TablaColumnas: React.FC<{ s: number; tConsulta: number; tResultado: number }> = ({ s, tConsulta, tResultado }) => {
+  const maquinas = Array.from({ length: 40 }, (_, m) => [-9.75 + (m % 20) * 1.03, 7.2 + Math.floor(m / 20) * 0.9, -2] as [number, number, number]);
+  const llegada = new Array(40).fill(-99);
+  const viajeros: React.ReactNode[] = [];
+  const tablaX = (c: number) => -9.5 + c * 1.0;
+  COLS_PEDIDAS.forEach((c, ci) => {
+    for (let k = 0; k < 10; k++) {
+      const idx = ci * 10 + k;
+      const sale = tConsulta + 0.6 + idx * 0.08;
+      const a = (s - sale) / 0.8;
+      const m = idx * 2 + ci; // a qué máquina va
+      if (a >= 1) llegada[m % 40] = Math.max(llegada[m % 40], sale + 0.8);
+      if (a > 0 && a < 1) {
+        const desde = [tablaX(c), 0.45 + k * 0.62, 0];
+        viajeros.push(
+          <mesh key={idx} position={lerp3(desde, maquinas[m % 40], suaveBD(a), 1.5)}>
+            <boxGeometry args={[0.4, 0.4, 0.4]} />
+            <meshStandardMaterial color={ci ? "#ffd166" : "#38c8ff"} emissive={ci ? "#ffd166" : "#38c8ff"} emissiveIntensity={1.2} toneMapped={false} />
+          </mesh>,
+        );
+      }
+    }
+  });
+  return (
+    <group>
+      <PisoBD />
+      {Array.from({ length: 20 }, (_, c) => {
+        const pedida = s >= tConsulta && COLS_PEDIDAS.includes(c);
+        const col = c === COLS_PEDIDAS[1] ? "#ffd166" : "#38c8ff";
+        return Array.from({ length: 10 }, (_, k) => (
+          <mesh key={`${c}-${k}`} position={[tablaX(c), 0.45 + k * 0.62, 0]}>
+            <boxGeometry args={[0.8, 0.5, 0.8]} />
+            <meshStandardMaterial
+              color={pedida ? col : "#1a2a44"}
+              emissive={pedida ? col : "#38c8ff"}
+              emissiveIntensity={pedida ? 0.9 : s >= tConsulta ? 0.03 : 0.12}
+              transparent
+              opacity={pedida || s < tConsulta ? 1 : 0.45}
+              toneMapped={false}
+            />
+          </mesh>
+        ));
+      })}
+      {maquinas.map((p, m) => (
+        <mesh key={m} position={p}>
+          <sphereGeometry args={[0.16, 12, 12]} />
+          <meshStandardMaterial color="#ffffff" emissive="#9fe6ff" emissiveIntensity={0.3 + 3 * pulso(s - llegada[m], 0.25)} toneMapped={false} />
+        </mesh>
+      ))}
+      {viajeros}
+      {s >= tResultado && (
+        <mesh position={[8.2, 5.2, 3]} scale={0.3 + 0.7 * suaveBD(clamp01((s - tResultado) / 0.5))}>
+          <boxGeometry args={[1.4, 1.4, 1.4]} />
+          <meshStandardMaterial color="#3ddc84" emissive="#3ddc84" emissiveIntensity={1.2} toneMapped={false} />
+        </mesh>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 9, 7]} />
+    </group>
+  );
+};

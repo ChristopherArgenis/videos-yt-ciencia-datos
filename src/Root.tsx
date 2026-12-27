@@ -91,6 +91,7 @@ import { BD04, BD04SqlNoSql } from "./videos/BD04SqlNoSql";
 import { BD05, BD05Hdfs } from "./videos/BD05Hdfs";
 import { BD06, BD06MapReduce } from "./videos/BD06MapReduce";
 import { BD07, BD07Etl } from "./videos/BD07Etl";
+import { BD08, BD08Nube } from "./videos/BD08Nube";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -302,6 +303,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="BD05-HDFS" component={BD05Hdfs} durationInFrames={planificar(BD05).total} fps={FPS} width={W} height={H} />
       <Composition id="BD06-MapReduce-Spark" component={BD06MapReduce} durationInFrames={planificar(BD06).total} fps={FPS} width={W} height={H} />
       <Composition id="BD07-ETL" component={BD07Etl} durationInFrames={planificar(BD07).total} fps={FPS} width={W} height={H} />
+      <Composition id="BD08-Nube" component={BD08Nube} durationInFrames={planificar(BD08).total} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
