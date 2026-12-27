@@ -181,19 +181,15 @@ const Gobernanza: React.FC<EscenaProps> = ({ lineas, frames }) => {
             </Panel>
           </Aparece>
         )}
-        {frame >= atCal && (
-          <div style={{ display: "flex", gap: 8 }}>
-            <Chip bg={C.green} color={C.bg} size={20}>
-              bien
+        {frame >= atCand && (
+          <Aparece at={atCand}>
+            <Chip bg={ORO} color={C.bg} size={26}>
+              🔒 datos personales: solo quien los necesita
             </Chip>
-            <Chip bg={ORO} color={C.bg} size={20}>
-              revisar
-            </Chip>
-            <Chip bg={ROJO} color={C.bg} size={20}>
-              mal
-            </Chip>
-          </div>
+          </Aparece>
         )}
+      </div>
+      <div style={{ position: "absolute", right: 90, bottom: 190, display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-end" }}>
         {frame >= atCal && (
           <div style={{ display: "flex", gap: 8 }}>
             <Chip bg={C.green} color={C.bg} size={20}>
@@ -225,15 +221,6 @@ const Gobernanza: React.FC<EscenaProps> = ({ lineas, frames }) => {
             </Panel>
           </Aparece>
         )}
-        {frame >= atCand && (
-          <Aparece at={atCand}>
-            <Chip bg={ORO} color={C.bg} size={26}>
-              🔒 datos personales: solo quien los necesita
-            </Chip>
-          </Aparece>
-        )}
-      </div>
-      <div style={{ position: "absolute", right: 90, bottom: 190 }}>
       </div>
       <FuenteBD>Ejemplo simplificado · ilustración 3D</FuenteBD>
     </>
