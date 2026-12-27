@@ -482,7 +482,7 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **Comentario fijado:** 🧩 Reto: una tabla de ventas tiene 1 000 filas. 40 son copias exactas de otras filas y 10 tienen el total vacío (ninguna de esas 10 está repetida). Después de quitar las repetidas y las vacías, ¿cuántas filas quedan? Déjalo en los comentarios 👇
 **Publicar:** sáb 2 ene 2027. **Pantalla final:** Big Data #6 + lista «Big Data». Poner en BD06 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
 
-### BD08 · Big Data en la nube (3:26 con el cierre de 10 s)
+### BD08 · Big Data en la nube (3:21 con el cierre de 10 s)
 **Título:** Big Data en la nube: AWS, Azure y BigQuery | Big Data #8 (56)
 **Alternativas:** Qué es la nube y por qué la usa el Big Data | Big Data #8 (57) · Cómputo en la nube explicado fácil | Big Data #8 (48)
 **Miniatura:** `Mini-BD08` «Renta 100 PCs por 1 hora»: 1 rack ámbar (100 h) = bloque de 100 racks cian (1 h), «mismo precio».
