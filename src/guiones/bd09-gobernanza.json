@@ -1,0 +1,111 @@
+{
+  "id": "bd09-gobernanza",
+  "titulo": "Gobernanza de datos, roles y casos reales | Big Data #9",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "La multa más grande",
+      "pantalla": "3D con look de cine: dos continentes esquemáticos (bloques de luz, no un mapa real) a los lados de un océano oscuro; un río de paquetes de datos cruza de Europa a Estados Unidos en un ciclo fijo (un paquete cada 0.25 s). Al decir «multa», cae un sello rojo enorme sobre el puente, el flujo se detiene y aparece el contador «1 200 000 000 €». Rótulos: «Meta · mayo 2023» · «multa récord del RGPD (GDPR)» · «por enviar datos de europeos a EE. UU.». Fuente: Comisión de Protección de Datos de Irlanda / Comité Europeo de Protección de Datos (2023).",
+      "voz": {
+        "g1": "En mayo de dos mil veintitrés, Europa le puso a Meta, la dueña de Facebook, una multa de mil doscientos millones de euros. La más grande de la historia por proteger mal los datos.",
+        "g2": "Meta no perdió los datos ni la hackearon. Los mandó de Europa a Estados Unidos, donde la ley europea decía que no estaban bien protegidos. Tener datos no basta: hay que saber quién los cuida, dónde viven y quién puede usarlos."
+      },
+      "sub": {
+        "g1": "En mayo de 2023, Europa le puso a Meta, la dueña de Facebook, una multa de 1 200 millones de euros. La más grande de la historia por proteger mal los datos."
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #9». Chip: «PUA Datos Masivos · Unidad III temas 3.3 y 3.4 · Unidad II tema 2.3».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio nueve: gobernanza, roles y casos reales."
+      }
+    },
+    {
+      "id": "gobernanza",
+      "capitulo": "Qué es la gobernanza de datos",
+      "pantalla": "3D con look de cine: una biblioteca de datos: estantes con cajas de luz (tablas). Al nombrar cada pieza se enciende: un DUEÑO por estante (un letrero con su área: Ventas, Clientes, Inventario), un CATÁLOGO (un panel que lista cada tabla con su descripción), etiquetas de CALIDAD (verde/ámbar/rojo) que se revisan en un ciclo fijo, una caja por segundo, y candados de ACCESO en las cajas con datos personales. Un pequeño escáner recorre los estantes al ritmo del ciclo. Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "o1": "La gobernanza de datos son las reglas de la casa: quién es dueño de cada dato, qué significa, qué tan confiable es y quién puede verlo.",
+        "o2": "Cada tabla importante tiene un dueño, que responde por ella. Un catálogo dice qué datos existen y qué significa cada columna, para que ventas y finanzas no cuenten el mismo cliente de dos formas.",
+        "o3": "Se revisa la calidad: que no falten datos, que no haya repetidos y que los valores tengan sentido, como en el ETL del episodio siete. Y los datos personales llevan candado: solo los ve quien los necesita."
+      }
+    },
+    {
+      "id": "leyes",
+      "capitulo": "Leyes: RGPD y México",
+      "pantalla": "2D sobre la rejilla: dos tarjetas lado a lado. Europa: «RGPD (GDPR) · vigente desde 2018 · multas de hasta 20 millones de euros o el 4 % de lo que vende la empresa en el mundo (lo que sea mayor)». México: «Ley Federal de Protección de Datos Personales en Posesión de los Particulares · nueva ley publicada el 20 de marzo de 2025 (reemplaza a la de 2010)». Debajo, tres íconos que se encienden: «aviso de privacidad» · «consentimiento» · «derechos ARCO: acceso, rectificación, cancelación y oposición». Fuentes: Reglamento (UE) 2016/679, art. 83; DOF, 20 de marzo de 2025.",
+      "voz": {
+        "l1": "Y no es solo orden interno: también es ley. En Europa rige el Reglamento General de Protección de Datos desde dos mil dieciocho, con multas de hasta el cuatro por ciento de lo que vende la empresa en todo el mundo.",
+        "l2": "En México, en marzo de dos mil veinticinco se publicó una nueva Ley Federal de Protección de Datos Personales. Te deben avisar para qué usan tus datos, pedirte permiso, y tú puedes pedir verlos, corregirlos o borrarlos."
+      },
+      "sub": {
+        "l1": "Y no es solo orden interno: también es ley. En Europa rige el Reglamento General de Protección de Datos desde 2018, con multas de hasta el 4 % de lo que vende la empresa en todo el mundo.",
+        "l2": "En México, en marzo de 2025 se publicó una nueva Ley Federal de Protección de Datos Personales. Te deben avisar para qué usan tus datos, pedirte permiso, y tú puedes pedir verlos, corregirlos o borrarlos."
+      }
+    },
+    {
+      "id": "roles",
+      "capitulo": "Quién hace qué: los roles",
+      "pantalla": "3D con look de cine: una línea de producción de datos con cinco puestos en fila (maniquíes sin rostro, uno por puesto), cada uno con su letrero; un paquete de datos avanza de puesto en puesto en un ciclo fijo de 1.5 s y cada maniquí hace su gesto al recibirlo: INGENIERO DE DATOS (conecta tuberías: el ETL), ANALISTA (convierte el paquete en una gráfica), CIENTÍFICO DE DATOS (convierte en una predicción), INGENIERO DE ML (lo pone en producción: un engrane), y aparte, el RESPONSABLE DE DATOS (data steward) que revisa la calidad con una lupa. Arriba, el CDO (director de datos) con el mapa de todo.",
+      "voz": {
+        "r1": "¿Y quién hace todo esto? En una empresa, los datos pasan por varias manos.",
+        "r2": "El ingeniero de datos construye las tuberías: el ETL y los almacenes. El analista responde preguntas del negocio con tablas y gráficas. El científico de datos busca patrones y hace predicciones. Y el ingeniero de machine learning pone esos modelos a funcionar todos los días.",
+        "r3": "Además, el responsable de datos cuida la calidad y el significado de un área, y en las empresas grandes, un director de datos coordina todo."
+      }
+    },
+    {
+      "id": "casos",
+      "capitulo": "Casos reales: UPS y Netflix",
+      "pantalla": "2D sobre la rejilla. Caso 1, UPS: un mapa esquemático de reparto con una ruta enredada que se reordena en una ruta corta (animación con un camión que la recorre en un ciclo fijo). Tarjetas: «ORION · optimiza rutas de reparto» · «≈ 100 millones de millas menos al año» · «≈ 10 millones de galones de combustible». Fuente: UPS, comunicado de prensa sobre ORION. Caso 2, Netflix: una fila de portadas abstractas (rectángulos de color, sin carteles reales) que se reordena por persona; barra «≈ 80 % de las horas vistas vienen de recomendaciones». Fuente: C. Gomez-Uribe y N. Hunt, ACM TMIS (2015).",
+      "voz": {
+        "c1": "Veamos dos casos reales. UPS creó un sistema llamado ORION que calcula la mejor ruta para cada camión de reparto. Según la empresa, ahorra cerca de cien millones de millas y diez millones de galones de combustible al año.",
+        "c2": "Y en Netflix, según dos de sus directivos, cerca del ochenta por ciento de las horas que se ven vienen de lo que el sistema recomienda. En los dos casos hay ingenieros, analistas y científicos trabajando con datos bien gobernados."
+      },
+      "sub": {
+        "c1": "Veamos dos casos reales. UPS creó un sistema llamado ORION que calcula la mejor ruta para cada camión de reparto. Según la empresa, ahorra cerca de 100 millones de millas y 10 millones de galones de combustible al año.",
+        "c2": "Y en Netflix, según dos de sus directivos, cerca del 80 % de las horas que se ven vienen de lo que el sistema recomienda. En los dos casos hay ingenieros, analistas y científicos trabajando con datos bien gobernados."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos de la gobernanza",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean. Mito 1: «la gobernanza es solo burocracia» → FALSO: dos versiones del mismo reporte con números distintos («clientes: 10 400» contra «clientes: 9 870») que se unifican en una sola definición. Mito 2: «el científico de datos hace todo» → FALSO: la línea de roles en miniatura, con el paquete pasando por varias manos. Mito 3: «si los datos son anónimos, no hay riesgo» → MEDIA VERDAD: tres columnas sueltas (código postal, fecha de nacimiento, sexo) que se juntan y apuntan a una sola persona (silueta); dato: «87 % de los estadounidenses se podían identificar con esos 3 datos» (L. Sweeney, 2000).",
+      "voz": {
+        "x1": "Mito uno: la gobernanza es solo burocracia. Falso. Sin ella, dos áreas reportan números distintos del mismo dato, y nadie sabe cuál creer.",
+        "x2": "Mito dos: el científico de datos hace todo. Falso. Sin ingenieros que traigan los datos y sin reglas claras, el modelo más listo no tiene con qué trabajar.",
+        "x3": "Mito tres: si los datos son anónimos, no hay riesgo. Media verdad. Quitar el nombre no siempre basta. Un estudio del año dos mil encontró que el código postal, la fecha de nacimiento y el sexo bastaban para identificar a cerca del ochenta y siete por ciento de los estadounidenses."
+      },
+      "sub": {
+        "x3": "Mito 3: si los datos son anónimos, no hay riesgo. Media verdad. Quitar el nombre no siempre basta. Un estudio del año 2000 encontró que el código postal, la fecha de nacimiento y el sexo bastaban para identificar a cerca del 87 % de los estadounidenses."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto y resumen",
+      "pantalla": "2D: tarjeta RETO con tres tareas de una tienda y cinco roles como fichas: 1) «que los datos de ventas lleguen limpios cada noche» · 2) «un tablero con las ventas por sucursal» · 3) «predecir qué clientes dejarán de comprar». Fichas: ingeniero de datos · analista · científico de datos · ingeniero de ML · responsable de datos. Pregunta: «¿Qué rol hace cada tarea?». Rótulo «Déjalo en los comentarios». Después, resumen en 3 tarjetas: «gobernanza: dueños, catálogo, calidad y acceso» · «también es ley: RGPD y la ley mexicana» · «cada rol hace una parte».",
+      "voz": {
+        "r4": "Un reto para ti: una tienda necesita tres cosas. Uno: que los datos de ventas lleguen limpios cada noche. Dos: un tablero con las ventas por sucursal. Tres: predecir qué clientes dejarán de comprar. ¿Qué rol hace cada una? Déjalo en los comentarios.",
+        "r5": "En resumen: la gobernanza pone dueños, un catálogo, revisa la calidad y cuida quién ve cada dato; también es ley; y cada rol hace una parte del trabajo."
+      },
+      "sub": {
+        "r4": "Un reto para ti: una tienda necesita 3 cosas. 1: que los datos de ventas lleguen limpios cada noche. 2: un tablero con las ventas por sucursal. 3: predecir qué clientes dejarán de comprar. ¿Qué rol hace cada una? Déjalo en los comentarios."
+      }
+    },
+    {
+      "id": "cierre",
+      "finalSeg": 10,
+      "pantalla": "Cierre de la serie: próximo episodio, el último, «De los datos a las decisiones | Big Data #10» + cierre estándar del canal (la parte «¿Te sirvió?…» dura 10 s).",
+      "voz": {
+        "z1": "En el próximo episodio, el último de la serie: juntamos todo y vamos de los datos a las decisiones.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      }
+    }
+  ]
+}
