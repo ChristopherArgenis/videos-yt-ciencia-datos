@@ -1988,3 +1988,200 @@ export const CadenaMapReduce: React.FC<{ s: number; t: TiemposMR }> = ({ s, t })
     </group>
   );
 };
+
+// ═════════════ Big Data #7 · ETL ═════════════
+
+/** Superficie de Marte inventada (suma de senos, como la Tierra del #1): "ilustración", no un mapa real. */
+const MARTE_GLSL = `float relieve(vec3 p){ return sin(3.1*p.x + 1.3*sin(2.0*p.z)) + 0.7*sin(4.3*p.y + 0.8) + 0.5*sin(5.9*p.z + 2.7*p.x) + 0.3*sin(11.0*p.x + 7.0*p.y) + 0.2*sin(17.0*p.y - 13.0*p.z); }`;
+const matMarte = () =>
+  new THREE.ShaderMaterial({
+    uniforms: { sol: { value: new THREE.Vector3(-0.6, 0.4, 0.7).normalize() } },
+    vertexShader: `varying vec3 vP; varying vec3 vN;
+      void main(){ vP = normalize(position); vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 sol; varying vec3 vP; varying vec3 vN; ${MARTE_GLSL}
+      void main(){
+        float r = relieve(vP);
+        vec3 a = pow(vec3(0.55, 0.22, 0.10), vec3(2.2));
+        vec3 b = pow(vec3(0.80, 0.42, 0.22), vec3(2.2));
+        vec3 c = mix(a, b, smoothstep(-1.0, 1.4, r));
+        c = mix(c, pow(vec3(0.95, 0.90, 0.85), vec3(2.2)), smoothstep(0.86, 0.95, abs(vP.y)));
+        float l = max(0.0, dot(vN, normalize((viewMatrix*vec4(sol,0.0)).xyz)));
+        gl_FragColor = vec4(c*(0.06 + 1.3*l), 1.0);
+      }`,
+  });
+
+/** Trayectoria de llegada a Marte: `alto` es la altura mínima sobre la superficie (la planeada contra la real). */
+const trayectoria = (u: number, alto: number): [number, number, number] => {
+  // de la derecha y arriba hacia el punto más bajo frente a la cámara, y de ahí sigue de largo
+  const a = -1.1 + 2.0 * u; // ángulo alrededor del planeta
+  const r = 3 + alto + 5.5 * (a - 0.15) * (a - 0.15);
+  return [r * Math.sin(-a) * 1.0, 0.6 - 0.9 * u, r * Math.cos(a)];
+};
+
+/**
+ * Gancho del #7: Marte y la sonda que llega. La línea verde es la ruta planeada (pasa alto); la sonda sigue la roja,
+ * más baja, a velocidad constante desde 0 hasta `tFuego`, cuando entra a la atmósfera, se enciende y se pierde.
+ */
+export const MarteSonda: React.FC<{ s: number; tFuego: number }> = ({ s, tFuego }) => {
+  const mat = useMemo(matMarte, []);
+  const uFin = 0.56; // punto donde la ruta real toca la atmósfera
+  const u = Math.min(uFin, (s / Math.max(0.1, tFuego)) * uFin);
+  const fuego = s - tFuego;
+  const sonda = trayectoria(u, -0.05);
+  const puntos = (alto: number, col: [number, number, number], hasta: number) =>
+    Array.from({ length: 46 }, (_, i) => i / 45)
+      .filter((v) => v <= hasta)
+      .map((v, i) => (
+        <mesh key={i} position={trayectoria(v, alto)}>
+          <sphereGeometry args={[0.035, 8, 8]} />
+          <meshBasicMaterial color={col} toneMapped={false} />
+        </mesh>
+      ));
+  return (
+    <group>
+      <Cielo n={700} radio={60} />
+      <mesh material={mat}>
+        <sphereGeometry args={[3, 96, 96]} />
+      </mesh>
+      {/* atmósfera tenue */}
+      <mesh>
+        <sphereGeometry args={[3.12, 64, 64]} />
+        <meshBasicMaterial color={[0.9, 0.45, 0.25]} transparent opacity={0.12} side={THREE.BackSide} toneMapped={false} />
+      </mesh>
+      {puntos(0.9, [0.3, 1.6, 0.6], 1)}
+      {puntos(-0.05, [1.8, 0.25, 0.2], uFin)}
+      {fuego < 1.2 && (
+        <group position={sonda}>
+          <mesh>
+            <boxGeometry args={[0.18, 0.12, 0.12]} />
+            <meshStandardMaterial color="#d8dde6" metalness={0.8} roughness={0.3} emissive={fuego >= 0 ? "#ff7a1a" : "#000000"} emissiveIntensity={fuego >= 0 ? 4 : 0} />
+          </mesh>
+          <mesh position={[0, 0, 0]}>
+            <boxGeometry args={[0.6, 0.01, 0.12]} />
+            <meshStandardMaterial color="#2b4a8a" metalness={0.6} roughness={0.4} />
+          </mesh>
+          {fuego >= 0 && (
+            <mesh scale={0.2 + 0.9 * Math.min(1, fuego / 0.5)}>
+              <sphereGeometry args={[0.5, 24, 24]} />
+              <meshBasicMaterial color={[3, 1.2, 0.3]} transparent opacity={Math.max(0, 1 - fuego / 1.2)} toneMapped={false} />
+            </mesh>
+          )}
+        </group>
+      )}
+      <directionalLight position={[-6, 4, 7]} intensity={1.2} color="#fff1e0" />
+    </group>
+  );
+};
+
+// ───── Tubería ETL: 3 fuentes → E → T → L (almacén) ─────
+export const FUENTES_ETL = ["ventas.csv", "API tienda", "inventario"];
+export const COLORES_ETL = ["#ffd166", "#c792ea", "#ff9f43"];
+const FUENTE_X = -8.2;
+const FUENTE_Y = [3.6, 2.1, 0.6];
+const EST_X = [-4.2, 0.6, 5.4]; // E, T, L
+const TUBO_Y = 2.1;
+const PERIODO_ETL = 1.0; // cada fuente manda un paquete por segundo
+const esRepetido = (k: number) => k % 5 === 2; // uno de cada 5 paquetes viene repetido o vacío
+
+/**
+ * Ciclo fijo: cada fuente manda un paquete por segundo (desfasadas 1/3 s). Viaja a E (1 s), por el tubo a T (1.2 s),
+ * en T se revisa (0.4 s): los repetidos se vuelven rojos y caen; los buenos salen verdes hacia L (1.2 s) y se apilan
+ * en el almacén. `resalta` enciende la estación que se está explicando (0 = E, 1 = T, 2 = L).
+ */
+export const TuberiaETL: React.FC<{ s: number; resalta?: number }> = ({ s, resalta = -1 }) => {
+  const paquetes: React.ReactNode[] = [];
+  const brillo = [0, 0, 0];
+  let apilados = 0;
+  const kMax = Math.floor(s / (PERIODO_ETL / 3));
+  for (let k = 0; k <= kMax; k++) {
+    const i = k % 3;
+    const sale = k * (PERIODO_ETL / 3);
+    const a = s - sale;
+    if (a < 0) continue;
+    const pE = clamp01(a / 1.0);
+    const pET = clamp01((a - 1.0) / 1.2);
+    const enT = a - 2.2;
+    const pTL = clamp01((a - 2.6) / 1.2);
+    const malo = esRepetido(k);
+    if (!malo && a >= 3.8) {
+      apilados++;
+      continue;
+    }
+    if (malo && enT > 1.0) continue;
+    if (a >= 1.0 && a < 1.25) brillo[0] = Math.max(brillo[0], 1 - (a - 1.0) / 0.25);
+    if (enT >= 0 && enT < 0.4) brillo[1] = Math.max(brillo[1], 1 - enT / 0.4);
+    let pos: [number, number, number];
+    let col = COLORES_ETL[i];
+    if (a < 1.0) pos = lerp3([FUENTE_X + 1.0, FUENTE_Y[i], 0.2], [EST_X[0] - 0.9, TUBO_Y, 0.2], suaveBD(pE), 0);
+    else if (a < 2.2) pos = lerp3([EST_X[0], TUBO_Y, 0.2], [EST_X[1], TUBO_Y, 0.2], pET, 0);
+    else if (enT < 0.4) pos = [EST_X[1], TUBO_Y, 0.2];
+    else if (malo) {
+      const c = enT - 0.4;
+      pos = [EST_X[1] + 0.3 * c, TUBO_Y - 2.4 * c * c - 0.6 * c, 0.6];
+      col = "#ff4d4d";
+    } else pos = lerp3([EST_X[1], TUBO_Y, 0.2], [EST_X[2] - 0.9, TUBO_Y, 0.2], pTL, 0);
+    if (enT >= 0.2 && !malo) col = "#3ddc84";
+    if (enT >= 0.2 && malo) col = "#ff4d4d";
+    paquetes.push(
+      <mesh key={k} position={pos}>
+        <boxGeometry args={[0.36, 0.36, 0.36]} />
+        <meshStandardMaterial color={col} emissive={col} emissiveIntensity={0.8} toneMapped={false} />
+      </mesh>,
+    );
+  }
+  // el almacén muestra los últimos que llegaron: 5 columnas × 6 filas, se llena y se vacía en ciclos de 30
+  const enAlmacen = apilados === 0 ? 0 : ((apilados - 1) % 30) + 1;
+  if (apilados > 0) {
+    const ultimo = Math.floor(apilados);
+    brillo[2] = ultimo ? Math.max(0, 1 - ((s % (PERIODO_ETL / 3)) / 0.33)) * 0.6 : 0;
+  }
+  const nombres = ["EXTRAER", "TRANSFORMAR", "CARGAR"];
+  const colEst = ["#38c8ff", "#ffd166", "#3ddc84"];
+  return (
+    <group>
+      <PisoBD />
+      {paquetes}
+      {FUENTES_ETL.map((f, i) => (
+        <group key={f} position={[FUENTE_X, FUENTE_Y[i], 0]}>
+          <mesh>
+            <boxGeometry args={[1.9, 0.9, 1.1]} />
+            <meshStandardMaterial color="#0d1626" emissive={COLORES_ETL[i]} emissiveIntensity={0.15} />
+          </mesh>
+          <Letrero texto={f} color={COLORES_ETL[i]} pos={[0, 0, 0.56]} ancho={1.8} />
+        </group>
+      ))}
+      {/* tubo */}
+      <mesh position={[(EST_X[0] + EST_X[2]) / 2, TUBO_Y, 0.2]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.3, 0.3, EST_X[2] - EST_X[0], 24, 1, true]} />
+        <meshStandardMaterial color="#38c8ff" transparent opacity={0.12} side={THREE.DoubleSide} />
+      </mesh>
+      {EST_X.map((x, j) => {
+        const on = resalta === j ? 1 : 0;
+        return (
+          <group key={j} position={[x, TUBO_Y, 0.2]}>
+            <mesh>
+              <torusGeometry args={[0.75, 0.12, 12, 40]} />
+              <meshStandardMaterial color={colEst[j]} emissive={colEst[j]} emissiveIntensity={0.4 + 1.6 * brillo[j] + 1.2 * on} toneMapped={false} />
+            </mesh>
+            <Letrero texto={nombres[j]} color={on ? "#ffffff" : "#8a93b8"} pos={[0, -1.15, 0]} ancho={2.4} />
+          </group>
+        );
+      })}
+      {/* almacén de datos */}
+      <group position={[EST_X[2] + 2.2, 0, -0.2]}>
+        <mesh position={[0, 2.0, -0.4]}>
+          <boxGeometry args={[2.6, 4.0, 0.2]} />
+          <meshStandardMaterial color="#0a1222" metalness={0.5} roughness={0.6} />
+        </mesh>
+        {Array.from({ length: enAlmacen }).map((_, n) => (
+          <mesh key={n} position={[-0.96 + (n % 5) * 0.48, 0.45 + Math.floor(n / 5) * 0.55, 0]}>
+            <boxGeometry args={[0.36, 0.36, 0.36]} />
+            <meshStandardMaterial color="#3ddc84" emissive="#3ddc84" emissiveIntensity={n === enAlmacen - 1 ? 1.4 : 0.35} toneMapped={false} />
+          </mesh>
+        ))}
+        <Letrero texto="ALMACÉN" color="#3ddc84" pos={[0, 4.3, 0]} ancho={2.2} />
+      </group>
+      <pointLight color="#9fd0ff" intensity={10} distance={30} position={[0, 7, 8]} />
+    </group>
+  );
+};
