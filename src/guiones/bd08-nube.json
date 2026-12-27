@@ -1,7 +1,7 @@
 {
   "id": "bd08-nube",
   "titulo": "Big Data en la nube: AWS, Azure y BigQuery | Big Data #8",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "voz_c",
   "acento": "#38c8ff",
@@ -105,7 +105,8 @@
       "voz": {
         "z1": "En el próximo episodio: quién cuida los datos, quién trabaja con ellos y qué empresas ya los usan. Gobernanza, roles y casos reales.",
         "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
-      }
+      },
+      "finalSeg": 10
     }
   ]
 }

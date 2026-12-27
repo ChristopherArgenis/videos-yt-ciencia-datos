@@ -89,6 +89,8 @@ Este repo ya tiene el motor de los Shorts adaptado a 16:9 (ver `README.md`). No 
 - Gancho en los primeros 30 s (pregunta o paradoja concreta, no una definición).
 - Cierre: «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo».
   Alex dice: «¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete.» (componente `Cierre`).
+  **Esa parte final dura 10 s** (pedido del dueño, dic 2026, para todos los episodios y series desde Big Data #8):
+  la escena `cierre` del guion lleva `"finalSeg": 10`. Solo se alarga; no se cambia nada más del cierre.
 - Aprovechar los Shorts ya hechos: el video largo profundiza un tema y se enlaza con su Short.
 - **Colores de selecciones:** usar los reales. Francia = azul marino (`FRA` rellenos, `FRA_TEXTO` texto sobre fondo oscuro), Argentina = celeste (`ARG`). Nunca rojo para Francia.
 - **Código:** solo en pantalla, corto y sencillo (unas 3–5 líneas, sin capturas largas: no es el punto).

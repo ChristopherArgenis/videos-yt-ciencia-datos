@@ -33,6 +33,8 @@ export type EscenaGuion = {
   pausa?: number;
   /** Duración mínima de la escena en segundos. */
   min?: number;
+  /** Segundos mínimos desde que empieza la última frase hasta el final de la escena (cierre: 10). */
+  finalSeg?: number;
 };
 
 export type Guion = {
@@ -104,7 +106,10 @@ export const planificar = (g: Guion): Plan => {
       return l;
     });
     t += segAFrames(e.pausa ?? tiempos.pausa);
-    const frames = Math.max(t, segAFrames(e.min ?? 0));
+    // `finalSeg`: la última frase (el «¿Te sirvió?…» del cierre) se queda en pantalla al menos esos segundos.
+    const ultima = lineas[lineas.length - 1];
+    const finalMin = e.finalSeg && ultima ? ultima.at + segAFrames(e.finalSeg) : 0;
+    const frames = Math.max(t, segAFrames(e.min ?? 0), finalMin);
     const plan: EscenaPlan = { id: e.id, capitulo: e.capitulo, from, frames, lineas };
     from += frames;
     return plan;
