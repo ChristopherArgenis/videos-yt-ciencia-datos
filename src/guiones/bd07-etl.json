@@ -1,7 +1,7 @@
 {
   "id": "bd07-etl",
   "titulo": "ETL: extraer, transformar y cargar | Big Data #7",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "voz_c",
   "acento": "#38c8ff",
