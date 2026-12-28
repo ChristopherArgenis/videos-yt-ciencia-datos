@@ -1,0 +1,154 @@
+{
+  "id": "bd10-decisiones",
+  "titulo": "Analítica de datos: de los datos a las decisiones | Big Data #10",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "voz_c",
+  "acento": "#38c8ff",
+  "fondo": "rejilla",
+  "karaoke": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Un mapa que salvó vidas",
+      "pantalla": "3D con look de cine: maqueta nocturna de un barrio de calles (bloques bajos, sin copiar el mapa original: una cuadrícula de calles esquemática) con una bomba de agua en el centro. Al decir «muertes», van apareciendo barras oscuras sobre las casas, una por muerte, en un ciclo fijo (una cada 0.1 s), y se ve que se amontonan alrededor de la bomba. Al decir «manija», la manija de la bomba se levanta y se va; las barras dejan de aparecer. Rótulos: «Londres · 1854 · cólera» · «más de 500 muertes en 10 días (según Snow)» · «8 de septiembre: quitan la manija». Fuente: J. Snow, «On the Mode of Communication of Cholera» (1855).",
+      "voz": {
+        "g1": "Londres, mil ochocientos cincuenta y cuatro. En diez días, el cólera mata a más de quinientas personas en un solo barrio. Nadie sabe por qué.",
+        "g2": "Un médico, John Snow, hace algo sencillo: marca en un mapa la casa de cada muerto. Los puntos se amontonan alrededor de una bomba de agua. El ocho de septiembre convence a las autoridades de quitarle la manija.",
+        "g3": "Eso es la analítica de datos: no son los datos solos, sino la decisión que tomas con ellos."
+      },
+      "sub": {
+        "g1": "Londres, 1854. En 10 días, el cólera mata a más de 500 personas en un solo barrio. Nadie sabe por qué.",
+        "g2": "Un médico, John Snow, hace algo sencillo: marca en un mapa la casa de cada muerto. Los puntos se amontonan alrededor de una bomba de agua. El 8 de septiembre convence a las autoridades de quitarle la manija."
+      }
+    },
+    {
+      "id": "serie",
+      "pantalla": "Ciudad de datos + sello «BIG DATA #10 · FINAL». Chip: «PUA Datos Masivos · Unidad V temas 5.1, 5.2 y 5.4 a 5.8».",
+      "voz": {
+        "s1": "Esto es Big Data, episodio diez, el último: de los datos a las decisiones."
+      },
+      "sub": {
+        "s1": "Esto es Big Data, episodio 10, el último: de los datos a las decisiones."
+      }
+    },
+    {
+      "id": "tipos",
+      "capitulo": "Cuatro preguntas: los tipos de análisis",
+      "pantalla": "3D con look de cine: una escalera de cuatro escalones de luz que sube hacia la derecha; cada escalón se enciende al nombrarlo y tiene su letrero y su pregunta: DESCRIPTIVO «¿qué pasó?» · DIAGNÓSTICO «¿por qué pasó?» · PREDICTIVO «¿qué va a pasar?» · PRESCRIPTIVO «¿qué debo hacer?». Un cubo de datos sube un escalón cada vez que se nombra el siguiente (sin moverse entre medias). En 2D, a un lado, el ejemplo de una tienda en cada escalón: «vendimos 20 % menos en marzo» · «llovió y cerró la calle» · «abril bajará otro 5 %» · «manda cupones a quien no ha vuelto». Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "t1": "Con los datos se pueden hacer cuatro preguntas, cada una más difícil que la anterior.",
+        "t2": "El análisis descriptivo responde qué pasó: vendimos veinte por ciento menos en marzo. El diagnóstico, por qué pasó: cerraron la calle por obras.",
+        "t3": "El predictivo, qué va a pasar: abril bajará otro cinco por ciento. Y el prescriptivo, qué conviene hacer: mandar cupones a los clientes que no han vuelto.",
+        "t4": "Las primeras dos miran hacia atrás; las otras dos, hacia adelante. Y cuanto más alto subes, más valor tiene la respuesta, pero también es más difícil acertar."
+      },
+      "sub": {
+        "t2": "El análisis descriptivo responde qué pasó: vendimos 20 % menos en marzo. El diagnóstico, por qué pasó: cerraron la calle por obras.",
+        "t3": "El predictivo, qué va a pasar: abril bajará otro 5 %. Y el prescriptivo, qué conviene hacer: mandar cupones a los clientes que no han vuelto.",
+        "t4": "Las primeras 2 miran hacia atrás; las otras 2, hacia adelante. Y cuanto más alto subes, más valor tiene la respuesta, pero también es más difícil acertar."
+      }
+    },
+    {
+      "id": "kdd",
+      "capitulo": "KDD: el camino del dato al conocimiento",
+      "pantalla": "3D con look de cine: una tubería de cinco estaciones en fila (reutiliza el estilo de la tubería del #7). Un montón grande de cubos grises entra por la izquierda; en cada estación el montón cambia, en un ciclo fijo de 1.2 s por estación: SELECCIÓN (se quedan solo algunos), LIMPIEZA (se van los rojos), TRANSFORMACIÓN (se ordenan en columnas), MINERÍA (aparece una figura que brilla: el patrón), INTERPRETACIÓN (sale un foco encendido: conocimiento). Cada estación se ilumina al nombrarla. Fuente: U. Fayyad, G. Piatetsky-Shapiro y P. Smyth, «From Data Mining to Knowledge Discovery in Databases», AI Magazine (1996).",
+      "voz": {
+        "k1": "Para llegar a esas respuestas hay un camino con nombre: KDD, descubrimiento de conocimiento en bases de datos. Lo describieron Fayyad y sus colegas en mil novecientos noventa y seis.",
+        "k2": "Primero se seleccionan los datos que sirven. Luego se limpian, como en el ETL. Después se transforman a la forma que pide el análisis.",
+        "k3": "Solo entonces viene la minería de datos: buscar patrones. Y al final, la interpretación: ¿el patrón es real, es nuevo y sirve para algo? Si no, se regresa a un paso anterior."
+      },
+      "sub": {
+        "k1": "Para llegar a esas respuestas hay un camino con nombre: KDD, descubrimiento de conocimiento en bases de datos. Lo describieron Fayyad y sus colegas en 1996."
+      }
+    },
+    {
+      "id": "mineria",
+      "capitulo": "Minería de datos: tres tareas",
+      "pantalla": "2D sobre la rejilla: tres paneles con puntos animados. CLASIFICACIÓN: puntos de dos colores y una línea que los separa; llega un punto gris y se pinta del color de su lado. AGRUPAMIENTO: puntos grises que se juntan en tres grupos y cada grupo toma su color. ASOCIACIÓN: tickets de compra con íconos (pan, leche, café) y una flecha «quien compra pan también compra leche · 60 %». Rótulo «Ejemplo simplificado».",
+      "voz": {
+        "m1": "La minería tiene tres tareas clásicas. Clasificar: decidir a qué grupo conocido pertenece un dato nuevo, como si un correo es basura o no.",
+        "m2": "Agrupar: encontrar grupos que nadie había definido, como tipos de clientes que compran parecido. Y asociar: descubrir qué cosas aparecen juntas, como los productos que se compran en el mismo ticket."
+      }
+    },
+    {
+      "id": "codigo",
+      "capitulo": "Este es el código",
+      "pantalla": "2D: tarjeta de código con 5 líneas (Python con pandas y scikit-learn) que se escriben línea por línea:\nimport pandas as pd\nfrom sklearn.tree import DecisionTreeClassifier\ndf = pd.read_csv(\"clientes.csv\")\nmodelo = DecisionTreeClassifier(max_depth=3).fit(df[[\"visitas\", \"gasto\"]], df[\"se_fue\"])\nprint(modelo.predict([[1, 200]]))\nA la derecha, el árbol de decisión dibujado (3 niveles: «¿visitas < 2?» → «¿gasto < 300?» → «se va / se queda») y la salida «[1] → este cliente probablemente se va». Rótulo «Ejemplo simplificado · datos de ejemplo». Chips de bibliotecas abajo: pandas · scikit-learn · matplotlib · Spark MLlib.",
+      "voz": {
+        "c1": "Este es el código. Con pandas leemos una tabla de clientes, y con scikit-learn entrenamos un árbol de decisión que aprende, con las visitas y el gasto, quién dejó de comprar.",
+        "c2": "Luego le preguntamos por un cliente nuevo con una visita y doscientos pesos de gasto, y el árbol responde: probablemente se va. Eso es análisis predictivo en cinco líneas. Para datos masivos, la misma idea corre en Spark."
+      },
+      "sub": {
+        "c2": "Luego le preguntamos por un cliente nuevo con 1 visita y 200 pesos de gasto, y el árbol responde: probablemente se va. Eso es análisis predictivo en 5 líneas. Para datos masivos, la misma idea corre en Spark."
+      }
+    },
+    {
+      "id": "visualizacion",
+      "capitulo": "Visualizar: el cuarteto de Anscombe",
+      "pantalla": "2D sobre la rejilla: primero una tabla con cuatro columnas de resumen idénticas: «media de x: 9 · media de y: 7.50 · varianza de x: 11 · correlación: 0.816 · recta: y = 3 + 0.5x» para los cuatro conjuntos. Luego se dibujan las cuatro gráficas de dispersión (datos reales del cuarteto, 11 puntos cada una) con la misma recta: una nube normal, una curva, una línea con un punto fuera y una columna con un punto lejano. Fuente: F. J. Anscombe, «Graphs in Statistical Analysis», The American Statistician (1973).",
+      "voz": {
+        "v1": "Antes de decidir, hay que mirar los datos. En mil novecientos setenta y tres, el estadístico Francis Anscombe publicó cuatro tablas de once puntos con la misma media, la misma varianza, la misma correlación y la misma recta.",
+        "v2": "Pero al graficarlas, son totalmente distintas: una nube normal, una curva, una recta con un punto raro y una columna con un punto lejano. Los resúmenes engañan; la gráfica no."
+      },
+      "sub": {
+        "v1": "Antes de decidir, hay que mirar los datos. En 1973, el estadístico Francis Anscombe publicó 4 tablas de 11 puntos con la misma media, la misma varianza, la misma correlación y la misma recta."
+      }
+    },
+    {
+      "id": "interpretar",
+      "capitulo": "Interpretar sin engañarse",
+      "pantalla": "2D: dos líneas en una gráfica por meses (ejemplo simplificado): «helados vendidos» y «golpes de calor» suben y bajan juntas. Se encienden tres chips: «correlación» → «¿causa?» → aparece una tercera línea, «temperatura», detrás de las dos. Rótulo «Ejemplo simplificado». Luego tarjeta: «Interpretar = ¿es real? ¿por qué? ¿qué hago?».",
+      "voz": {
+        "i1": "Y al interpretar, la trampa más común: que dos cosas suban juntas no significa que una cause la otra. Los helados y los golpes de calor suben juntos, pero los helados no causan nada: los dos dependen del calor.",
+        "i2": "Interpretar es preguntarse si el patrón es real, por qué ocurre y qué decisión justifica."
+      }
+    },
+    {
+      "id": "mitos",
+      "capitulo": "Mitos de la analítica",
+      "pantalla": "2D sobre la rejilla: tres tarjetas MITO que se voltean. Mito 1: «la cerveza y los pañales» → CUENTO EXAGERADO: un ticket con cerveza y pañales; nota «análisis de 1992 para Osco Drug; la tienda no movió los productos». Mito 2: «más datos siempre es mejor» → FALSO: un embudo donde muchos datos sucios dan una respuesta peor que pocos datos limpios. Mito 3: «el modelo decide solo» → FALSO: el árbol del código con una persona (silueta) que firma la decisión.",
+      "voz": {
+        "x1": "Mito uno: un supermercado descubrió que los papás compran cerveza y pañales juntos, y los puso lado a lado. Es un cuento exagerado. Viene de un análisis de mil novecientos noventa y dos para una cadena de farmacias, y la tienda nunca movió los productos.",
+        "x2": "Mito dos: más datos siempre es mejor. Falso. Muchos datos sucios o sesgados dan peores respuestas que pocos datos limpios.",
+        "x3": "Mito tres: el modelo decide solo. Falso. El modelo sugiere; la decisión, y la responsabilidad, siguen siendo de personas."
+      },
+      "sub": {
+        "x1": "Mito 1: un supermercado descubrió que los papás compran cerveza y pañales juntos, y los puso lado a lado. Es un cuento exagerado. Viene de un análisis de 1992 para una cadena de farmacias, y la tienda nunca movió los productos.",
+        "x2": "Mito 2: más datos siempre es mejor. Falso. Muchos datos sucios o sesgados dan peores respuestas que pocos datos limpios.",
+        "x3": "Mito 3: el modelo decide solo. Falso. El modelo sugiere; la decisión, y la responsabilidad, siguen siendo de personas."
+      }
+    },
+    {
+      "id": "serie_completa",
+      "capitulo": "La serie completa en un minuto",
+      "pantalla": "3D con look de cine: la ciudad de datos vista desde arriba; un recorrido de la cámara pasa por diez edificios en fila, uno por episodio, que se encienden en orden al nombrarlos (un edificio cada vez que Alex dice su tema): 1 qué es Big Data · 2 data lake · 3 las V · 4 SQL y NoSQL · 5 HDFS · 6 MapReduce y Spark · 7 ETL · 8 la nube · 9 gobernanza · 10 decisiones. Un río de paquetes recorre los diez en orden y termina en un foco encendido.",
+      "voz": {
+        "f1": "Y así cerramos el recorrido. Vimos qué es el Big Data y sus V, cómo se guarda en data lakes, en bases SQL y NoSQL y en HDFS, cómo se procesa con MapReduce y Spark, cómo se limpia con ETL, cómo se renta en la nube y cómo se gobierna.",
+        "f2": "Todo eso existe para un solo momento: cuando alguien, como John Snow, mira los datos y toma una mejor decisión."
+      }
+    },
+    {
+      "id": "quiz",
+      "capitulo": "Reto final",
+      "pantalla": "2D: tarjeta RETO con cuatro preguntas de un hospital y cuatro fichas (descriptivo · diagnóstico · predictivo · prescriptivo): 1) «¿Cuántos pacientes llegaron ayer?» · 2) «¿Cuántos llegarán el próximo lunes?» · 3) «¿Por qué subieron las visitas en enero?» · 4) «¿Cuántos médicos conviene poner cada turno?». Pregunta: «¿Qué tipo de análisis es cada una?». Rótulo «Déjalo en los comentarios».",
+      "voz": {
+        "r1": "El reto final: en un hospital se hacen cuatro preguntas. Uno: cuántos pacientes llegaron ayer. Dos: cuántos llegarán el próximo lunes. Tres: por qué subieron las visitas en enero. Cuatro: cuántos médicos conviene poner en cada turno. ¿Qué tipo de análisis es cada una? Déjalo en los comentarios."
+      },
+      "sub": {
+        "r1": "El reto final: en un hospital se hacen 4 preguntas. 1: cuántos pacientes llegaron ayer. 2: cuántos llegarán el próximo lunes. 3: por qué subieron las visitas en enero. 4: cuántos médicos conviene poner en cada turno. ¿Qué tipo de análisis es cada una? Déjalo en los comentarios."
+      }
+    },
+    {
+      "id": "cierre",
+      "finalSeg": 10,
+      "pantalla": "Cierre de la serie: «Fin de la serie Big Data · 10 episodios» + la lista de reproducción, y el anuncio «Muy pronto: nueva serie · Cálculo Integral» + cierre estándar del canal (la parte «¿Te sirvió?…» dura 10 s).",
+      "voz": {
+        "z1": "Gracias por acompañarme en los diez episodios. La serie completa está en la lista de reproducción, y muy pronto empieza una nueva serie en el canal: Cálculo Integral.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "sub": {
+        "z1": "Gracias por acompañarme en los 10 episodios. La serie completa está en la lista de reproducción, y muy pronto empieza una nueva serie en el canal: Cálculo Integral."
+      }
+    }
+  ]
+}
