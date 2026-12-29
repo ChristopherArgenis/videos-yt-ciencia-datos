@@ -503,3 +503,14 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **#:** #gobernanzadedatos #bigdata #protecciondedatos #cienciadedatos #datosmasivos
 **Comentario fijado:** 🧩 Reto: una tienda necesita 3 cosas: 1) que los datos de ventas lleguen limpios cada noche, 2) un tablero con las ventas por sucursal, 3) predecir qué clientes dejarán de comprar. ¿Qué rol hace cada una? Déjalo en los comentarios 👇
 **Publicar:** lun 4 ene 2027. **Pantalla final:** Big Data #8 + lista «Big Data». Poner en BD08 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio (muy pronto)» por el enlace.
+
+### BD10 · Analítica de datos: de datos a decisiones (final, 4:18 con el cierre de 10 s)
+**Título:** Analítica de datos: de datos a decisiones | Big Data #10 (56)
+**Alternativas:** Analítica de datos: los 4 tipos de análisis | Big Data #10 (58) · Analítica de datos y minería de datos | Big Data #10 (52)
+**Miniatura:** `Mini-BD10` «Datos → decisiones / en 4 pasos»: escalera de 4 colores (descriptivo → prescriptivo) con un foco encendido.
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · cierre de 10 s (anuncia la serie Cálculo Integral). 3D con look de cine: la maqueta del barrio de Snow (una marca roja por muerte cada 0.1 s hasta que quitan la manija); la escalera de los 4 tipos de análisis (el cubo sube un escalón con cada nombre); la tubería KDD (1.2 s por estación); la ciudad de la serie (un edificio por episodio, río de paquetes hacia un foco).
+**Código:** sí, en 01:47 (pandas + scikit-learn, árbol de decisión, 5 líneas).
+**Descripción:** `videos/bd10-decisiones/descripcion.txt`.
+**#:** #analiticadedatos #bigdata #mineriadedatos #cienciadedatos #datosmasivos
+**Comentario fijado:** 🧩 Reto final: en un hospital se hacen 4 preguntas: 1) ¿cuántos pacientes llegaron ayer? 2) ¿cuántos llegarán el próximo lunes? 3) ¿por qué subieron las visitas en enero? 4) ¿cuántos médicos conviene poner en cada turno? ¿Qué tipo de análisis es cada una? Déjalo en los comentarios 👇
+**Publicar:** mar 5 ene 2027. **Pantalla final:** Big Data #1 + lista «Big Data» (cierra el ciclo). Poner en BD09 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio, el último (muy pronto)» por el enlace.

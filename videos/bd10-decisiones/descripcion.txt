@@ -1,0 +1,30 @@
+Analítica de datos explicada fácil: cómo se pasa de los datos a las decisiones con los 4 tipos de análisis (descriptivo, diagnóstico, predictivo y prescriptivo), el proceso KDD, la minería de datos y la visualización.
+Episodio 10 y final de la serie Big Data: un árbol de decisión en Python, el cuarteto de Anscombe, correlación contra causa y tres mitos.
+
+Episodio 10, el último, de "Big Data", una serie que sigue el temario de la materia Datos Masivos (Unidad V, temas 5.1 Tipos de análisis, 5.2 KDD, 5.4 Minería de datos, 5.5 y 5.6 Bibliotecas, 5.7 Visualización y 5.8 Interpretación). En 1854, John Snow marcó en un mapa las muertes por cólera de un barrio de Londres, encontró la bomba de agua culpable y convenció a las autoridades de quitarle la manija: datos convertidos en una decisión. Vemos las cuatro preguntas que se le hacen a los datos, los pasos de KDD (selección, limpieza, transformación, minería e interpretación), las tareas de la minería de datos (clasificar, agrupar y asociar), un ejemplo de análisis predictivo con pandas y scikit-learn, por qué hay que graficar antes de decidir, por qué correlación no es causa, tres mitos y un repaso de toda la serie.
+
+Capítulos:
+00:00 Un mapa que salvó vidas
+00:31 Cuatro preguntas: los tipos de análisis
+01:02 KDD: el camino del dato al conocimiento
+01:29 Minería de datos: tres tareas
+01:47 Este es el código
+02:10 Visualizar: el cuarteto de Anscombe
+02:33 Interpretar sin engañarse
+02:50 Mitos de la analítica
+03:19 La serie completa en un minuto
+03:41 Reto final
+
+💻 El código (Python con pandas y scikit-learn, 5 líneas) aparece en pantalla en el minuto 01:47.
+
+🧩 Reto final: en un hospital se hacen cuatro preguntas. 1) ¿Cuántos pacientes llegaron ayer? 2) ¿Cuántos llegarán el próximo lunes? 3) ¿Por qué subieron las visitas en enero? 4) ¿Cuántos médicos conviene poner en cada turno? ¿Qué tipo de análisis es cada una? Déjalo en los comentarios.
+
+Fuentes: J. Snow, "On the Mode of Communication of Cholera" (1855); U. Fayyad, G. Piatetsky-Shapiro y P. Smyth, "From Data Mining to Knowledge Discovery in Databases", AI Magazine (1996); F. J. Anscombe, "Graphs in Statistical Analysis", The American Statistician (1973), con los datos reales del cuarteto; The Register (2006) e ITBusiness sobre el origen de la historia de la cerveza y los pañales (análisis de 1992 para Osco Drug). La maqueta del barrio es inventada y no reproduce el mapa original. Las ventas de la tienda, los helados, los clientes y el árbol de decisión son ejemplos simplificados.
+
+Episodio anterior: Gobernanza de datos, roles y casos reales | Big Data #9
+Serie completa: lista de reproducción "Big Data". Muy pronto, nueva serie en el canal: Cálculo Integral.
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#analiticadedatos #bigdata #mineriadedatos #cienciadedatos #datosmasivos
