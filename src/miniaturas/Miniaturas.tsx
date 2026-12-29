@@ -3283,3 +3283,42 @@ export const MiniBigData09: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const MiniBigData10: React.FC = () => {
+  const AMBAR = "#ffd166";
+  const cols = [BD_CIAN, "#c792ea", AMBAR, "#3ddc84"];
+  // a la derecha: escalera de 4 escalones (los 4 tipos de análisis) con un foco encendido arriba
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#050913" }}>
+      <Img src={staticFile("bigdata/ciudad.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", filter: "brightness(0.6) saturate(1.2) hue-rotate(-10deg)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 1080px 200px, #4a3a0b88 0%, #05091300 40%), linear-gradient(90deg, #050913f5 0%, #050913c8 40%, #05091350 64%, #05091390 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 5px)" }} />
+      <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="brillo10" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        {cols.map((c, i) => (
+          <rect key={i} x={790 + i * 110} y={560 - (i + 1) * 85} width={100} height={(i + 1) * 85} rx={8} fill={c} opacity={0.9} filter="url(#brillo10)" />
+        ))}
+        <g transform="translate(1170,118)" filter="url(#brillo10)">
+          <circle r={50} fill="#fff6d0" />
+          <rect x={-20} y={46} width={40} height={30} rx={6} fill="#9aa3b8" />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+            const a = (k / 8) * Math.PI * 2;
+            return <line key={k} x1={Math.cos(a) * 66} y1={Math.sin(a) * 66} x2={Math.cos(a) * 92} y2={Math.sin(a) * 92} stroke={AMBAR} strokeWidth={7} strokeLinecap="round" />;
+          })}
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 56, top: 40 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: "#050913", background: BD_CIAN, borderRadius: 12, padding: "6px 18px", boxShadow: `0 0 30px ${BD_CIAN}88` }}>BIG DATA #10 · FINAL</div>
+      </div>
+      <div style={{ position: "absolute", left: 44, top: 140, fontFamily: FONT, fontWeight: 900, fontSize: 140, lineHeight: 0.95, letterSpacing: -5,
+        background: `linear-gradient(180deg, #ffffff 15%, ${BD_CIAN} 85%)`, WebkitBackgroundClip: "text", color: "transparent", filter: `drop-shadow(0 0 30px ${BD_CIAN}88)` }}>Datos →<br />decisiones</div>
+      <div style={{ position: "absolute", left: 56, top: 470, fontFamily: FONT, fontWeight: 900, fontSize: 80, color: AMBAR, textShadow: "0 0 30px #ffd16677, 0 8px 24px #000", rotate: "-3deg" }}>en 4 pasos</div>
+      <div style={{ position: "absolute", left: 60, bottom: 22, fontFamily: MONO, fontSize: 20, color: "#dfe6ff" }}>analítica de datos · descriptivo → prescriptivo</div>
+    </AbsoluteFill>
+  );
+};

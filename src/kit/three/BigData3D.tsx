@@ -2572,3 +2572,234 @@ export const LineaRoles: React.FC<{ s: number; tInicio: number; tRoles: number[]
     </group>
   );
 };
+
+// ═════════════ Big Data #10 · De los datos a las decisiones ═════════════
+
+/** Casas del barrio de la maqueta (cuadrícula inventada, no el mapa de Snow): 9 × 7 manzanas pequeñas. */
+const CASAS: [number, number][] = (() => {
+  const r = azar(1854);
+  const out: [number, number][] = [];
+  for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) if (i !== 0 || j !== 0) out.push([i * 1.5 + (r() - 0.5) * 0.3, j * 1.5 + (r() - 0.5) * 0.3]);
+  return out;
+})();
+/** Orden fijo de las muertes: casi todas cerca de la bomba (0,0). Se elige con azar ponderado por cercanía, una sola vez. */
+const MUERTES: number[] = (() => {
+  const r = azar(1855);
+  const out: number[] = [];
+  for (let k = 0; k < 70; k++) {
+    let mejor = 0, puntaje = -1;
+    for (let c = 0; c < CASAS.length; c++) {
+      const d = Math.hypot(CASAS[c][0], CASAS[c][1]);
+      const p = r() * Math.exp(-d / 2.2);
+      if (p > puntaje) { puntaje = p; mejor = c; }
+    }
+    out.push(mejor);
+  }
+  return out;
+})();
+
+/**
+ * Maqueta nocturna del barrio con la bomba de agua al centro. Desde `tMuertes` cae una marca (barra roja) sobre una
+ * casa cada 0.1 s, en el orden fijo de MUERTES; en `tManija` la manija se levanta y se va (0.6 s) y ya no cae ninguna.
+ */
+export const BarrioSnow: React.FC<{ s: number; tMuertes: number; tManija: number }> = ({ s, tMuertes, tManija }) => {
+  const n = s < tMuertes ? 0 : Math.min(MUERTES.length, Math.floor((Math.min(s, tManija) - tMuertes) / 0.1) + 1);
+  const altura = new Array(CASAS.length).fill(0);
+  const ultima: number[] = new Array(CASAS.length).fill(-1);
+  for (let k = 0; k < n; k++) { altura[MUERTES[k]] += 1; ultima[MUERTES[k]] = k; }
+  const quita = clamp01((s - tManija) / 0.6);
+  return (
+    <group>
+      <PisoBD />
+      {CASAS.map(([x, z], c) => (
+        <group key={c} position={[x, 0, z]}>
+          <mesh position={[0, 0.3, 0]}>
+            <boxGeometry args={[0.9, 0.6, 0.9]} />
+            <meshStandardMaterial color="#1a2238" emissive="#ffcf7a" emissiveIntensity={0.06} />
+          </mesh>
+          {altura[c] > 0 && (
+            <mesh position={[0, 0.6 + altura[c] * 0.09, 0]}>
+              <boxGeometry args={[0.32, altura[c] * 0.18, 0.32]} />
+              <meshStandardMaterial color="#ff4d4d" emissive="#ff4d4d" emissiveIntensity={0.6 + 2 * pulso(s - tMuertes - ultima[c] * 0.1, 0.2)} toneMapped={false} />
+            </mesh>
+          )}
+        </group>
+      ))}
+      {/* la bomba */}
+      <group>
+        <mesh position={[0, 0.7, 0]}>
+          <cylinderGeometry args={[0.16, 0.22, 1.4, 16]} />
+          <meshStandardMaterial color="#38c8ff" emissive="#38c8ff" emissiveIntensity={0.7} toneMapped={false} />
+        </mesh>
+        {quita < 1 && (
+          <mesh position={[0.32, 1.25 + 2.5 * suaveBD(quita), 0]} rotation={[0, 0, -0.5 + 2 * quita]}>
+            <boxGeometry args={[0.6, 0.08, 0.08]} />
+            <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={1.2} toneMapped={false} />
+          </mesh>
+        )}
+      </group>
+      <pointLight color="#9fd0ff" intensity={6} distance={20} position={[0, 4, 0]} />
+    </group>
+  );
+};
+
+const NOMBRES_AN = ["DESCRIPTIVO", "DIAGNÓSTICO", "PREDICTIVO", "PRESCRIPTIVO"];
+const COL_AN = ["#38c8ff", "#c792ea", "#ffd166", "#3ddc84"];
+/** Escalera de 4 escalones de luz. `on` = cuántos están encendidos; el cubo salta (0.5 s) al último encendido. */
+export const EscaleraAnalitica: React.FC<{ s: number; tOn: number[] }> = ({ s, tOn }) => {
+  const on = tOn.filter((t) => s >= t).length;
+  const pos = (i: number): [number, number, number] => [-4.5 + i * 3, 0.4 + i * 0.9, 0];
+  let cubo: [number, number, number] = [-7.2, 0.4, 0];
+  if (on > 0) {
+    const i = on - 1;
+    const salto = clamp01((s - tOn[i]) / 0.5);
+    const desde: [number, number, number] = i === 0 ? cubo : [pos(i - 1)[0], pos(i - 1)[1] * 2 + 0.45, 0];
+    cubo = lerp3(desde, [pos(i)[0], pos(i)[1] * 2 + 0.45, 0], suaveBD(salto), 1.2);
+  }
+  return (
+    <group>
+      <PisoBD />
+      {NOMBRES_AN.map((n, i) => {
+        const p = pos(i);
+        const lit = i < on;
+        return (
+          <group key={n}>
+            <mesh position={[p[0], p[1], 0]}>
+              <boxGeometry args={[2.8, p[1] * 2, 2.4]} />
+              <meshStandardMaterial color="#0d1526" emissive={COL_AN[i]} emissiveIntensity={lit ? 0.45 + 1.2 * pulso(s - tOn[i], 0.3) : 0.04} toneMapped={false} />
+            </mesh>
+            {lit && <Letrero texto={n} color={COL_AN[i]} pos={[p[0], p[1] * 2 + 1.5, 0]} ancho={2.7} />}
+          </group>
+        );
+      })}
+      <mesh position={cubo}>
+        <boxGeometry args={[0.7, 0.7, 0.7]} />
+        <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={1.1} toneMapped={false} />
+      </mesh>
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 6]} />
+    </group>
+  );
+};
+
+const NOMBRES_KDD = ["SELECCIÓN", "LIMPIEZA", "TRANSFORMACIÓN", "MINERÍA", "INTERPRETACIÓN"];
+const KDD_X = [-8, -4, 0, 4, 8];
+/** Malos fijos (se van en LIMPIEZA) y elegidos fijos (pasan la SELECCIÓN), de 36 cubos de entrada. */
+const KDD_SEL = Array.from({ length: 36 }, (_, i) => i % 3 !== 1);
+const KDD_MALO = Array.from({ length: 36 }, (_, i) => i % 7 === 3);
+/**
+ * Tubería KDD: 5 estaciones. Un lote recorre la línea en ciclos de 1.2 s por estación (6 s por vuelta) desde
+ * `tInicio`; en cada estación el lote cambia (menos cubos, sin rojos, en columnas, patrón, foco). Las estaciones se
+ * encienden cuando se nombran (`tOn`).
+ */
+export const TuberiaKDD: React.FC<{ s: number; tInicio: number; tOn: number[] }> = ({ s, tInicio, tOn }) => {
+  const t = s - tInicio;
+  const est = t < 0 ? -1 : Math.floor(t / 1.2) % 5;
+  const fase = t < 0 ? 0 : fr(t / 1.2);
+  const x = est < 0 ? -11 : KDD_X[est] + (est < 4 ? 4 * suaveBD(clamp01((fase - 0.65) / 0.35)) : 0);
+  const cubos: React.ReactNode[] = [];
+  if (est >= 0 && est <= 2) {
+    let k = 0;
+    for (let i = 0; i < 36; i++) {
+      if (est >= 1 && !KDD_SEL[i]) continue;
+      if (est >= 2 && KDD_MALO[i]) continue;
+      const malo = KDD_MALO[i] && est < 2;
+      const p: [number, number, number] = est === 2 ? [x - 0.9 + (k % 4) * 0.6, 0.35 + Math.floor(k / 4) * 0.3, 1.6] : [x - 1 + (i % 6) * 0.4, 0.3 + Math.floor(i / 6) * 0.3, 1.6];
+      k++;
+      cubos.push(
+        <mesh key={i} position={p}>
+          <boxGeometry args={[0.24, 0.24, 0.24]} />
+          <meshStandardMaterial color={malo ? "#ff4d4d" : est === 0 ? "#8a93b8" : "#38c8ff"} emissive={malo ? "#ff4d4d" : est === 0 ? "#3a4058" : "#38c8ff"} emissiveIntensity={0.6} toneMapped={false} />
+        </mesh>,
+      );
+    }
+  }
+  return (
+    <group>
+      <PisoBD />
+      <mesh position={[0, 0.05, 1.6]}>
+        <boxGeometry args={[21, 0.1, 1.6]} />
+        <meshStandardMaterial color="#1a2234" metalness={0.4} roughness={0.7} />
+      </mesh>
+      {NOMBRES_KDD.map((n, i) => {
+        const lit = s >= tOn[i];
+        const aqui = est === i && fase < 0.65;
+        return (
+          <group key={n} position={[KDD_X[i], 0, 0]}>
+            <mesh position={[0, 1.6, 0]}>
+              <boxGeometry args={[3.2, 3.2, 0.8]} />
+              <meshStandardMaterial color="#0d1526" emissive="#38c8ff" emissiveIntensity={lit ? 0.12 + (aqui ? 0.35 : 0) : 0.02} toneMapped={false} />
+            </mesh>
+            {lit && <Letrero texto={n} color={i === 3 ? "#ffd166" : "#38c8ff"} pos={[0, 3.7, 0]} ancho={0.22 * n.length} />}
+          </group>
+        );
+      })}
+      {cubos}
+      {est === 3 && (
+        <mesh position={[x, 1.2, 1.6]} rotation={[s, s * 0.7, 0]}>
+          <icosahedronGeometry args={[0.6, 0]} />
+          <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={1.4} toneMapped={false} />
+        </mesh>
+      )}
+      {est === 4 && (
+        <mesh position={[x, 1.3, 1.6]}>
+          <sphereGeometry args={[0.55, 24, 16]} />
+          <meshStandardMaterial color="#fff6d0" emissive="#fff6d0" emissiveIntensity={2.5 * (0.6 + 0.4 * pulso(fase * 1.2, 0.4))} toneMapped={false} />
+        </mesh>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={30} position={[0, 7, 7]} />
+    </group>
+  );
+};
+
+export const TEMAS_SERIE = ["QUÉ ES BIG DATA", "DATA LAKE", "LAS V", "SQL Y NOSQL", "HDFS", "MAPREDUCE Y SPARK", "ETL", "LA NUBE", "GOBERNANZA", "DECISIONES"];
+/**
+ * Diez edificios en fila, uno por episodio, que se encienden al nombrarlos (`tOn`). Desde que se enciende el último,
+ * un río de paquetes (uno cada 0.3 s, 3 s por recorrido) pasa por los diez y termina en un foco que late con cada llegada.
+ */
+export const CiudadSerie: React.FC<{ s: number; tOn: number[] }> = ({ s, tOn }) => {
+  const X = (i: number) => -13.5 + i * 3;
+  const r = azar(2027);
+  const alturas = TEMAS_SERIE.map(() => 2.2 + r() * 2.4);
+  const tRio = tOn[9];
+  const paquetes: React.ReactNode[] = [];
+  let ultimaLlegada = -99;
+  if (s >= tRio) {
+    const kMax = Math.floor((s - tRio) / 0.3);
+    for (let k = Math.max(0, kMax - 12); k <= kMax; k++) {
+      const a = (s - tRio - k * 0.3) / 3;
+      if (a >= 1) { ultimaLlegada = Math.max(ultimaLlegada, tRio + k * 0.3 + 3); continue; }
+      if (a < 0) continue;
+      paquetes.push(
+        <mesh key={k} position={[X(0) + a * (X(9) + 3 - X(0)), 0.5, 2.2]}>
+          <boxGeometry args={[0.3, 0.3, 0.3]} />
+          <meshStandardMaterial color="#38c8ff" emissive="#38c8ff" emissiveIntensity={1.4} toneMapped={false} />
+        </mesh>,
+      );
+    }
+  }
+  return (
+    <group>
+      <PisoBD />
+      {TEMAS_SERIE.map((n, i) => {
+        const lit = s >= tOn[i];
+        return (
+          <group key={n} position={[X(i), 0, 0]}>
+            <mesh position={[0, alturas[i] / 2, 0]}>
+              <boxGeometry args={[1.8, alturas[i], 1.8]} />
+              <meshStandardMaterial color="#0d1526" emissive={i === 9 ? "#ffd166" : "#38c8ff"} emissiveIntensity={lit ? 0.35 + 1.3 * pulso(s - tOn[i], 0.3) : 0.03} toneMapped={false} />
+            </mesh>
+            {lit && <Letrero texto={`${i + 1}`} color={i === 9 ? "#ffd166" : "#dfe6ff"} pos={[0, alturas[i] + 0.8, 0]} ancho={1.6} />}
+          </group>
+        );
+      })}
+      {paquetes}
+      {s >= tRio && (
+        <mesh position={[X(9) + 3, 1.2, 2.2]}>
+          <sphereGeometry args={[0.7, 24, 16]} />
+          <meshStandardMaterial color="#fff6d0" emissive="#fff6d0" emissiveIntensity={1.2 + 2.5 * pulso(s - ultimaLlegada, 0.15)} toneMapped={false} />
+        </mesh>
+      )}
+      <pointLight color="#9fd0ff" intensity={8} distance={40} position={[0, 8, 8]} />
+    </group>
+  );
+};
