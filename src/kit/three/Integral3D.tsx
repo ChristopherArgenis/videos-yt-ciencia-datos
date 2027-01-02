@@ -92,7 +92,7 @@ export const ParabolaArquimedes: React.FC<{ s: number; tTri: number }> = ({ s, t
       </mesh>
       {Array.from({ length: gens }, (_, k) =>
         generacion(k).map(([a, b, c], i) => (
-          <Tri key={`${k}-${i}`} a={a} b={b} c={c} color={k === 0 ? AMARILLO : k % 2 ? CORAL : AMARILLO} brillo={0.5 + 2 * pulso(s - tTri - k * 0.8)} z={0.02 + k * 0.01} />
+          <Tri key={`${k}-${i}`} a={a} b={b} c={c} color={k === 0 ? AMARILLO : k % 2 ? "#38c8ff" : "#fff3c4"} brillo={0.5 + 2 * pulso(s - tTri - k * 0.8)} z={0.02 + k * 0.01} />
         )),
       )}
       <pointLight color="#9fd0ff" intensity={6} distance={25} position={[0, 5, 6]} />
