@@ -514,3 +514,16 @@ Siguiente serie decidida por el dueño: **Cálculo Integral** (esperar su PUA).
 **#:** #analiticadedatos #bigdata #mineriadedatos #cienciadedatos #datosmasivos
 **Comentario fijado:** 🧩 Reto final: en un hospital se hacen 4 preguntas: 1) ¿cuántos pacientes llegaron ayer? 2) ¿cuántos llegarán el próximo lunes? 3) ¿por qué subieron las visitas en enero? 4) ¿cuántos médicos conviene poner en cada turno? ¿Qué tipo de análisis es cada una? Déjalo en los comentarios 👇
 **Publicar:** mar 5 ene 2027. **Pantalla final:** Big Data #1 + lista «Big Data» (cierra el ciclo). Poner en BD09 una tarjeta hacia este episodio y cambiar en su descripción «Próximo episodio, el último (muy pronto)» por el enlace.
+
+## Cálculo Integral
+
+### CI01 · Área bajo la curva: sumas de Riemann (3:43 con el cierre de 10 s)
+**Título:** Área bajo la curva: sumas de Riemann | Cálculo Integral #1 (58)
+**Alternativas:** Sumas de Riemann explicadas | Cálculo Integral #1 · Área bajo la curva paso a paso | Cálculo Integral #1
+**Miniatura:** `Mini-CI01` «MIDE LO CURVO» con 1/3 en grande y rectángulos coral bajo y = x².
+**Voz:** voz_c (VoxCPM2) · Rejilla + karaoke · cierre de 10 s. 3D con look de cine: triángulos de Arquímedes (una generación cada 0.8 s) y sumas de Riemann como bloques de luz (4 → 10 → 100 al decir cada número).
+**Código:** sí, en 02:41 (NumPy, 4 líneas).
+**Descripción:** `videos/ci01-riemann/descripcion.txt`.
+**#:** #calculointegral #sumasderiemann #calculo #matematicas #integrales
+**Comentario fijado:** 🧩 Reto: la recta f(x) = x, de 0 a 2, partida en 4 tramos iguales. ¿Cuánto vale la suma superior? Déjalo en los comentarios 👇
+**Publicar:** calendario por confirmar (propuesta: sáb 9 ene 2027). **Pantalla final:** lista «Cálculo Integral» + curso Cálculo Diferencial #1. Tarjeta a Cálculo Diferencial #4 (Derivada) en «Recuerda».
