@@ -1,0 +1,30 @@
+Área bajo la curva con sumas de Riemann, explicada paso a paso: qué es el área, cómo se calcula con rectángulos y por qué las sumas superiores e inferiores dan el área exacta.
+Primer episodio del curso de Cálculo Integral, desde cero y con ejemplos resueltos.
+
+Hace más de 2 200 años, Arquímedes midió un trozo de parábola llenándolo con triángulos. En este video usamos la misma idea con rectángulos. Vemos las 5 reglas del área (definición axiomática), calculamos la suma inferior y la superior de f(x) = x² en [0, 1] con 4, 10 y 100 rectángulos, y vemos cómo las dos llegan a 1/3, el área exacta. Además: para qué se usa en topografía, el AUC de la curva ROC en Ciencia de Datos y el error más común con la suma inferior.
+
+Capítulos:
+00:00 El truco de Arquímedes
+00:26 Recuerda y objetivo
+00:46 ¿Qué es el área? Sus reglas
+01:13 Sumas superiores e inferiores
+01:58 ¿Qué obtenemos?
+02:16 ¿Para qué se usa?
+02:27 Plus: en Ciencia de Datos
+02:41 Este es el código
+02:52 Error común
+03:06 Reto y resumen
+
+💻 El código (Python con NumPy, 4 líneas) aparece en pantalla en el minuto 02:41.
+
+🧩 Reto: la recta f(x) = x, de 0 a 2, partida en 4 tramos iguales. ¿Cuánto vale la suma superior? Déjalo en los comentarios.
+
+Fuentes: Arquímedes, "La cuadratura de la parábola" (siglo III a. C.). Todas las cuentas del video se verificaron con SymPy. El terreno junto al río y la curva ROC son ejemplos simplificados.
+
+Curso completo: lista de reproducción "Cálculo Integral". Antes, si lo necesitas: curso "Cálculo Diferencial" en el canal.
+Próximo episodio: La integral definida | Cálculo Integral #2
+
+Suscríbete a @UniversoCienciaDatos para más ciencia de datos, matemáticas e historia de la computación.
+TikTok: @argenis2125 · Instagram: @kriz2125
+
+#calculointegral #sumasderiemann #calculo #matematicas #integrales
