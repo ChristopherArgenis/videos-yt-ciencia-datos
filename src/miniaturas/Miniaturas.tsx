@@ -3322,3 +3322,37 @@ export const MiniBigData10: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Cálculo Integral #1: rectángulos de Riemann bajo y = x² y la pregunta por el área. */
+export const MiniIntegral01: React.FC = () => {
+  const X = (x: number) => 660 + x * 560;
+  const Y = (y: number) => 660 - y * 560;
+  const curva: string[] = [];
+  for (let x = 0; x <= 1.0001; x += 0.01) curva.push(`${X(x).toFixed(1)},${Y(x * x).toFixed(1)}`);
+  const n = 8;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Pizarra glow="#6b2a1f" x="75%" y="80%" />
+      <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: n }, (_, i) => {
+          const h = ((i + 1) / n) ** 2;
+          return <rect key={i} x={X(i / n) + 3} y={Y(h)} width={560 / n - 6} height={Y(0) - Y(h)} fill={i % 2 ? "#ff6b5bcc" : "#ff6b5b99"} stroke="#070b18" strokeWidth={4} />;
+        })}
+        <polyline points={curva.join(" ")} fill="none" stroke={C.green} strokeWidth={14} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 18px #3ddc8488)" }} />
+        <line x1={X(0) - 10} y1={Y(0)} x2={X(1) + 30} y2={Y(0)} stroke={C.blue} strokeWidth={8} />
+      </svg>
+      <div style={{ position: "absolute", left: 50, top: 60, display: "flex", flexDirection: "column" }}>
+        <Nombre color="#ffffff" size={118}>
+          MIDE LO
+        </Nombre>
+        <Nombre color="#ff6b5b" size={118}>
+          CURVO
+        </Nombre>
+      </div>
+      <div style={{ position: "absolute", left: 70, top: 360 }}>
+        <Respuesta tex={"\\tfrac{1}{3}"} color={C.green} rot={-5} size={130} />
+      </div>
+      <ChipCurso>CÁLCULO INTEGRAL #1 · SUMAS DE RIEMANN</ChipCurso>
+    </AbsoluteFill>
+  );
+};
