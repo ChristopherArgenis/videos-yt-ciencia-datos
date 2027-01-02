@@ -94,6 +94,7 @@ import { BD07, BD07Etl } from "./videos/BD07Etl";
 import { BD08, BD08Nube } from "./videos/BD08Nube";
 import { BD09, BD09Gobernanza } from "./videos/BD09Gobernanza";
 import { BD10, BD10Decisiones } from "./videos/BD10Decisiones";
+import { CI01, CI01Riemann } from "./videos/CI01Riemann";
 import { E01, E01Entropia } from "./videos/E01Entropia";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -308,6 +309,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="BD08-Nube" component={BD08Nube} durationInFrames={planificar(BD08).total} fps={FPS} width={W} height={H} />
       <Composition id="BD09-Gobernanza" component={BD09Gobernanza} durationInFrames={planificar(BD09).total} fps={FPS} width={W} height={H} />
       <Composition id="BD10-Decisiones" component={BD10Decisiones} durationInFrames={planificar(BD10).total} fps={FPS} width={W} height={H} />
+      <Composition id="CI01-Riemann" component={CI01Riemann} durationInFrames={planificar(CI01).total} fps={FPS} width={W} height={H} />
     </Folder>
     <Folder name="Pruebas3D">
       <Composition id="PruebaKit3D" component={PruebaKit} durationInFrames={240} fps={FPS} width={W} height={H} />
